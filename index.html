@@ -1,341 +1,1329 @@
+```html
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rogério Móveis Planejados | Marcenaria Sob Medida & Configurador 3D</title>
-  <meta name="description" content="Projetos exclusivos de marcenaria sob medida em Carvalho e ferragens de precisão. Visualize seu móvel em 3D antes de fabricar." />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rogério Móveis Planejados | Marcenaria Sob Medida do Corte à Montagem</title>
+    <meta name="description" content="Móveis planejados fabricados do zero na marcenaria do Rogério até a instalação final na sua casa. Precisão milimétrica, ferragens com amortecimento e acabamento em fita PUR.">
+    
+    <!-- Google Fonts: Fraunces (Editorial/Artesanal) + Plus Jakarta Sans (Técnica/Limpa) + JetBrains Mono (Medidas) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js & GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
-  <!-- Tipografia Editorial & Técnica -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // 60% Casca da Madeira Carvalho (Fundo Dominante)
+                        bark: {
+                            950: '#170E08',
+                            900: '#1E120B',
+                            800: '#261810',
+                            700: '#362317',
+                            600: '#4A3121',
+                        },
+                        // 30% Interior da Madeira de Carvalho (Superfícies, Detalhes e Tipografia Clara)
+                        heartwood: {
+                            100: '#F3E7D3',
+                            200: '#E5D1B3',
+                            300: '#D8B07C',
+                            400: '#C99A63',
+                            500: '#B07D45',
+                        },
+                        // 10% Verde Escuro Dominante Marcante (Ação, Frases de Efeito e Destaque)
+                        forest: {
+                            900: '#0D3D22',
+                            800: '#145A32',
+                            700: '#1B7A43',
+                            500: '#27AE60',
+                            400: '#34D378',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Fraunces"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
 
-  <link rel="stylesheet" href="./style.css" />
+    <style>
+        :root {
+            --bg-bark: #261810;
+            --bg-bark-deep: #1E120B;
+            --surface-bark: #362317;
+            --wood-gold: #C99A63;
+            --wood-light: #D8B07C;
+            --wood-cream: #F3E7D3;
+            --green-key: #145A32;
+            --green-hover: #1B7A43;
+            --green-glow: #27AE60;
+        }
 
-  <!-- Three.js & GSAP ScrollTrigger -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-bark);
+            color: var(--wood-cream);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        /* Textura orgânica sutil da casca de carvalho no fundo */
+        .oak-bark-grain {
+            background-image: 
+                radial-gradient(circle at 18% 20%, rgba(201, 154, 99, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 82% 75%, rgba(20, 90, 50, 0.09) 0%, transparent 50%),
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(23, 14, 8, 0.28) 0px,
+                    rgba(23, 14, 8, 0.28) 2px,
+                    transparent 2px,
+                    transparent 14px
+                );
+        }
+
+        /* Canvas WebGL Fixo no Palco */
+        #webgl-stage {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        #webgl-stage.interactive-mode {
+            pointer-events: auto;
+            cursor: grab;
+        }
+
+        #webgl-stage.interactive-mode:active {
+            cursor: grabbing;
+        }
+
+        /* Camada de conteúdo sobre o WebGL */
+        .content-layer {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Vidro fosco com identidade Casca de Carvalho (30% interior / 60% casca) */
+        .wood-panel {
+            background: rgba(38, 24, 16, 0.84);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(201, 154, 99, 0.24);
+            box-shadow: 0 24px 48px -12px rgba(15, 8, 4, 0.65);
+        }
+
+        .wood-card {
+            background: linear-gradient(165deg, rgba(54, 35, 23, 0.92) 0%, rgba(30, 18, 11, 0.95) 100%);
+            border: 1px solid rgba(201, 154, 99, 0.22);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .wood-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(216, 176, 124, 0.55);
+            box-shadow: 0 20px 40px -15px rgba(10, 5, 2, 0.8);
+        }
+
+        /* 10% Cor Chave Verde Escuro Dominante Marcante */
+        .btn-forest-cta {
+            background: linear-gradient(135deg, #1B7A43 0%, #145A32 100%);
+            color: #F3E7D3;
+            border: 1px solid #27AE60;
+            box-shadow: 0 10px 28px -6px rgba(20, 90, 50, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .btn-forest-cta:hover {
+            background: linear-gradient(135deg, #218E4F 0%, #17693B 100%);
+            border-color: #34D378;
+            transform: translateY(-2px);
+            box-shadow: 0 16px 34px -6px rgba(39, 174, 96, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-forest-cta:active {
+            transform: translateY(0);
+        }
+
+        /* Destaque tipográfico em Verde Escuro Dominante */
+        .forest-highlight-badge {
+            background-color: #145A32;
+            border: 1px solid #27AE60;
+            color: #F3E7D3;
+        }
+
+        .forest-quote-box {
+            background: linear-gradient(90deg, rgba(20, 90, 50, 0.92) 0%, rgba(13, 61, 34, 0.96) 100%);
+            border-left: 4px solid #27AE60;
+            border-top: 1px solid rgba(39, 174, 96, 0.45);
+            border-right: 1px solid rgba(39, 174, 96, 0.25);
+            border-bottom: 1px solid rgba(39, 174, 96, 0.25);
+        }
+
+        /* Botões do Configurador 3D */
+        .cfg-btn {
+            background: rgba(30, 18, 11, 0.9);
+            border: 1px solid rgba(201, 154, 99, 0.3);
+            color: #E5D1B3;
+            transition: all 0.22s ease;
+        }
+
+        .cfg-btn:hover {
+            border-color: #D8B07C;
+            background: rgba(54, 35, 23, 0.95);
+        }
+
+        .cfg-btn.active {
+            background: #145A32;
+            border-color: #27AE60;
+            color: #F3E7D3;
+            box-shadow: 0 0 0 2px rgba(39, 174, 96, 0.28);
+        }
+
+        /* Régua técnica decorativa */
+        .ruler-ticks {
+            background-image: repeating-linear-gradient(
+                to right,
+                rgba(201, 154, 99, 0.45) 0px,
+                rgba(201, 154, 99, 0.45) 1px,
+                transparent 1px,
+                transparent 12px
+            );
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #170E08;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4A3121;
+            border-radius: 999px;
+            border: 1px solid #C99A63;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #145A32;
+        }
+    </style>
 </head>
-<body>
+<body class="oak-bark-grain selection:bg-forest-800 selection:text-heartwood-100">
 
-  <!-- Navegação Superior -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#inicio" class="brand-logo" aria-label="Rogério Móveis Planejados">
-        <span class="brand-monogram">R</span>
-        <div class="brand-text">
-          <strong>ROGÉRIO</strong>
-          <span>MÓVEIS PLANEJADOS</span>
-        </div>
-      </a>
+    <!-- CANVAS WEBGL FIXO (THREE.JS) -->
+    <div id="webgl-stage" aria-hidden="true"></div>
 
-      <nav class="main-nav" aria-label="Navegação principal">
-        <a href="#inicio">Configurador 3D</a>
-        <a href="#engenharia">Engenharia</a>
-        <a href="#como-funciona">Processo</a>
-        <a href="#projetos">Projetos</a>
-      </nav>
-
-      <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Rog%C3%A9rio!%20Gostaria%20de%20um%20or%C3%A7amento%20de%20m%C3%B3veis%20planejados."
-         target="_blank" rel="noopener" class="btn-accent btn-sm">
-        (21) 98281-4880
-      </a>
+    <!-- BARRA DE PROGRESSO DE CORTE / SCROLL -->
+    <div class="fixed top-0 left-0 right-0 h-1 z-50 bg-bark-950/80">
+        <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-heartwood-400 via-forest-500 to-forest-400 transition-all duration-75"></div>
     </div>
-  </header>
 
-  <!-- 1. HERO SCROLLYTELLING PINADO (380vh -> Sticky 100vh) -->
-  <section id="inicio" class="hero">
-    <div class="hero-sticky">
-      <!-- Palco WebGL Three.js (Preservado) -->
-      <div id="canvasContainer" class="canvas-stage" aria-label="Visualizador 3D Interativo"></div>
+    <!-- CABEÇALHO / NAVEGAÇÃO -->
+    <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b border-heartwood-400/15 bg-bark-900/85 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Emblema Tipográfico + Símbolo Marcenaria Rogério Móveis Planejados -->
+            <a href="#inicio" class="flex items-center gap-3.5 group focus:outline-none">
+                <div class="w-11 h-11 rounded-xl bg-bark-700 border border-heartwood-400/50 flex items-center justify-center shadow-inner relative overflow-hidden group-hover:border-forest-500 transition-colors">
+                    <!-- Ícone SVG: Letra R integrada a Esquadro e Serra Circular -->
+                    <svg class="w-7 h-7 text-heartwood-300 group-hover:text-heartwood-100 transition-colors" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="16" stroke="#C99A63" stroke-width="1.5" stroke-dasharray="3 2"/>
+                        <path d="M9 10V30H29" stroke="#27AE60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M14 25V12H21.5C24.2 12 26 13.7 26 16.2C26 18.5 24.4 20.1 21.9 20.4L26.5 25M14 20.3H21.2" stroke="#F3E7D3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="leading-none">
+                    <span class="block font-display font-extrabold text-lg sm:text-xl tracking-tight text-heartwood-100">
+                        ROGÉRIO
+                    </span>
+                    <span class="block font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-heartwood-300 mt-0.5">
+                        Móveis Planejados
+                    </span>
+                </div>
+            </a>
 
-      <!-- Indicador de Progresso dos Atos -->
-      <div class="scroll-progress-hud" aria-hidden="true">
-        <span class="act-label" id="actLabel">01 / MATÉRIA-PRIMA</span>
-        <div class="progress-track"><div class="progress-fill" id="scrollProgressFill"></div></div>
-      </div>
+            <!-- Links de Navegação Desktop -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-heartwood-200">
+                <a href="#processo" class="hover:text-heartwood-100 transition-colors">Do Corte à Montagem</a>
+                <a href="#sobre-rogerio" class="hover:text-heartwood-100 transition-colors">A Marcenaria</a>
+                <a href="#configurador" class="hover:text-heartwood-100 transition-colors flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-forest-500 animate-pulse"></span>
+                    Simulador 3D
+                </a>
+                <a href="#ambientes" class="hover:text-heartwood-100 transition-colors">Ambientes</a>
+            </nav>
 
-      <!-- Camada Editorial dos Atos (1 a 3) -->
-      <div class="container hero-editorial-layer">
-        <div class="story-act active" data-act="1">
-          <span class="eyebrow">MARCENARIA DE PRECISÃO</span>
-          <h1>Móveis sob medida, vistos antes de existir.</h1>
-          <p>Do corte milimétrico no Carvalho natural ao encaixe oculto das ferragens. Role para acompanhar a transformação.</p>
-          <div class="scroll-cue">
-            <span>Role para iniciar o corte</span>
-            <i class="line"></i>
-          </div>
-        </div>
-
-        <div class="story-act" data-act="2">
-          <span class="eyebrow">02 • CORTE CNC & LÂMINAS 22MM</span>
-          <h2>Painéis estruturais calibrados ao décimo de milímetro.</h2>
-          <p>Chapas de Carvalho selecionadas com acabamento selado e estrutura auxiliar em metalon carbono fosco.</p>
-        </div>
-
-        <div class="story-act" data-act="3">
-          <span class="eyebrow">03 • ENGENHARIA DE ENCAIXE</span>
-          <h2>Furação oculta, corrediças invisíveis e amortecimento.</h2>
-          <p>Cada cavilha, minifix e dobradiça é mapeada digitalmente antes da madeira entrar na bancada.</p>
-        </div>
-      </div>
-
-      <!-- Ato 4: Interface do Configurador 3D (Aparece em 80%–100% do scroll) -->
-      <div id="stageCard" class="stage-ui-overlay">
-        <div class="stage-top-bar">
-          <div class="mode-tabs" role="tablist">
-            <button class="tab-btn active" data-mode="orbit">360° Livre</button>
-            <button class="tab-btn" data-mode="blueprint">Cotas Técnicas</button>
-          </div>
-          <div class="stage-badge">Carvalho Natural • 22mm</div>
-        </div>
-
-        <div class="stage-bottom-dock">
-          <div class="stage-controls">
-            <button id="generateFurnitureBtn" class="ctrl-btn primary">Alternar Modelo</button>
-            <button id="doorsBtn" class="ctrl-btn">Abrir Portas</button>
-            <button id="animateBuildBtn" class="ctrl-btn">Rever Montagem</button>
-
-            <label class="range-control" for="explodeRange">
-              <span>Vista Explodida</span>
-              <input type="range" id="explodeRange" min="0" max="1" step="0.01" value="0" />
-            </label>
-          </div>
-
-          <!-- Painéis Auxiliares Preservados -->
-          <div class="stage-panels">
-            <div id="painterPanel" class="mini-panel">
-              <span class="panel-title">Acabamento</span>
-              <div class="swatch-row">
-                <button class="swatch active" data-finish="carvalho" style="background:#C5A27B" title="Carvalho Natural"></button>
-                <button class="swatch" data-finish="nogueira" style="background:#6B442A" title="Nogueira"></button>
-                <button class="swatch" data-finish="grafite" style="background:#262624" title="Laca Grafite"></button>
-              </div>
+            <!-- CTA Direto WhatsApp (10% Verde Escuro Marcante) -->
+            <div class="flex items-center gap-3">
+                <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Rog%C3%A9rio!%20Vi%20seu%20site%20e%20quero%20fazer%20um%20or%C3%A7amento%20de%20m%C3%B3veis%20planejados." 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="btn-forest-cta px-4 sm:px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-2">
+                    <svg class="w-4 h-4 text-forest-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                    </svg>
+                    <span>(21) 98281-4880</span>
+                </a>
             </div>
-            <div id="detailPanel" class="mini-panel">
-              <span class="panel-title">Especificação</span>
-              <p id="detailSpecText">Balcão Ripado 180×55×85cm • Dobradiças Blum Clip Top</p>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL SOBRE O PALCO 3D -->
+    <main class="content-layer">
+
+        <!-- SEÇÃO 1: HERO IMPACTANTE (VENDA DIRETA DE MARCENARIA REAL) -->
+        <section id="inicio" class="min-h-screen pt-28 pb-16 flex items-center relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="grid lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 wood-panel p-6 sm:p-10 rounded-3xl hero-animate">
+                        <!-- Badge 10% Verde Escuro Marcante -->
+                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full forest-highlight-badge text-xs font-mono uppercase tracking-wider mb-6">
+                            <span class="w-2 h-2 rounded-full bg-forest-400"></span>
+                            Fabricação Própria • Sem Terceirização de Corte
+                        </div>
+
+                        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.35rem] text-heartwood-100 leading-[1.12] tracking-tight mb-6">
+                            Da chapa bruta na serra até o último parafuso nivelado na sua casa.
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-heartwood-200 leading-relaxed mb-6">
+                            Aqui não tem loja de fachada que repassa pedido para fábrica terceirizada. Eu mesmo tiro a medida na trena e no laser, corto a madeira na oficina, aplico fita de borda em cola PUR e entrego o móvel montado no esquadro dentro da sua residência.
+                        </p>
+
+                        <!-- Frase de Efeito em Verde Escuro Dominante (10%) -->
+                        <div class="forest-quote-box p-4 sm:p-5 rounded-2xl mb-8">
+                            <p class="text-sm sm:text-base font-semibold text-heartwood-100 leading-snug">
+                                “Móvel planejado de verdade não empena na primeira umidade nem fica com fresta torta na parede: começa no corte certo e termina na montagem limpa.”
+                            </p>
+                            <span class="block font-mono text-xs text-forest-400 mt-2">
+                                — Rogério • Mestre Marceneiro & Projetista Responsável
+                            </span>
+                        </div>
+
+                        <!-- Ações Principais -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                            <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Rog%C3%A9rio!%20Quero%20agendar%20uma%20medi%C3%A7%C3%A3o%20e%20or%C3%A7amento%20para%20meus%20m%C3%B3veis%20planejados."
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn-forest-cta px-7 py-4 rounded-2xl font-bold text-base text-center flex items-center justify-center gap-3">
+                                <span>Pedir Orçamento Direto com Rogério</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                </svg>
+                            </a>
+
+                            <a href="#configurador"
+                               class="px-6 py-4 rounded-2xl font-semibold text-sm sm:text-base text-heartwood-100 bg-bark-700/90 hover:bg-bark-600 border border-heartwood-400/35 text-center transition-colors">
+                                Inspecionar Estrutura 3D
+                            </a>
+                        </div>
+
+                        <!-- Indicadores Técnicos Reais -->
+                        <div class="grid grid-cols-3 gap-3 sm:gap-6 mt-8 pt-7 border-t border-heartwood-400/20">
+                            <div>
+                                <span class="block font-mono text-lg sm:text-2xl font-bold text-heartwood-300">100% MDF</span>
+                                <span class="text-xs text-heartwood-200/80">18mm e 25mm Alta Densidade</span>
+                            </div>
+                            <div>
+                                <span class="block font-mono text-lg sm:text-2xl font-bold text-heartwood-300">Fita PUR</span>
+                                <span class="text-xs text-heartwood-200/80">Blindagem contra umidade</span>
+                            </div>
+                            <div>
+                                <span class="block font-mono text-lg sm:text-2xl font-bold text-forest-400">Zero</span>
+                                <span class="text-xs text-heartwood-200/80">Terceirização na montagem</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Indicador lateral discreto mostrando o módulo 3D vivo ao fundo -->
+                    <div class="lg:col-span-5 flex flex-col items-start lg:items-end justify-end">
+                        <div class="wood-panel px-5 py-4 rounded-2xl max-w-xs border-heartwood-400/30">
+                            <div class="flex items-center gap-2 text-xs font-mono text-forest-400 uppercase tracking-wider mb-1">
+                                <span class="w-2 h-2 rounded-full bg-forest-500 animate-ping"></span>
+                                Engenharia em Tempo Real
+                            </div>
+                            <p class="text-xs text-heartwood-200 leading-relaxed">
+                                Role a página para acompanhar a montagem estrutural do módulo em Carvalho Natural: da base nivelada às portas com amortecimento.
+                            </p>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        </section>
 
-  <!-- 2. RITMO EDITORIAL CLARO (#engenharia - "Do corte à ferragem") -->
-  <section id="engenharia" class="section-light">
-    <div class="container">
-      <div class="editorial-split">
-        <div class="editorial-copy">
-          <span class="eyebrow dark">ENGENHARIA DE MARCENARIA</span>
-          <h2>Do corte à ferragem</h2>
-          <p class="lead">
-            Móvel planejado de verdade não se resume à fachada. Trabalhamos com chapas de 22mm em Carvalho natural,
-            fitas de borda coladas a alta temperatura e ferragens alemãs testadas para 80 mil ciclos.
-          </p>
+        <!-- SEÇÃO 2: O PROCESSO REAL (DO CORTE BRUTO À MONTAGEM FINA - CONDUZIDO PELO SCROLL) -->
+        <section id="processo" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Cabeçalho da Seção -->
+                <div class="wood-panel p-6 sm:p-8 rounded-3xl max-w-3xl mb-14 reveal-up">
+                    <span class="inline-block px-3 py-1 rounded-lg forest-highlight-badge font-mono text-xs uppercase tracking-widest mb-3">
+                        Ciclo Completo de Produção
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-heartwood-100 mb-4">
+                        Como eu construo o seu móvel do zero — sem atalhos e sem dor de cabeça
+                    </h2>
+                    <p class="text-heartwood-200 text-base leading-relaxed">
+                        Quem compra móvel planejado sofre quando o vendedor promete uma coisa e o montador terceirizado chega sem saber o que foi combinado. Na minha marcenaria, <strong class="text-forest-400 font-semibold">quem projeta é quem corta e quem monta na sua casa</strong>.
+                    </p>
+                </div>
 
-          <div class="grid-3 specs-grid">
-            <div class="spec-card">
-              <strong>22 mm</strong>
-              <span>Espessura estrutural que impede empenamento em vãos longos.</span>
+                <!-- 4 Etapas Conduzidas pelo Scroll -->
+                <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+                    <!-- Etapa 01 -->
+                    <article class="wood-card p-7 rounded-3xl process-step" data-step="1">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="font-mono text-sm font-bold px-3.5 py-1.5 rounded-xl bg-bark-900 text-heartwood-300 border border-heartwood-400/30">
+                                ETAPA 01 • LEVANTAMENTO
+                            </span>
+                            <span class="font-mono text-xs text-forest-400 font-semibold">PRECISÃO MILIMÉTRICA</span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-heartwood-100 mb-3">
+                            Medição a Laser e Conferência de Prumo
+                        </h3>
+                        <p class="text-sm sm:text-base text-heartwood-200 leading-relaxed mb-4">
+                            Parede de apartamento ou casa nunca é 100% reta. Vou pessoalmente ao seu imóvel, confiro pontos hidráulicos, tomadas, vigas e desnível de piso para desenhar cada módulo com folga técnica exata para tamponamento perfeito.
+                        </p>
+                        <div class="h-2 w-full ruler-ticks rounded opacity-60"></div>
+                    </article>
+
+                    <!-- Etapa 02 -->
+                    <article class="wood-card p-7 rounded-3xl process-step" data-step="2">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="font-mono text-sm font-bold px-3.5 py-1.5 rounded-xl bg-bark-900 text-heartwood-300 border border-heartwood-400/30">
+                                ETAPA 02 • CORTE NA OFICINA
+                            </span>
+                            <span class="font-mono text-xs text-forest-400 font-semibold">CHAPA BRUTA AO PLANO</span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-heartwood-100 mb-3">
+                            Corte Bruto, Esquadrejamento e Usinagem
+                        </h3>
+                        <p class="text-sm sm:text-base text-heartwood-200 leading-relaxed mb-4">
+                            Eu seleciono cada chapa de MDF de alta densidade (ou compensado naval para áreas úmidas), faço o plano de corte respeitando o sentido dos veios da madeira e executo a usinagem de cavilhas, minifix e canais de fundo encaixados — nunca pregados por fora.
+                        </p>
+                        <div class="h-2 w-full ruler-ticks rounded opacity-60"></div>
+                    </article>
+
+                    <!-- Etapa 03 -->
+                    <article class="wood-card p-7 rounded-3xl process-step" data-step="3">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="font-mono text-sm font-bold px-3.5 py-1.5 rounded-xl bg-bark-900 text-heartwood-300 border border-heartwood-400/30">
+                                ETAPA 03 • ACABAMENTO FINO
+                            </span>
+                            <span class="font-mono text-xs text-forest-400 font-semibold">COLAGEM PUR & PRÉ-MONTAGEM</span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-heartwood-100 mb-3">
+                            Blindagem de Borda e Pré-Montagem em Bancada
+                        </h3>
+                        <p class="text-sm sm:text-base text-heartwood-200 leading-relaxed mb-4">
+                            Todas as bordas recebem fita de PVC/ABS colada com adesivo reativo PUR — resistente ao vapor da cozinha e à água do banheiro. Antes de sair da marcenaria, pré-monto as caixas e regulo as dobradiças na bancada.
+                        </p>
+                        <div class="h-2 w-full ruler-ticks rounded opacity-60"></div>
+                    </article>
+
+                    <!-- Etapa 04 -->
+                    <article class="wood-card p-7 rounded-3xl process-step" data-step="4">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="font-mono text-sm font-bold px-3.5 py-1.5 rounded-xl forest-highlight-badge">
+                                ETAPA 04 • ENTREGA NA SUA CASA
+                            </span>
+                            <span class="font-mono text-xs text-forest-400 font-semibold">INSTALAÇÃO LIMPA</span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-heartwood-100 mb-3">
+                            Montagem Final Nivelada e Regulagem Fina
+                        </h3>
+                        <p class="text-sm sm:text-base text-heartwood-200 leading-relaxed mb-4">
+                            Chego no horário combinado com ferramentas de aspiração de pó, protejo seu piso, fixo as estruturas com buchas de alta carga, regulo cada porta com amortecedor (slow-motion) e entrego o ambiente pronto para uso imediato.
+                        </p>
+                        <div class="h-2 w-full ruler-ticks rounded opacity-60"></div>
+                    </article>
+                </div>
             </div>
-            <div class="spec-card">
-              <strong>0,1 mm</strong>
-              <span>Tolerância de corte e furação para alinhamento perfeito de frentes.</span>
+        </section>
+
+        <!-- SEÇÃO 3: CONFIGURADOR 3D INTERATIVO INTEGRADO -->
+        <section id="configurador" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <!-- Coluna Esquerda: Espaço Livre para Manipular o Módulo 3D -->
+                    <div class="lg:col-span-6 min-h-[340px] sm:min-h-[420px] rounded-3xl border border-heartwood-400/30 bg-bark-950/35 backdrop-blur-[2px] p-5 flex flex-col justify-between relative" id="stage-interaction-zone">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-3 py-1 rounded-full bg-bark-900/90 border border-heartwood-400/35 font-mono text-xs text-heartwood-200">
+                                Arraste para girar o móvel 360°
+                            </span>
+                            <span id="model-status-tag" class="px-3 py-1 rounded-full forest-highlight-badge font-mono text-xs">
+                                Carvalho Natural • 18mm
+                            </span>
+                        </div>
+
+                        <div class="bg-bark-900/85 border border-heartwood-400/25 rounded-2xl p-4 max-w-md">
+                            <p class="text-xs font-mono text-heartwood-300 uppercase mb-1">Especificação Técnica Visível:</p>
+                            <p id="technical-readout" class="text-xs sm:text-sm text-heartwood-100">
+                                Estrutura em MDF Carvalho Natural 18mm, fundo encaixado de 6mm, prateleiras internas reforçadas e dobradiças caneco 35mm com pistão amortecedor.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Direita: Painel do Configurador 3D (IDs Preservados) -->
+                    <div id="configurator-panel" class="lg:col-span-6 wood-panel p-6 sm:p-9 rounded-3xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg forest-highlight-badge font-mono text-xs uppercase tracking-wider mb-4">
+                            Inspeção Estrutural 3D
+                        </div>
+
+                        <h2 class="font-display font-bold text-2xl sm:text-4xl text-heartwood-100 mb-3">
+                            Teste o acabamento e veja a engenharia por dentro
+                        </h2>
+                        <p class="text-sm sm:text-base text-heartwood-200 mb-6">
+                            Alterne entre os padrões de lâmina de madeira, abra as portas para conferir a divisão interna ou ative a vista explodida para inspecionar os encaixes.
+                        </p>
+
+                        <!-- Controle 1: Padrão de Madeira -->
+                        <div class="mb-6">
+                            <label class="block font-mono text-xs uppercase tracking-wider text-heartwood-300 mb-2.5">
+                                1. Padrão de Acabamento da Madeira
+                            </label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button id="btn-finish-natural" type="button" class="cfg-btn active p-3.5 rounded-2xl text-left flex items-center gap-3 cursor-pointer">
+                                    <span class="w-7 h-7 rounded-lg shrink-0 border border-heartwood-100/40" style="background: linear-gradient(135deg, #D8B07C, #9C6B36);"></span>
+                                    <div>
+                                        <span class="block font-semibold text-sm">Carvalho Mel</span>
+                                        <span class="block text-[11px] opacity-80">Veio natural acetinado</span>
+                                    </div>
+                                </button>
+
+                                <button id="btn-finish-ebony" type="button" class="cfg-btn p-3.5 rounded-2xl text-left flex items-center gap-3 cursor-pointer">
+                                    <span class="w-7 h-7 rounded-lg shrink-0 border border-heartwood-100/40" style="background: linear-gradient(135deg, #4A3121, #1C1009);"></span>
+                                    <div>
+                                        <span class="block font-semibold text-sm">Carvalho Ébano</span>
+                                        <span class="block text-[11px] opacity-80">Casca escura profunda</span>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Controle 2: Mecanismos e Encaixes -->
+                        <div class="mb-7">
+                            <label class="block font-mono text-xs uppercase tracking-wider text-heartwood-300 mb-2.5">
+                                2. Ferragens e Vista Estrutural
+                            </label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button id="btn-door-open" type="button" class="cfg-btn p-3.5 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                                    <svg class="w-4 h-4 text-heartwood-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                                    </svg>
+                                    <span>Abrir / Fechar Portas</span>
+                                </button>
+
+                                <button id="btn-explode-view" type="button" class="cfg-btn p-3.5 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                                    <svg class="w-4 h-4 text-heartwood-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                                    </svg>
+                                    <span>Vista Explodida</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Botão de Cotação com a Configuração Atual -->
+                        <button id="btn-quote-3d" type="button" class="btn-forest-cta w-full py-4 px-6 rounded-2xl font-bold text-base flex items-center justify-center gap-3 cursor-pointer">
+                            <span>Solicitar Orçamento com Este Acabamento</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
             </div>
-            <div class="spec-card">
-              <strong>100% Oculto</strong>
-              <span>Sistema de montagem sem parafusos aparentes nas laterais.</span>
+        </section>
+
+        <!-- SEÇÃO 4: SOBRE O ROGÉRIO & O PADRÃO DE OFICINA -->
+        <section id="sobre-rogerio" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="wood-panel p-7 sm:p-12 rounded-3xl">
+                    <div class="grid lg:grid-cols-12 gap-10 items-center">
+                        <div class="lg:col-span-7">
+                            <span class="inline-block px-3.5 py-1 rounded-lg forest-highlight-badge font-mono text-xs uppercase tracking-widest mb-4">
+                                Responsabilidade de Ponta a Ponta
+                            </span>
+                            <h2 class="font-display font-bold text-3xl sm:text-4xl text-heartwood-100 leading-tight mb-5">
+                                Por que contratar direto quem corta a madeira muda tudo no resultado da sua obra
+                            </h2>
+                            <div class="space-y-4 text-heartwood-200 text-base leading-relaxed">
+                                <p>
+                                    Meu nome é <strong class="text-heartwood-100">Rogério</strong>. Construí minha reputação na bancada da marcenaria, resolvendo quinas difíceis, vigas aparentes, colunas fora de prumo e projetos onde módulo pronto de loja simplesmente não entra.
+                                </p>
+                                <p>
+                                    Quando você fecha um projeto comigo, você não fala com um tirador de pedidos comissionado que some depois da assinatura do contrato. <strong class="text-forest-400 font-semibold">Eu acompanho cada milímetro:</strong> ajudo a escolher a espessura certa das chapas, defino as ferragens que realmente aguentam peso no dia a dia e garanto que o acabamento fique impecável por dentro e por fora.
+                                </p>
+                            </div>
+
+                            <!-- Diferenciais Técnicos em Lista Objetiva -->
+                            <div class="grid sm:grid-cols-2 gap-4 mt-8">
+                                <div class="p-4 rounded-2xl bg-bark-900/80 border border-heartwood-400/20">
+                                    <span class="font-mono text-xs text-forest-400 font-bold block mb-1">✓ FERRAGENS DE PRIMEIRA LINHA</span>
+                                    <p class="text-xs sm:text-sm text-heartwood-200">Corrediças telescópicas reforçadas, ocultas com amortecedor e dobradiças slow-motion testadas para milhares de ciclos.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-bark-900/80 border border-heartwood-400/20">
+                                    <span class="font-mono text-xs text-forest-400 font-bold block mb-1">✓ FUNDO ENCAIXADO E TRAVADO</span>
+                                    <p class="text-xs sm:text-sm text-heartwood-200">Nada de fundo fino soltando prego: trabalhamos com rasgo usinado e travamento estrutural que impede o móvel de empenar.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-bark-900/80 border border-heartwood-400/20">
+                                    <span class="font-mono text-xs text-forest-400 font-bold block mb-1">✓ TAMPOS ENGR0SSADOS (36MM+)</span>
+                                    <p class="text-xs sm:text-sm text-heartwood-200">Bancadas, mesas e painéis com estrutura dupla colada e prensada, garantindo imponência visual e zero envergamento.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-bark-900/80 border border-heartwood-400/20">
+                                    <span class="font-mono text-xs text-forest-400 font-bold block mb-1">✓ PRAZO CUMPRIDO NO CONTRATO</span>
+                                    <p class="text-xs sm:text-sm text-heartwood-200">Como a produção está nas minhas mãos, você sabe exatamente o dia do corte, da entrega e da finalização na sua casa.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Técnico de Autoridade do Mestre Marceneiro -->
+                        <div class="lg:col-span-5">
+                            <div class="wood-card p-7 rounded-3xl border-heartwood-400/35 relative overflow-hidden">
+                                <div class="flex items-center gap-4 pb-6 mb-6 border-b border-heartwood-400/20">
+                                    <div class="w-16 h-16 rounded-2xl bg-forest-800 border-2 border-forest-500 flex items-center justify-center shrink-0 shadow-lg">
+                                        <span class="font-display font-extrabold text-3xl text-heartwood-100">R</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-xl text-heartwood-100">Rogério Móveis Planejados</h3>
+                                        <p class="font-mono text-xs text-heartwood-300 mt-0.5">Atendimento Direto • Rio de Janeiro & Região</p>
+                                        <span class="inline-block mt-2 px-2.5 py-0.5 rounded bg-forest-900 border border-forest-500/50 font-mono text-[11px] text-forest-400">
+                                            WhatsApp: (21) 98281-4880
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-4 font-mono text-xs">
+                                    <div class="flex justify-between py-2 border-b border-heartwood-400/15">
+                                        <span class="text-heartwood-300">Estrutura Padrão:</span>
+                                        <span class="text-heartwood-100 font-semibold">MDF 18mm / Naval</span>
+                                    </div>
+                                    <div class="flex justify-between py-2 border-b border-heartwood-400/15">
+                                        <span class="text-heartwood-300">Colagem de Borda:</span>
+                                        <span class="text-heartwood-100 font-semibold">Adesivo PUR Alta Resistência</span>
+                                    </div>
+                                    <div class="flex justify-between py-2 border-b border-heartwood-400/15">
+                                        <span class="text-heartwood-300">Sistemas de Correr:</span>
+                                        <span class="text-heartwood-100 font-semibold">Antidescarrilamento + Amortecedor</span>
+                                    </div>
+                                    <div class="flex justify-between py-2">
+                                        <span class="text-heartwood-300">Garantia & Pós-Obra:</span>
+                                        <span class="text-forest-400 font-bold">Direto com o Rogério</span>
+                                    </div>
+                                </div>
+
+                                <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Rog%C3%A9rio!%20Gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20marcenaria%20sob%20medida."
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="btn-forest-cta w-full mt-7 py-3.5 px-5 rounded-2xl font-bold text-sm text-center block">
+                                    Falar Agora no WhatsApp (21) 98281-4880
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
+        </section>
+
+        <!-- SEÇÃO 5: CATÁLOGO DE AMBIENTES PLANEJADOS (ESPECIFICAÇÕES REAIS) -->
+        <section id="ambientes" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="wood-panel p-6 sm:p-8 rounded-3xl max-w-3xl mb-12">
+                    <span class="inline-block px-3 py-1 rounded-lg forest-highlight-badge font-mono text-xs uppercase tracking-widest mb-3">
+                        Soluções Sob Medida
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-heartwood-100 mb-3">
+                        Ambientes projetados para uso intenso e acabamento de alto padrão
+                    </h2>
+                    <p class="text-heartwood-200 text-base">
+                        Cada ambiente exige um tipo de chapa, ferragem e proteção específica contra calor, peso e umidade. Veja como executamos cada projeto:
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Card 1: Cozinhas Gourmet -->
+                    <div class="wood-card p-7 rounded-3xl flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs px-3 py-1 rounded-lg bg-bark-950 text-heartwood-300 border border-heartwood-400/25">01 • ÁREA ÚMIDA</span>
+                                <span class="font-mono text-xs text-forest-400 font-semibold">MDF ULTRA / NAVAL</span>
+                            </div>
+                            <h3 class="font-display font-bold text-2xl text-heartwood-100 mb-3">Cozinhas Planejadas & Área Gourmet</h3>
+                            <p class="text-sm text-heartwood-200 leading-relaxed mb-5">
+                                Gabinetes inferiores reforçados para suportar pedras pesadas (granito, quartzo, porcelanato), gavetões para panelas com corrediças de extração total e proteção total contra vapor e água.
+                            </p>
+                            <ul class="space-y-2 text-xs font-mono text-heartwood-300 mb-6">
+                                <li>• Base blindada e fita de borda PUR</li>
+                                <li>• Portas basculantes com pistão a gás</li>
+                                <li>• Divisores de talheres e porta-temperos</li>
+                            </ul>
+                        </div>
+                        <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Rog%C3%A9rio!%20Quero%20um%20or%C3%A7amento%20para%20Cozinha%20Planejada."
+                           target="_blank" rel="noopener noreferrer"
+                           class="btn-forest-cta py-3 px-4 rounded-xl text-xs font-bold text-center">
+                            Orçar Cozinha Sob Medida
+                        </a>
+                    </div>
+
+                    <!-- Card 2: Dormitórios & Closets -->
+                    <div class="wood-card p-7 rounded-3xl flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs px-3 py-1 rounded-lg bg-bark-950 text-heartwood-300 border border-heartwood-400/25">02 • APROVEITAMENTO TOTAL</span>
+                                <span class="font-mono text-xs text-forest-400 font-semibold">ATÉ O TETO</span>
+                            </div>
+                            <h3 class="font-display font-bold text-2xl text-heartwood-100 mb-3">Guarda-Roupas & Closets</h3>
+                            <p class="text-sm text-heartwood-200 leading-relaxed mb-5">
+                                Aproveitamento do piso ao teto sem frestas acumulando poeira. Portas de correr com desempenador interno (nunca empenam), sapateiras deslizantes, cabideiros oblongos reforçados e iluminação em fita LED embutida.
+                            </p>
+                            <ul class="space-y-2 text-xs font-mono text-heartwood-300 mb-6">
+                                <li>• Trilhos em alumínio anodizado</li>
+                                <li>• Gavetas com frente em vidro ou cavada</li>
+                                <li>• Fechamento perfeito no gesso</li>
+                            </ul>
+                        </div>
+                        <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Rog%C3%A9rio!%20Quero%20um%20or%C3%A7amento%20para%20Guarda-Roupa%20/%20Closet."
+                           target="_blank" rel="noopener noreferrer"
+                           class="btn-forest-cta py-3 px-4 rounded-xl text-xs font-bold text-center">
+                            Orçar Dormitório ou Closet
+                        </a>
+                    </div>
+
+                    <!-- Card 3: Salas, Painéis Ripados & Home Office -->
+                    <div class="wood-card p-7 rounded-3xl flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs px-3 py-1 rounded-lg bg-bark-950 text-heartwood-300 border border-heartwood-400/25">03 • ACABAMENTO NOBRE</span>
+                                <span class="font-mono text-xs text-forest-400 font-semibold">FIAÇÃO OCULTA</span>
+                            </div>
+                            <h3 class="font-display font-bold text-2xl text-heartwood-100 mb-3">Painéis Ripados, Racks & Escritórios</h3>
+                            <p class="text-sm text-heartwood-200 leading-relaxed mb-5">
+                                Painéis ripados fabricados ripa por ripa na marcenaria com passagem oculta de cabos HDMI/rede, racks suspensos com fixação invisível de alta carga e bancadas de trabalho ergonômicas.
+                            </p>
+                            <ul class="space-y-2 text-xs font-mono text-heartwood-300 mb-6">
+                                <li>• Ripado real com espaçamento uniforme</li>
+                                <li>• Tampos engrossados de 36mm a 50mm</li>
+                                <li>• Acesso fácil para manutenção elétrica</li>
+                            </ul>
+                        </div>
+                        <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Rog%C3%A9rio!%20Quero%20um%20or%C3%A7amento%20para%20Painel%20Ripado%20/%20Sala%20/%20Escrit%C3%B3rio."
+                           target="_blank" rel="noopener noreferrer"
+                           class="btn-forest-cta py-3 px-4 rounded-xl text-xs font-bold text-center">
+                            Orçar Sala ou Escritório
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 6: FECHAMENTO FORTE DE VENDAS & CONTATO DIRETO -->
+        <section id="contato" class="py-24 relative">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="wood-panel p-8 sm:p-14 rounded-3xl border-2 border-forest-500/50 text-center relative overflow-hidden">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full forest-highlight-badge font-mono text-xs uppercase tracking-widest mb-6">
+                        Orçamento Sem Compromisso • Atendimento Direto
+                    </div>
+
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-heartwood-100 leading-tight mb-5">
+                        Vai planejar seus móveis? Fale direto com quem vai cortar e montar na sua casa.
+                    </h2>
+
+                    <p class="text-base sm:text-lg text-heartwood-200 max-w-2xl mx-auto leading-relaxed mb-8">
+                        Mande a planta baixa, um rascunho com as medidas aproximadas ou fotos do ambiente no WhatsApp. Eu analiso tecnicamente e passo uma proposta clara, justa e detalhada.
+                    </p>
+
+                    <!-- Destaque Grande do Telefone / WhatsApp -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+                        <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Rog%C3%A9rio!%20Vi%20o%20site%20da%20Rog%C3%A9rio%20M%C3%B3veis%20Planejados%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento."
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-forest-cta px-8 py-5 rounded-2xl font-extrabold text-lg sm:text-xl flex items-center gap-3.5 shadow-2xl">
+                            <svg class="w-6 h-6 text-forest-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                            </svg>
+                            <span>Chamar no WhatsApp: (21) 98281-4880</span>
+                        </a>
+
+                        <button id="btn-copy-phone" type="button" class="px-6 py-5 rounded-2xl bg-bark-700 hover:bg-bark-600 border border-heartwood-400/35 text-heartwood-100 font-mono text-sm font-semibold cursor-pointer transition-colors">
+                            Copiar Número
+                        </button>
+                    </div>
+
+                    <p id="copy-feedback" class="font-mono text-xs text-forest-400 h-5" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="content-layer border-t border-heartwood-400/20 bg-bark-950/95 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <!-- Logo no Rodapé -->
+            <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-bark-800 border border-heartwood-400/45 flex items-center justify-center">
+                    <svg class="w-6 h-6" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="16" stroke="#C99A63" stroke-width="1.5" stroke-dasharray="3 2"/>
+                        <path d="M9 10V30H29" stroke="#27AE60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M14 25V12H21.5C24.2 12 26 13.7 26 16.2C26 18.5 24.4 20.1 21.9 20.4L26.5 25M14 20.3H21.2" stroke="#F3E7D3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="block font-display font-bold text-base text-heartwood-100">ROGÉRIO MÓVEIS PLANEJADOS</span>
+                    <span class="block font-mono text-xs text-heartwood-300">Do corte bruto na marcenaria à montagem final na sua casa.</span>
+                </div>
+            </div>
+
+            <div class="text-center md:text-right font-mono text-xs text-heartwood-300 space-y-1">
+                <p>Contato Direto / WhatsApp: <a href="https://wa.me/5521982814880" target="_blank" rel="noopener noreferrer" class="text-forest-400 font-bold hover:underline">(21) 98281-4880</a></p>
+                <p class="text-heartwood-200/60">© 2026 Rogério Móveis Planejados. Todos os direitos reservados.</p>
+            </div>
         </div>
+    </footer>
 
-        <!-- Pilha Interativa de Lâminas de Carvalho que abrem em leque no scroll -->
-        <div class="fan-veneer-stage" id="fanVeneerStage" aria-label="Amostras de lâminas de Carvalho">
-          <div class="veneer-blade blade-1">
-            <span>01 • Carvalho Natural</span>
-            <small>Lâmina selecionada com veio catedral</small>
-          </div>
-          <div class="veneer-blade blade-2">
-            <span>02 • Núcleo Estrutural 22mm</span>
-            <small>Alta densidade e resistência à umidade</small>
-          </div>
-          <div class="veneer-blade blade-3">
-            <span>03 • Verniz Poliuretano Fosco</span>
-            <small>Toque aveludado e proteção contra riscos</small>
-          </div>
-          <div class="veneer-blade blade-4">
-            <span>04 • Perfil Metalon & Latão</span>
-            <small>Estrutura metálica com pintura eletrostática</small>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    <!-- BOTÃO FLUTUANTE WHATSAPP DISCRETO E ELEGANTE -->
+    <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Rog%C3%A9rio!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20or%C3%A7amento."
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Falar com Rogério Móveis Planejados no WhatsApp"
+       class="fixed bottom-5 right-5 z-50 btn-forest-cta p-4 rounded-2xl shadow-2xl flex items-center gap-2.5 group">
+        <svg class="w-6 h-6 text-forest-400" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        <span class="hidden sm:inline font-bold text-sm pr-1">Orçamento Rápido</span>
+    </a>
 
-  <!-- SEÇÃO PROCESSO (#como-funciona) - Predominância 60% Carvalho -->
-  <section id="como-funciona" class="section-oak">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow dark">MÉTODO ROGÉRIO PLANEJADOS</span>
-        <h2>Como tiramos seu projeto do papel</h2>
-      </div>
+    <!-- SCRIPT: THREE.JS PROCEDURAL OAK WOOD + GSAP SCROLLTRIGGER + CONFIGURADOR -->
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            // =========================================================================
+            // 1. TEXTURA PROCEDURAL DE VEIOS DE MADEIRA CARVALHO (CANVAS 2D -> THREE.JS)
+            // =========================================================================
+            function createOakWoodTexture(baseHex, grainHex, highlightHex) {
+                const canvas = document.createElement('canvas');
+                canvas.width = 512;
+                canvas.height = 512;
+                const ctx = canvas.getContext('2d');
 
-      <div class="grid-3">
-        <article class="oak-card">
-          <span class="step-num">01</span>
-          <h3>Medição a Laser no Local</h3>
-          <p>Mapeamos prumo de paredes, pontos elétricos e hidráulicos no Rio de Janeiro e região antes de riscar a primeira chapa.</p>
-        </article>
-        <article class="oak-card">
-          <span class="step-num">02</span>
-          <h3>Prototipagem 3D & Aprovação</h3>
-          <p>Você visualiza cada gaveta, divisão interna e acabamento em escala real antes da produção começar.</p>
-        </article>
-        <article class="oak-card">
-          <span class="step-num">03</span>
-          <h3>Fabricação & Instalação Limpa</h3>
-          <p>Montagem executada pela nossa própria equipe técnica, com proteção de piso e regulagem fina de todas as portas.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+                ctx.fillStyle = baseHex;
+                ctx.fillRect(0, 0, 512, 512);
 
-  <!-- FAIXA MACRO DE MADEIRA (PARALLAX FULL-BLEED) -->
-  <section class="macro-wood-parallax" aria-label="Detalhe macro de veios de Carvalho">
-    <div class="parallax-bg" id="macroWoodBg"></div>
-    <div class="parallax-overlay"></div>
-    <div class="container parallax-content">
-      <blockquote>“A precisão do corte define a durabilidade do móvel.”</blockquote>
-      <cite>— Rogério Móveis Planejados</cite>
-    </div>
-  </section>
+                // Fibras longitudinais naturais do carvalho
+                for (let i = 0; i < 420; i++) {
+                    const x = Math.random() * 512;
+                    const width = 0.6 + Math.random() * 2.2;
+                    ctx.strokeStyle = i % 3 === 0 ? highlightHex : grainHex;
+                    ctx.globalAlpha = 0.08 + Math.random() * 0.16;
+                    ctx.lineWidth = width;
 
-  <!-- CATÁLOGO & PROJETOS (#projetos) -->
-  <section id="projetos" class="section-dark">
-    <div class="container">
-      <div class="section-head split">
-        <div>
-          <span class="eyebrow">PORTFÓLIO SOB MEDIDA</span>
-          <h2>Ambientes assinados</h2>
-        </div>
-        <p>Selecione uma linha abaixo para carregar o modelo no configurador 3D ou solicitar medidas personalizadas.</p>
-      </div>
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    let curX = x;
+                    for (let y = 0; y <= 512; y += 32) {
+                        curX += Math.sin(y * 0.025 + i) * 1.4;
+                        ctx.lineTo(curX, y);
+                    }
+                    ctx.stroke();
+                }
 
-      <div id="catalogGrid" class="cat-grid">
-        <article class="work-card" data-preset="cozinha">
-          <div class="work-thumb oak-tex-1">
-            <span class="tag">Cozinha Gourmet</span>
-          </div>
-          <div class="work-body">
-            <h3>Cozinha Ilha em Carvalho & Grafite</h3>
-            <p>Armários aéreos com amortecimento, torre quente ventilada e painel ripado contínuo.</p>
-          </div>
-        </article>
+                // Poros finos característicos da lâmina de carvalho
+                ctx.globalAlpha = 0.22;
+                ctx.fillStyle = grainHex;
+                for (let p = 0; p < 950; p++) {
+                    const px = Math.random() * 512;
+                    const py = Math.random() * 512;
+                    ctx.fillRect(px, py, 1, 6 + Math.random() * 14);
+                }
 
-        <article class="work-card" data-preset="sala">
-          <div class="work-thumb oak-tex-2">
-            <span class="tag">Living & Home Theater</span>
-          </div>
-          <div class="work-body">
-            <h3>Painel Ripado com Rack Suspenso</h3>
-            <p>Passagem oculta de cabos, gavetões com fecho toque e iluminação LED embutida.</p>
-          </div>
-        </article>
+                const texture = new THREE.CanvasTexture(canvas);
+                texture.wrapS = THREE.RepeatWrapping;
+                texture.wrapT = THREE.RepeatWrapping;
+                return texture;
+            }
 
-        <article class="work-card" data-preset="dormitorio">
-          <div class="work-thumb oak-tex-3">
-            <span class="tag">Suíte Master</span>
-          </div>
-          <div class="work-body">
-            <h3>Closet & Guarda-Roupa Floor-to-Ceiling</h3>
-            <p>Portas com perfil puxador em alumínio bronze, sapateiras telescópicas e divisorias em linho.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
+            const naturalOakTex = createOakWoodTexture('#B9844B', '#5A371B', '#E2BC8A');
+            const ebonyOakTex   = createOakWoodTexture('#382316', '#160C06', '#69452E');
 
-  <!-- ORÇAMENTO & CONTATO DIRETO -->
-  <section id="contato" class="section-oak-alt">
-    <div class="container contact-grid">
-      <div class="contact-info">
-        <span class="eyebrow dark">ATENDIMENTO DIRETO COM O MARCENEIRO</span>
-        <h2>Solicite seu projeto sob medida</h2>
-        <p>Envie as medidas aproximadas do ambiente ou planta baixa. Respondemos rapidamente pelo WhatsApp.</p>
+            // =========================================================================
+            // 2. INICIALIZAÇÃO DA CENA THREE.JS (PALCO FIXO REATIVO AO SCROLL)
+            // =========================================================================
+            const stageEl = document.getElementById('webgl-stage');
+            const scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x1E120B, 0.042);
 
-        <div class="direct-contact-card">
-          <span>WhatsApp & Telefone</span>
-          <a href="https://wa.me/5521982814880" target="_blank" rel="noopener" class="phone-highlight">
-            (21) 98281-4880
-          </a>
-          <small>Rogério Móveis Planejados • Atendimento presencial e online</small>
-        </div>
-      </div>
+            const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+            camera.position.set(3.2, 2.1, 6.2);
 
-      <form id="quoteForm" class="quote-form">
-        <div class="form-row">
-          <label for="clientName">Seu nome</label>
-          <input type="text" id="clientName" name="name" placeholder="Ex: Carlos Eduardo" required />
-        </div>
-        <div class="form-row">
-          <label for="clientPhone">WhatsApp para retorno</label>
-          <input type="tel" id="clientPhone" name="phone" placeholder="(21) 99999-9999" required />
-        </div>
-        <div class="form-row">
-          <label for="projectType">Ambiente desejado</label>
-          <select id="projectType" name="type">
-            <option value="Cozinha Planejada">Cozinha Planejada</option>
-            <option value="Sala / Painel Ripado">Sala / Painel Ripado</option>
-            <option value="Quarto / Closet">Quarto / Closet</option>
-            <option value="Banheiro / Área Gourmet">Banheiro / Área Gourmet</option>
-            <option value="Projeto Completo">Apartamento / Casa Completa</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <label for="projectNotes">Medidas ou detalhes do projeto</label>
-          <textarea id="projectNotes" name="notes" rows="3" placeholder="Ex: Parede de 3,20m, acabamento em Carvalho..."></textarea>
-        </div>
-        <button type="submit" class="btn-dark full-width">Enviar para WhatsApp (21) 98281-4880</button>
-      </form>
-    </div>
-  </section>
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.15;
+            stageEl.appendChild(renderer.domElement);
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>ROGÉRIO MÓVEIS PLANEJADOS</strong>
-        <p>Marcenaria de precisão • Projetos exclusivos sob medida</p>
-      </div>
-      <div class="footer-right">
-        <a href="https://wa.me/5521982814880" target="_blank" rel="noopener">WhatsApp: (21) 98281-4880</a>
-        <span>© 2026 Rogério Móveis Planejados. Todos os direitos reservados.</span>
-      </div>
-    </div>
-  </footer>
+            // Iluminação de Oficina Fina (Quente Carvalho + Realce Verde Esmeralda Sutil)
+            const ambientLight = new THREE.AmbientLight(0xF3E7D3, 0.55);
+            scene.add(ambientLight);
 
-  <!-- Carregamento Modular (Incluindo o novo app-scroll-story.js) -->
-  <script type="module">
-    const mods = [
-      './app/app-scroll-story.js'
-    ];
-    for (const m of mods) {
-      import(m).catch(err => console.warn('Módulo opcional não encontrado:', m, err));
-    }
+            const keyLight = new THREE.DirectionalLight(0xFFE7C7, 1.45);
+            keyLight.position.set(5, 8, 6);
+            keyLight.castShadow = true;
+            keyLight.shadow.mapSize.width = 1024;
+            keyLight.shadow.mapSize.height = 1024;
+            scene.add(keyLight);
 
-    // Integração direta do formulário com o WhatsApp (21) 98281-4880
-    document.getElementById('quoteForm')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('clientName').value.trim();
-      const phone = document.getElementById('clientPhone').value.trim();
-      const type = document.getElementById('projectType').value;
-      const notes = document.getElementById('projectNotes').value.trim();
-      const msg = `Olá Rogério! Meu nome é *${name}* (${phone}).\nGostaria de um orçamento para: *${type}*.\nDetalhes: ${notes || 'A combinar'}`;
-      window.open(`https://wa.me/5521982814880?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-    });
-  </script>
+            const rimLight = new THREE.DirectionalLight(0x27AE60, 0.55);
+            rimLight.position.set(-6, 3, -4);
+            scene.add(rimLight);
+
+            const warmFill = new THREE.PointLight(0xD8B07C, 0.85, 18);
+            warmFill.position.set(0, 1.5, 3.5);
+            scene.add(warmFill);
+
+            // =========================================================================
+            // 3. CONSTRUÇÃO DO MÓDULO PLANEJADO EM CARVALHO (ENCAIXES, PRATELEIRAS, PORTAS)
+            // =========================================================================
+            const cabinetGroup = new THREE.Group();
+            cabinetGroup.position.set(1.35, -0.35, 0);
+            scene.add(cabinetGroup);
+
+            // Materiais de Marcenaria
+            const woodMat = new THREE.MeshStandardMaterial({
+                map: naturalOakTex,
+                roughness: 0.48,
+                metalness: 0.06
+            });
+
+            const backPanelMat = new THREE.MeshStandardMaterial({
+                color: 0x362317,
+                roughness: 0.65
+            });
+
+            const metalHardwareMat = new THREE.MeshStandardMaterial({
+                color: 0xB8C2CC,
+                roughness: 0.25,
+                metalness: 0.85
+            });
+
+            const greenAccentMat = new THREE.MeshStandardMaterial({
+                color: 0x1B7A43,
+                emissive: 0x0D3D22,
+                roughness: 0.35
+            });
+
+            // Dimensões reais proporcionais (Módulo 1.80m x 2.10m x 0.55m)
+            const W = 2.0;
+            const H = 2.35;
+            const D = 0.68;
+            const T = 0.055; // Espessura chapa 18mm escalada
+
+            function createBoard(w, h, d, mat = woodMat) {
+                const geo = new THREE.BoxGeometry(w, h, d);
+                const mesh = new THREE.Mesh(geo, mat);
+                mesh.castShadow = true;
+                mesh.receiveShadow = true;
+                return mesh;
+            }
+
+            // Peças estruturais com posições base e offsets explodidos
+            const parts = [];
+
+            // Rodapé / Base nivelada
+            const plinth = createBoard(W - 0.06, 0.14, D - 0.08, backPanelMat);
+            plinth.position.set(0, -H / 2 + 0.07, -0.02);
+            cabinetGroup.add(plinth);
+            parts.push({ mesh: plinth, base: plinth.position.clone(), explode: new THREE.Vector3(0, -0.45, 0) });
+
+            // Base Inferior
+            const bottomBoard = createBoard(W, T, D);
+            bottomBoard.position.set(0, -H / 2 + 0.14 + T / 2, 0);
+            cabinetGroup.add(bottomBoard);
+            parts.push({ mesh: bottomBoard, base: bottomBoard.position.clone(), explode: new THREE.Vector3(0, -0.25, 0) });
+
+            // Chapéu / Tampo Superior Engrossado (36mm)
+            const topBoard = createBoard(W + 0.04, T * 1.6, D + 0.03);
+            topBoard.position.set(0, H / 2 + T * 0.3, 0.01);
+            cabinetGroup.add(topBoard);
+            parts.push({ mesh: topBoard, base: topBoard.position.clone(), explode: new THREE.Vector3(0, 0.48, 0) });
+
+            // Lateral Esquerda
+            const leftSide = createBoard(T, H - 0.14, D);
+            leftSide.position.set(-W / 2 + T / 2, 0.07, 0);
+            cabinetGroup.add(leftSide);
+            parts.push({ mesh: leftSide, base: leftSide.position.clone(), explode: new THREE.Vector3(-0.55, 0, 0) });
+
+            // Lateral Direita
+            const rightSide = createBoard(T, H - 0.14, D);
+            rightSide.position.set(W / 2 - T / 2, 0.07, 0);
+            cabinetGroup.add(rightSide);
+            parts.push({ mesh: rightSide, base: rightSide.position.clone(), explode: new THREE.Vector3(0.55, 0, 0) });
+
+            // Divisória Central Vertical
+            const centerDivider = createBoard(T * 0.85, H - 0.14 - T, D - 0.06);
+            centerDivider.position.set(0, 0.07, -0.02);
+            cabinetGroup.add(centerDivider);
+            parts.push({ mesh: centerDivider, base: centerDivider.position.clone(), explode: new THREE.Vector3(0, 0, 0.15) });
+
+            // Fundo Encaixado (6mm)
+            const backPanel = createBoard(W - T * 1.4, H - 0.18, 0.02, backPanelMat);
+            backPanel.position.set(0, 0.07, -D / 2 + 0.025);
+            cabinetGroup.add(backPanel);
+            parts.push({ mesh: backPanel, base: backPanel.position.clone(), explode: new THREE.Vector3(0, 0, -0.58) });
+
+            // Prateleiras Internas + Cavilhas de Fixação
+            const shelfHeights = [-0.42, 0.12, 0.65];
+            shelfHeights.forEach((sy, idx) => {
+                const shelfL = createBoard(W / 2 - T * 1.5, T * 0.8, D - 0.10);
+                shelfL.position.set(-W / 4, sy, -0.02);
+                cabinetGroup.add(shelfL);
+                parts.push({ mesh: shelfL, base: shelfL.position.clone(), explode: new THREE.Vector3(-0.22, idx * 0.06, 0.28) });
+
+                const shelfR = createBoard(W / 2 - T * 1.5, T * 0.8, D - 0.10);
+                shelfR.position.set(W / 4, sy, -0.02);
+                cabinetGroup.add(shelfR);
+                parts.push({ mesh: shelfR, base: shelfR.position.clone(), explode: new THREE.Vector3(0.22, idx * 0.06, 0.28) });
+            });
+
+            // Gavetas Internas Inferiores com Corrediças Metálicas
+            [-0.82, -0.64].forEach((gy, i) => {
+                const drawerFront = createBoard(W / 2 - T * 1.7, 0.15, 0.035);
+                drawerFront.position.set(-W / 4, gy, D / 2 - 0.06);
+                cabinetGroup.add(drawerFront);
+                parts.push({ mesh: drawerFront, base: drawerFront.position.clone(), explode: new THREE.Vector3(-0.25, -0.05, 0.55 + i * 0.12) });
+
+                // Corrediça metálica
+                const rail = createBoard(0.015, 0.03, D - 0.14, metalHardwareMat);
+                rail.position.set(-W / 2 + T + 0.01, gy, -0.02);
+                cabinetGroup.add(rail);
+            });
+
+            // Fita LED embutida sutil na prateleira superior (Realce Verde Esmeralda)
+            const ledStrip = createBoard(W - T * 2.2, 0.012, 0.015, greenAccentMat);
+            ledStrip.position.set(0, H / 2 - 0.04, D / 2 - 0.08);
+            cabinetGroup.add(ledStrip);
+
+            // Portas Articuladas (Pivô nas laterais para abrir realisticamente)
+            const doorH = H - 0.16;
+            const doorW = W / 2 - 0.015;
+
+            const leftDoorPivot = new THREE.Group();
+            leftDoorPivot.position.set(-W / 2 + 0.01, 0.07, D / 2 + 0.015);
+            cabinetGroup.add(leftDoorPivot);
+
+            const leftDoor = createBoard(doorW, doorH, 0.032);
+            leftDoor.position.set(doorW / 2, 0, 0);
+            leftDoorPivot.add(leftDoor);
+
+            // Puxador Perfil Usinado Esquerdo
+            const handleL = createBoard(0.018, 0.48, 0.022, metalHardwareMat);
+            handleL.position.set(doorW - 0.045, 0, 0.022);
+            leftDoorPivot.add(handleL);
+
+            const rightDoorPivot = new THREE.Group();
+            rightDoorPivot.position.set(W / 2 - 0.01, 0.07, D / 2 + 0.015);
+            cabinetGroup.add(rightDoorPivot);
+
+            const rightDoor = createBoard(doorW, doorH, 0.032);
+            rightDoor.position.set(-doorW / 2, 0, 0);
+            rightDoorPivot.add(rightDoor);
+
+            // Puxador Perfil Usinado Direito
+            const handleR = createBoard(0.018, 0.48, 0.022, metalHardwareMat);
+            handleR.position.set(-doorW + 0.045, 0, 0.022);
+            rightDoorPivot.add(handleR);
+
+            // Partículas Finas de Serragem Dourada Flutuando no Ambiente
+            const dustCount = 140;
+            const dustGeo = new THREE.BufferGeometry();
+            const dustPositions = new Float32Array(dustCount * 3);
+            for (let i = 0; i < dustCount * 3; i += 3) {
+                dustPositions[i]     = (Math.random() - 0.5) * 14;
+                dustPositions[i + 1] = (Math.random() - 0.5) * 10;
+                dustPositions[i + 2] = (Math.random() - 0.5) * 10;
+            }
+            dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
+            const dustMat = new THREE.PointsMaterial({
+                color: 0xD8B07C,
+                size: 0.035,
+                transparent: true,
+                opacity: 0.45
+            });
+            const dustParticles = new THREE.Points(dustGeo, dustMat);
+            scene.add(dustParticles);
+
+            // =========================================================================
+            // 4. ESTADO DO CONFIGURADOR 3D + INTERAÇÃO MOUSE / TOUCH
+            // =========================================================================
+            const state = {
+                finish: 'Carvalho Mel (Veio Natural 18mm)',
+                doorsOpen: false,
+                exploded: false,
+                targetDoorAngle: 0,
+                targetExplode: 0,
+                currentExplode: 0,
+                userRotY: -0.35,
+                userRotX: 0.06,
+                scrollRotY: 0,
+                isDragging: false,
+                prevMouse: { x: 0, y: 0 }
+            };
+
+            const btnNatural = document.getElementById('btn-finish-natural');
+            const btnEbony   = document.getElementById('btn-finish-ebony');
+            const btnDoor    = document.getElementById('btn-door-open');
+            const btnExplode = document.getElementById('btn-explode-view');
+            const btnQuote3d = document.getElementById('btn-quote-3d');
+            const statusTag  = document.getElementById('model-status-tag');
+            const techReadout = document.getElementById('technical-readout');
+
+            // Alternar acabamento Carvalho Mel
+            btnNatural.addEventListener('click', () => {
+                woodMat.map = naturalOakTex;
+                woodMat.needsUpdate = true;
+                state.finish = 'Carvalho Mel (Veio Natural 18mm)';
+                btnNatural.classList.add('active');
+                btnEbony.classList.remove('active');
+                statusTag.textContent = 'Carvalho Mel • 18mm';
+                techReadout.textContent = 'Estrutura em MDF Carvalho Mel 18mm, fita de borda PUR, fundo encaixado de 6mm e dobradiças caneco 35mm com amortecedor.';
+            });
+
+            // Alternar acabamento Carvalho Ébano
+            btnEbony.addEventListener('click', () => {
+                woodMat.map = ebonyOakTex;
+                woodMat.needsUpdate = true;
+                state.finish = 'Carvalho Ébano (Casca Escura 18mm)';
+                btnEbony.classList.add('active');
+                btnNatural.classList.remove('active');
+                statusTag.textContent = 'Carvalho Ébano • 18mm';
+                techReadout.textContent = 'Estrutura em MDF Carvalho Ébano 18mm de alta densidade, textura profunda da casca, bordas blindadas PUR e corrediças telescópicas reforçadas.';
+            });
+
+            // Abrir / Fechar Portas
+            btnDoor.addEventListener('click', () => {
+                state.doorsOpen = !state.doorsOpen;
+                state.targetDoorAngle = state.doorsOpen ? 1.45 : 0;
+                btnDoor.classList.toggle('active', state.doorsOpen);
+            });
+
+            // Vista Explodida dos Encaixes
+            btnExplode.addEventListener('click', () => {
+                state.exploded = !state.exploded;
+                state.targetExplode = state.exploded ? 1 : 0;
+                btnExplode.classList.toggle('active', state.exploded);
+                if (state.exploded && !state.doorsOpen) {
+                    state.doorsOpen = true;
+                    state.targetDoorAngle = 1.25;
+                    btnDoor.classList.add('active');
+                }
+            });
+
+            // Enviar configuração atual direto para o WhatsApp do Rogério
+            btnQuote3d.addEventListener('click', () => {
+                const msg = `Olá Rogério! Testei o simulador 3D no seu site e quero um orçamento com acabamento em *${state.finish}*.`;
+                const url = `https://wa.me/5521982814880?text=${encodeURIComponent(msg)}`;
+                window.open(url, '_blank', 'noopener,noreferrer');
+            });
+
+            // Interação de Rotação 360° na Zona do Simulador (Mouse & Touch)
+            const interactionZone = document.getElementById('stage-interaction-zone');
+            
+            function startDrag(x, y) {
+                state.isDragging = true;
+                state.prevMouse = { x, y };
+                stageEl.classList.add('interactive-mode');
+            }
+
+            function moveDrag(x, y) {
+                if (!state.isDragging) return;
+                const dx = x - state.prevMouse.x;
+                const dy = y - state.prevMouse.y;
+                state.userRotY += dx * 0.008;
+                state.userRotX = Math.max(-0.35, Math.min(0.45, state.userRotX + dy * 0.005));
+                state.prevMouse = { x, y };
+            }
+
+            function endDrag() {
+                state.isDragging = false;
+                stageEl.classList.remove('interactive-mode');
+            }
+
+            interactionZone.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
+            window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+            window.addEventListener('mouseup', endDrag);
+
+            interactionZone.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            window.addEventListener('touchmove', (e) => {
+                if (state.isDragging && e.touches.length === 1) {
+                    moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+            window.addEventListener('touchend', endDrag);
+
+            // =========================================================================
+            // 5. GSAP + SCROLLTRIGGER (COREOGRAFIA DE SCROLL & REVELAÇÕES)
+            // =========================================================================
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Barra de progresso superior
+            window.addEventListener('scroll', () => {
+                const docH = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docH > 0 ? (window.scrollY / docH) * 100 : 0;
+                document.getElementById('scroll-progress').style.width = `${pct}%`;
+            }, { passive: true });
+
+            // Animação de entrada Hero
+            gsap.from('.hero-animate', {
+                y: 28,
+                opacity: 0,
+                duration: 0.9,
+                ease: 'power3.out'
+            });
+
+            // Revelação dos passos de produção
+            gsap.utils.toArray('.process-step').forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 86%',
+                        toggleActions: 'play none none reverse'
+                    },
+                    y: 32,
+                    opacity: 0,
+                    duration: 0.7,
+                    delay: (i % 2) * 0.12,
+                    ease: 'power2.out'
+                });
+            });
+
+            // Coreografia do Módulo 3D durante o Scroll da Página
+            gsap.to(state, {
+                scrollRotY: Math.PI * 1.15,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: 'body',
+                    start: 'top top',
+                    end: 'bottom bottom',
+                    scrub: 1.2
+                }
+            });
+
+            // Reposicionamento do Módulo 3D na seção do Configurador para alinhar à esquerda
+            ScrollTrigger.create({
+                trigger: '#configurador',
+                start: 'top 75%',
+                end: 'bottom 25%',
+                onEnter: () => {
+                    const isDesktop = window.innerWidth >= 1024;
+                    gsap.to(cabinetGroup.position, {
+                        x: isDesktop ? -1.45 : 0,
+                        y: isDesktop ? -0.15 : 0.45,
+                        z: isDesktop ? 0.55 : -0.6,
+                        duration: 0.9,
+                        ease: 'power3.out'
+                    });
+                },
+                onLeaveBack: () => {
+                    const isDesktop = window.innerWidth >= 1024;
+                    gsap.to(cabinetGroup.position, {
+                        x: isDesktop ? 1.35 : 0,
+                        y: -0.35,
+                        z: 0,
+                        duration: 0.9,
+                        ease: 'power3.out'
+                    });
+                }
+            });
+
+            // =========================================================================
+            // 6. BOTÃO COPIAR TELEFONE (SEM ALERT, USANDO EXEC_COMMAND + FEEDBACK VISUAL)
+            // =========================================================================
+            const copyBtn = document.getElementById('btn-copy-phone');
+            const copyFeedback = document.getElementById('copy-feedback');
+
+            copyBtn.addEventListener('click', () => {
+                const tempInput = document.createElement('input');
+                tempInput.value = '21 98281-4880';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    copyFeedback.textContent = '✓ Número (21) 98281-4880 copiado para a área de transferência!';
+                } catch (err) {
+                    copyFeedback.textContent = 'WhatsApp Rogério: (21) 98281-4880';
+                }
+                document.body.removeChild(tempInput);
+                setTimeout(() => { copyFeedback.textContent = ''; }, 4000);
+            });
+
+            // =========================================================================
+            // 7. RESPONSIVIDADE E LOOP DE RENDERIZAÇÃO WEBGL
+            // =========================================================================
+            function handleResize() {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+
+                if (window.innerWidth < 1024) {
+                    cabinetGroup.scale.set(0.75, 0.75, 0.75);
+                } else {
+                    cabinetGroup.scale.set(1, 1, 1);
+                }
+            }
+            window.addEventListener('resize', handleResize);
+            handleResize();
+
+            const clock = new THREE.Clock();
+
+            function animate() {
+                requestAnimationFrame(animate);
+                const elapsed = clock.getElapsedTime();
+
+                // Interpolação suave das portas com amortecimento (Slow-Motion)
+                leftDoorPivot.rotation.y += (-state.targetDoorAngle - leftDoorPivot.rotation.y) * 0.08;
+                rightDoorPivot.rotation.y += (state.targetDoorAngle - rightDoorPivot.rotation.y) * 0.08;
+
+                // Interpolação da vista explodida dos encaixes
+                state.currentExplode += (state.targetExplode - state.currentExplode) * 0.08;
+                parts.forEach((p) => {
+                    p.mesh.position.lerpVectors(p.base, p.base.clone().add(p.explode), state.currentExplode);
+                });
+
+                // Rotação combinada (Scroll + Arraste Manual + Flutuação Sutil)
+                cabinetGroup.rotation.y = state.userRotY + state.scrollRotY + Math.sin(elapsed * 0.45) * 0.05;
+                cabinetGroup.rotation.x = state.userRotX;
+
+                // Movimento sutil da poeira dourada de oficina
+                dustParticles.rotation.y = elapsed * 0.03;
+                dustParticles.position.y = Math.sin(elapsed * 0.4) * 0.15;
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+        });
+    </script>
 </body>
 </html>
-
+```
