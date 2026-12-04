@@ -43,6 +43,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
+    <!-- Conversor automático de .HEIC para navegadores Chrome/Android/Windows -->
+    <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+
     <style>
         html, body {
             background-color: #1C150F;
@@ -52,7 +55,7 @@
         }
 
         /* =====================================================================
-           2. BARRA DE PROGRESSO DE LEITURA (10% VERDE ESCURO FLORESTA)
+           21. BARRA DE PROGRESSO DE LEITURA (10% VERDE ESCURO FLORESTA)
            ===================================================================== */
         #readingProgress {
             position: fixed;
@@ -63,11 +66,11 @@
             background: linear-gradient(90deg, #1B4332 0%, #2D6A4F 55%, #40916C 100%);
             box-shadow: 0 0 10px rgba(64, 145, 108, 0.75);
             z-index: 9998;
-            transition: width 0.05s linear;
+            transition: width 0.06s linear;
         }
 
         /* =====================================================================
-           3. GRADIENTE AURORA / MESH ORGÂNICO
+           17. GRADIENTE AURORA / MESH ORGÂNICO
            ===================================================================== */
         @keyframes auroraDrift {
             0%, 100% {
@@ -96,7 +99,7 @@
         }
 
         /* =====================================================================
-           5. MORPHING / BLOBS FLUIDOS
+           19. MORPHING / BLOBS FLUIDOS
            ===================================================================== */
         @keyframes fluidMorph {
             0%, 100% {
@@ -121,7 +124,7 @@
         }
 
         /* =====================================================================
-           6 & 8. STAGGERED TEXT & TEXT MASK / REVEAL
+           13 & 16. STAGGERED TEXT & TEXT MASK / REVEAL
            ===================================================================== */
         .text-mask-box {
             display: inline-block;
@@ -149,7 +152,7 @@
         }
 
         /* =====================================================================
-           7. TYPEWRITER CURSOR
+           14. TYPEWRITER CURSOR
            ===================================================================== */
         @keyframes blinkCursor {
             0%, 49% { opacity: 1; }
@@ -167,7 +170,7 @@
         }
 
         /* =====================================================================
-           9. MARQUEE INFINITO
+           15. MARQUEE INFINITO
            ===================================================================== */
         @keyframes marqueeRun {
             0% { transform: translateX(0%); }
@@ -185,7 +188,45 @@
         }
 
         /* =====================================================================
-           12. ZOOM-IN / SCALE + 22. SKELETON SCREEN SHIMMER
+           5. SCROLL HORIZONTAL NATIVO SUAVE (TOUCH + DRAG + SNAP SEM TRAVAR)
+           ===================================================================== */
+        .horizontal-gallery-scroll {
+            display: flex;
+            gap: 1.25rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none; /* Firefox */
+            cursor: grab;
+        }
+
+        .horizontal-gallery-scroll::-webkit-scrollbar {
+            display: none; /* Chrome / Safari */
+        }
+
+        .horizontal-gallery-scroll.is-dragging {
+            scroll-snap-type: none;
+            scroll-behavior: auto;
+            cursor: grabbing;
+            user-select: none;
+        }
+
+        .horizontal-slide-item {
+            scroll-snap-align: center;
+        }
+
+        @media (min-width: 1024px) {
+            .horizontal-gallery-scroll {
+                gap: 2rem;
+            }
+            .horizontal-slide-item {
+                scroll-snap-align: start;
+            }
+        }
+
+        /* =====================================================================
+           3. ZOOM-IN / SCALE + 20. SKELETON SCREEN SHIMMER
            ===================================================================== */
         @keyframes skeletonShimmer {
             0% { background-position: -200% 0; }
@@ -227,7 +268,7 @@
         }
 
         /* =====================================================================
-           16. LIFT / ELEVAÇÃO & 17. TILT 3D
+           7. LIFT / ELEVAÇÃO & 11. TILT 3D
            ===================================================================== */
         .tilt-stage {
             perspective: 1100px;
@@ -264,7 +305,7 @@
         }
 
         /* =====================================================================
-           18. MAGNETIC BUTTON & 19. FILL / PREENCHIMENTO & 21. RIPPLE
+           8. MAGNETIC BUTTON & 9. FILL / PREENCHIMENTO & 12. RIPPLE
            ===================================================================== */
         .magnetic-wrap {
             display: inline-block;
@@ -333,7 +374,7 @@
         }
 
         /* =====================================================================
-           20. UNDERLINE ANIMADO
+           10. UNDERLINE ANIMADO
            ===================================================================== */
         .anim-underline {
             position: relative;
@@ -359,7 +400,7 @@
         }
 
         /* =====================================================================
-           23. ACCORDION SUAVE
+           22. ACCORDION SUAVE
            ===================================================================== */
         .accordion-body {
             display: grid;
@@ -383,7 +424,7 @@
             transform: rotate(45deg);
         }
 
-        /* Scrollbar */
+        /* Scrollbar geral */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #140E09; }
         ::-webkit-scrollbar-thumb { background: #4A3828; border-radius: 999px; }
@@ -393,11 +434,10 @@
 <body class="font-sans selection:bg-floresta selection:text-madeiraClara">
 
     <!-- ===================================================================== -->
-    <!-- 1. PRELOADER ARQUITETÔNICO COM RÉGUA SVG E CONTADOR 0-100%              -->
+    <!-- 23. PRELOADER ARQUITETÔNICO COM RÉGUA SVG E CONTADOR 0-100%             -->
     <!-- ===================================================================== -->
     <div id="preloader" class="fixed inset-0 z-[10000] bg-cascaProfunda flex flex-col items-center justify-center px-6">
         <div class="w-full max-w-md space-y-6 text-center">
-            <!-- Monograma + Assinatura -->
             <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-casca border border-bronze/45 shadow-xl mx-auto">
                 <span class="font-serif text-3xl font-extrabold text-madeiraClara">R</span>
             </div>
@@ -411,7 +451,6 @@
                 </p>
             </div>
 
-            <!-- Régua Técnica SVG animada -->
             <div class="relative pt-2">
                 <svg class="w-full h-8 text-madeira/35" viewBox="0 0 400 32" fill="none">
                     <line x1="0" y1="24" x2="400" y2="24" stroke="currentColor" stroke-width="1"/>
@@ -433,7 +472,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- 2. BARRA DE PROGRESSO DE LEITURA                                      -->
+    <!-- 21. BARRA DE PROGRESSO DE LEITURA                                     -->
     <!-- ===================================================================== -->
     <div id="readingProgress"></div>
 
@@ -496,16 +535,16 @@
     <!-- ===================================================================== -->
     <section id="inicio" class="relative bg-cascaMedia pt-28 pb-20 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-hidden border-b border-madeira/15">
         
-        <!-- 3. Gradiente Aurora / Mesh -->
+        <!-- 17. Gradiente Aurora / Mesh -->
         <div class="aurora-mesh"></div>
 
-        <!-- 4. Partículas Douradas de Serragem Fina -->
+        <!-- 18. Partículas Douradas de Serragem Fina -->
         <canvas id="sawdustCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-[1]"></canvas>
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                 
-                <!-- Coluna Esquerda: Nova Copy Autoral + Staggered Text + Typewriter -->
+                <!-- Coluna Esquerda: Staggered Text + Typewriter -->
                 <div class="lg:col-span-6 space-y-6">
                     <div class="hero-fade inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-cascaProfunda/85 border border-florestaViva/40">
                         <span class="w-2 h-2 rounded-full bg-florestaViva animate-pulse"></span>
@@ -517,7 +556,7 @@
                         <span data-stagger class="block italic text-madeira mt-1">marcenaria feita do zero por quem entende de estrutura.</span>
                     </h1>
 
-                    <!-- 7. Typewriter Dinâmico -->
+                    <!-- 14. Typewriter Dinâmico -->
                     <div class="hero-fade bg-cascaProfunda/75 border-l-4 border-florestaViva px-4 py-3 rounded-r-xl">
                         <span class="font-mono text-[11px] uppercase tracking-wider text-madeira/65 block mb-0.5">Na prática, todo dia:</span>
                         <p class="font-mono text-sm sm:text-base text-madeiraClara font-medium min-h-[1.6rem]">
@@ -548,12 +587,13 @@
 
                 <!-- Coluna Direita: Foto Real '427577.heic' com Skeleton Screen, Parallax e Tilt 3D -->
                 <div class="lg:col-span-6 hero-fade tilt-stage">
-                    <div class="lift-card rounded-2xl bg-cascaProfunda/90 p-3.5 sm:p-4 border border-madeira/20 shadow-2xl" data-parallax="-22">
+                    <div class="lift-card zoom-reveal rounded-2xl bg-cascaProfunda/90 p-3.5 sm:p-4 border border-madeira/20 shadow-2xl" data-parallax="-20">
                         <div class="tilt-sheen"></div>
                         <div class="photo-frame rounded-xl aspect-[16/11] cursor-pointer" onclick="openLightbox(0)">
                             <div class="skeleton-loader"></div>
                             <img src="427577.heic"
-                                 data-fallback="https://placehold.co/1200x825/140E09/E6D5BE?text=427577.heic+-+Estante+Estrutural+Piso-Teto"
+                                 data-alt-ext="427577.jpg"
+                                 data-fallback="https://placehold.co/1200x825/140E09/E6D5BE?text=427577+-+Estante+Estrutural+Piso-Teto"
                                  onload="handleImgLoad(this)"
                                  onerror="handleImgError(this)"
                                  alt="Estante Estrutural Piso-Teto feita do zero pelo Rogério">
@@ -578,7 +618,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 9. MARQUEE INFINITO (10% VERDE ESCURO FLORESTA)                       -->
+    <!-- 15. MARQUEE INFINITO (10% VERDE ESCURO FLORESTA)                      -->
     <!-- ===================================================================== -->
     <div class="marquee-container bg-floresta text-madeiraClara py-3.5 border-y border-florestaViva/35 overflow-hidden select-none">
         <div class="marquee-track font-mono text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase">
@@ -596,10 +636,10 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- 14. SCROLL HORIZONTAL — OBRAS REAIS ENTREGUES (30% CARVALHO CLARO)    -->
+    <!-- 5. SCROLL HORIZONTAL FLUIDO (SWIPE LATERAL + SETAS + PROGRESSO)       -->
     <!-- ===================================================================== -->
-    <section id="obras" class="bg-madeira text-casca py-20 sm:py-24 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
+    <section id="obras" class="bg-madeira text-casca py-16 sm:py-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-10">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                 <div class="max-w-2xl">
                     <span class="inline-block font-mono text-xs uppercase tracking-widest px-3 py-1 rounded bg-floresta text-madeiraClara font-semibold">
@@ -610,22 +650,47 @@
                         <span class="text-mask-box block italic text-floresta"><span class="mask-inner">vai direto para a sua casa.</span></span>
                     </h2>
                 </div>
-                <p class="fade-in-copy text-sm sm:text-base text-casca/85 max-w-md leading-relaxed">
-                    Role para explorar horizontalmente cada trabalho entregue — de estantes estruturais parede a parede até balcões ripados à pronta entrega. Clique para ampliar.
-                </p>
+
+                <!-- Controles Laterais para Navegação Horizontal Suave -->
+                <div class="flex flex-col sm:items-end gap-3">
+                    <p class="fade-in-copy text-sm text-casca/85 max-w-md leading-relaxed">
+                        Deslize as fotos para o lado no celular ou use as setas para ver cada projeto entregue. Clique na foto para ampliar.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <span id="gallerySlideLabel" class="font-mono text-xs font-bold text-casca/75 mr-1">01 / 05</span>
+                        <button id="galleryPrevBtn" type="button" aria-label="Foto anterior"
+                            class="ripple-trigger btn-fill-wipe w-11 h-11 rounded-xl bg-madeiraClara border border-casca/25 text-casca flex items-center justify-center font-bold cursor-pointer shadow-sm">
+                            ←
+                        </button>
+                        <button id="galleryNextBtn" type="button" aria-label="Próxima foto"
+                            class="ripple-trigger btn-primary-forest w-11 h-11 rounded-xl flex items-center justify-center font-bold cursor-pointer shadow-sm">
+                            →
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <!-- Trilho de Scroll Horizontal Pinned (GSAP) -->
-        <div id="horizontalPinWrapper" class="relative">
-            <div id="horizontalTrack" class="flex gap-6 sm:gap-8 px-4 sm:px-8 lg:px-16 pb-6 will-change-transform">
-                <!-- Cards das 5 obras reais renderizados via JS -->
+        <!-- Trilho Horizontal Deslizante (Sem Pin/Bloqueio Vertical!) -->
+        <div id="horizontalTrack" class="horizontal-gallery-scroll px-4 sm:px-8 lg:px-16 pb-4">
+            <!-- Cards das 5 obras reais renderizados via JS -->
+        </div>
+
+        <!-- Barra de Progresso Horizontal + Indicadores Clicáveis -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+            <div class="flex items-center justify-between gap-4">
+                <div class="flex-1 h-1.5 bg-casca/15 rounded-full overflow-hidden">
+                    <div id="horizontalProgressBar" class="h-full bg-floresta rounded-full transition-all duration-200" style="width: 20%;"></div>
+                </div>
+                <div id="galleryDots" class="flex items-center gap-2 shrink-0">
+                    <!-- Dots gerados via JS -->
+                </div>
             </div>
         </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 15. STICKY REVEAL — COMO O ROGÉRIO TRABALHA (60% CASCA DE CARVALHO)   -->
+    <!-- 6. STICKY REVEAL — COMO O ROGÉRIO TRABALHA (60% CASCA DE CARVALHO)    -->
     <!-- ===================================================================== -->
     <section id="processo" class="relative bg-casca text-madeiraClara py-20 sm:py-28 border-t border-madeira/15">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -805,15 +870,15 @@
                 
                 <!-- Retrato Real '373721.heic' com Morphing Blob atrás -->
                 <div class="lg:col-span-5 relative flex justify-center tilt-stage">
-                    <!-- 5. Morphing Blob Orgânico -->
                     <div class="morph-blob w-[320px] h-[360px] sm:w-[390px] sm:h-[430px] bg-gradient-to-tr from-floresta/60 via-bronze/30 to-casca blur-2xl -z-10"></div>
 
-                    <div class="lift-card w-full max-w-md rounded-2xl bg-cascaProfunda p-4 border border-madeira/20 shadow-2xl" data-parallax="-18">
+                    <div class="lift-card zoom-reveal w-full max-w-md rounded-2xl bg-cascaProfunda p-4 border border-madeira/20 shadow-2xl" data-parallax="-18">
                         <div class="tilt-sheen"></div>
                         <div class="photo-frame rounded-xl aspect-[4/5] cursor-pointer" onclick="openLightbox(5)">
                             <div class="skeleton-loader"></div>
                             <img src="373721.heic"
-                                 data-fallback="https://placehold.co/800x1000/140E09/E6D5BE?text=373721.heic+-+Rogerio+Marceneiro"
+                                 data-alt-ext="373721.jpg"
+                                 data-fallback="https://placehold.co/800x1000/140E09/E6D5BE?text=373721+-+Rogerio+Marceneiro"
                                  onload="handleImgLoad(this)"
                                  onerror="handleImgError(this)"
                                  alt="Rogério — Marceneiro responsável">
@@ -853,15 +918,15 @@
                     </p>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                        <div class="p-4 rounded-xl bg-cascaProfunda/85 border border-madeira/15">
+                        <div class="slide-in-card p-4 rounded-xl bg-cascaProfunda/85 border border-madeira/15">
                             <span class="font-serif text-2xl font-extrabold text-madeiraClara block">100%</span>
                             <span class="font-mono text-[11px] text-madeira/75 uppercase">Corte e ajuste sob medida</span>
                         </div>
-                        <div class="p-4 rounded-xl bg-cascaProfunda/85 border border-madeira/15">
+                        <div class="slide-in-card p-4 rounded-xl bg-cascaProfunda/85 border border-madeira/15">
                             <span class="font-serif text-2xl font-extrabold text-madeiraClara block">18/36mm</span>
                             <span class="font-mono text-[11px] text-madeira/75 uppercase">Chapas estruturais firmes</span>
                         </div>
-                        <div class="p-4 rounded-xl bg-cascaProfunda/85 border border-madeira/15">
+                        <div class="slide-in-card p-4 rounded-xl bg-cascaProfunda/85 border border-madeira/15">
                             <span class="font-serif text-2xl font-extrabold text-madeiraClara block">Direto</span>
                             <span class="font-mono text-[11px] text-madeira/75 uppercase">Atendimento sem intermediários</span>
                         </div>
@@ -873,7 +938,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 23. ACCORDION SUAVE (DÚVIDAS FREQUENTES) & ORÇAMENTO WHATSAPP (30%)   -->
+    <!-- 22. ACCORDION SUAVE (DÚVIDAS FREQUENTES) & ORÇAMENTO WHATSAPP (30%)   -->
     <!-- ===================================================================== -->
     <section id="duvidas" class="bg-madeira text-casca py-20 sm:py-28">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -953,7 +1018,7 @@
 
                 <!-- Coluna Direita: Formulário de Orçamento Direto WhatsApp -->
                 <div id="orcamento" class="lg:col-span-6">
-                    <form id="quoteForm" class="bg-madeiraClara rounded-2xl p-6 sm:p-8 border border-casca/15 shadow-xl space-y-5">
+                    <form id="quoteForm" class="slide-up-card bg-madeiraClara rounded-2xl p-6 sm:p-8 border border-casca/15 shadow-xl space-y-5">
                         <div>
                             <span class="font-mono text-xs uppercase tracking-wider text-floresta font-bold">Atendimento Direto • (21) 98281-4880</span>
                             <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-casca mt-1">
@@ -1104,7 +1169,8 @@
         const portfolioItems = [
             {
                 src: '427577.heic',
-                fallback: 'https://placehold.co/1200x825/140E09/E6D5BE?text=427577.heic+-+Estante+Estrutural+Piso-Teto',
+                altExt: '427577.jpg',
+                fallback: 'https://placehold.co/1200x825/140E09/E6D5BE?text=Estante+Estrutural+Piso-Teto',
                 badge: 'SOB MEDIDA • DO ZERO',
                 category: 'Sala / Home Theater',
                 title: 'Estante Estrutural Piso-Teto em Madeira Natural',
@@ -1112,7 +1178,8 @@
             },
             {
                 src: '403810.jpg',
-                fallback: 'https://placehold.co/1100x800/140E09/E6D5BE?text=403810.jpg+-+Balcao+Ripado+Pronta+Entrega',
+                altExt: '403810.jpeg',
+                fallback: 'https://placehold.co/1100x800/140E09/E6D5BE?text=Balcao+Ripado+Pronta+Entrega',
                 badge: 'PRONTA ENTREGA / ENCOMENDA',
                 category: 'Comercial & Gourmet',
                 title: 'Balcão Ripado Artesanal com Iluminação Embutida',
@@ -1120,7 +1187,8 @@
             },
             {
                 src: '384416.heic',
-                fallback: 'https://placehold.co/900x1000/140E09/E6D5BE?text=384416.heic+-+Armario+Shaker+Azul+Petroleo',
+                altExt: '384416.jpg',
+                fallback: 'https://placehold.co/900x1000/140E09/E6D5BE?text=Armario+Shaker+Azul+Petroleo',
                 badge: 'ACABAMENTO ARTESANAL',
                 category: 'Cozinha / Área de Serviço',
                 title: 'Armário Aéreo Clássico Azul Petróleo com Puxadores Concha',
@@ -1128,7 +1196,8 @@
             },
             {
                 src: '402422.heic',
-                fallback: 'https://placehold.co/900x1000/140E09/E6D5BE?text=402422.heic+-+Guarda-Roupa+Piso-Teto',
+                altExt: '402422.jpg',
+                fallback: 'https://placehold.co/900x1000/140E09/E6D5BE?text=Guarda-Roupa+Piso-Teto',
                 badge: 'ENCAIXE MILIMÉTRICO',
                 category: 'Dormitório',
                 title: 'Guarda-Roupa Modular Piso-Teto Branco com Caixa Escura',
@@ -1136,7 +1205,8 @@
             },
             {
                 src: '409712.heic',
-                fallback: 'https://placehold.co/1100x800/140E09/E6D5BE?text=409712.heic+-+Gabinete+Suspenso+Nogueira',
+                altExt: '409712.jpg',
+                fallback: 'https://placehold.co/1100x800/140E09/E6D5BE?text=Gabinete+Suspenso+Nogueira',
                 badge: 'RECORTE HIDRÁULICO LIMPO',
                 category: 'Banheiro / Lavabo',
                 title: 'Gabinete Suspenso em Madeira Nobre com Recorte Interno',
@@ -1144,7 +1214,8 @@
             },
             {
                 src: '373721.heic',
-                fallback: 'https://placehold.co/800x1000/140E09/E6D5BE?text=373721.heic+-+Rogerio+Marceneiro',
+                altExt: '373721.jpg',
+                fallback: 'https://placehold.co/800x1000/140E09/E6D5BE?text=Rogerio+Marceneiro',
                 badge: 'O MARCENEIRO',
                 category: 'Quem Faz Acontecer',
                 title: 'Rogério — Marceneiro & Fundador',
@@ -1153,29 +1224,84 @@
         ];
 
         // ---------------------------------------------------------------------
-        // 22. SKELETON SCREEN HANDLERS PARA FOTOS (.heic & .jpg)
+        // 20. SKELETON SCREEN + CONVERSÃO INTELIGENTE DE .HEIC PARA NAVEGADORES
         // ---------------------------------------------------------------------
+        const convertedHeicCache = {};
+
         function handleImgLoad(img) {
-            const loader = img.parentElement.querySelector('.skeleton-loader');
+            const loader = img.parentElement ? img.parentElement.querySelector('.skeleton-loader') : null;
             if (loader) loader.classList.add('loaded');
         }
 
-        function handleImgError(img) {
-            if (img.dataset.fallback && img.src !== img.dataset.fallback) {
-                img.src = img.dataset.fallback;
+        async function resolveHeicOrFallback(originalSrc, altExt, fallback, targetImg) {
+            // 1. Verifica cache já convertido
+            if (convertedHeicCache[originalSrc]) {
+                targetImg.src = convertedHeicCache[originalSrc];
+                return;
             }
-            handleImgLoad(img);
+
+            // 2. Tenta converter o .heic real via heic2any se existir no servidor
+            if (originalSrc.toLowerCase().endsWith('.heic') && typeof heic2any === 'function') {
+                try {
+                    const response = await fetch(originalSrc);
+                    if (response.ok) {
+                        const blob = await response.blob();
+                        const convertedBlob = await heic2any({ blob, toType: 'image/jpeg', quality: 0.88 });
+                        const finalBlob = Array.isArray(convertedBlob) ? convertedBlob[0] : convertedBlob;
+                        const objectUrl = URL.createObjectURL(finalBlob);
+                        convertedHeicCache[originalSrc] = objectUrl;
+                        targetImg.src = objectUrl;
+                        return;
+                    }
+                } catch (err) {
+                    // Prossegue para próxima tentativa se não conseguir converter
+                }
+            }
+
+            // 3. Tenta extensão alternativa (.jpg)
+            if (altExt && !targetImg.dataset.triedAlt) {
+                targetImg.dataset.triedAlt = 'true';
+                targetImg.src = altExt;
+                return;
+            }
+
+            // 4. Fallback final
+            if (fallback && targetImg.src !== fallback) {
+                targetImg.src = fallback;
+            }
+            handleImgLoad(targetImg);
+        }
+
+        function handleImgError(img) {
+            const originalSrc = img.dataset.originalSrc || img.getAttribute('src');
+            if (!img.dataset.originalSrc) img.dataset.originalSrc = originalSrc;
+
+            if (!img.dataset.resolvingHeic) {
+                img.dataset.resolvingHeic = 'true';
+                resolveHeicOrFallback(originalSrc, img.dataset.altExt, img.dataset.fallback, img);
+            } else if (img.dataset.altExt && !img.dataset.triedAlt) {
+                img.dataset.triedAlt = 'true';
+                img.src = img.dataset.altExt;
+            } else {
+                if (img.dataset.fallback && img.src !== img.dataset.fallback) {
+                    img.src = img.dataset.fallback;
+                }
+                handleImgLoad(img);
+            }
         }
 
         // ---------------------------------------------------------------------
-        // RENDERIZAR CARDS DO SCROLL HORIZONTAL (5 OBRAS REAIS)
+        // 5. RENDERIZAR GALERIA HORIZONTAL FLUIDA (SWIPE LATERAL + SETAS + DOTS)
         // ---------------------------------------------------------------------
         const horizontalTrack = document.getElementById('horizontalTrack');
+        const galleryDots = document.getElementById('galleryDots');
+        const gallerySlideLabel = document.getElementById('gallerySlideLabel');
+        const horizontalProgressBar = document.getElementById('horizontalProgressBar');
         const worksOnly = portfolioItems.slice(0, 5);
 
         worksOnly.forEach((item, idx) => {
             const cardWrap = document.createElement('div');
-            cardWrap.className = 'tilt-stage shrink-0 w-[85vw] sm:w-[440px] lg:w-[500px]';
+            cardWrap.className = 'horizontal-slide-item tilt-stage shrink-0 w-[84vw] sm:w-[430px] lg:w-[470px]';
             cardWrap.innerHTML = `
                 <article class="lift-card h-full bg-madeiraClara rounded-2xl p-4 sm:p-5 border border-casca/15 shadow-xl flex flex-col justify-between">
                     <div class="tilt-sheen"></div>
@@ -1183,6 +1309,7 @@
                         <div class="photo-frame rounded-xl aspect-[16/11] cursor-pointer" onclick="openLightbox(${idx})">
                             <div class="skeleton-loader"></div>
                             <img src="${item.src}"
+                                 data-alt-ext="${item.altExt || ''}"
                                  data-fallback="${item.fallback}"
                                  onload="handleImgLoad(this)"
                                  onerror="handleImgError(this)"
@@ -1206,10 +1333,86 @@
                 </article>
             `;
             horizontalTrack.appendChild(cardWrap);
+
+            // Dot clicável
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.ariaLabel = `Ir para obra ${idx + 1}`;
+            dot.className = `h-2.5 rounded-full transition-all duration-300 cursor-pointer ${idx === 0 ? 'w-7 bg-floresta' : 'w-2.5 bg-casca/25 hover:bg-casca/50'}`;
+            dot.addEventListener('click', () => scrollToSlide(idx));
+            galleryDots.appendChild(dot);
         });
 
+        let activeSlideIndex = 0;
+
+        function scrollToSlide(index) {
+            const slides = horizontalTrack.querySelectorAll('.horizontal-slide-item');
+            if (!slides.length) return;
+            const targetIdx = Math.max(0, Math.min(index, slides.length - 1));
+            const slideEl = slides[targetIdx];
+            const trackPadding = parseFloat(getComputedStyle(horizontalTrack).paddingLeft) || 16;
+            horizontalTrack.scrollTo({
+                left: slideEl.offsetLeft - trackPadding,
+                behavior: 'smooth'
+            });
+        }
+
+        function updateHorizontalProgress() {
+            const maxScroll = horizontalTrack.scrollWidth - horizontalTrack.clientWidth;
+            const current = horizontalTrack.scrollLeft;
+            const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, current / maxScroll)) : 0;
+
+            const pct = Math.max(20, ratio * 100);
+            horizontalProgressBar.style.width = `${pct}%`;
+
+            const newIdx = Math.round(ratio * (worksOnly.length - 1));
+            if (newIdx !== activeSlideIndex) {
+                activeSlideIndex = newIdx;
+                gallerySlideLabel.textContent = `0${activeSlideIndex + 1} / 0${worksOnly.length}`;
+                Array.from(galleryDots.children).forEach((dot, i) => {
+                    if (i === activeSlideIndex) {
+                        dot.className = 'h-2.5 w-7 rounded-full bg-floresta transition-all duration-300 cursor-pointer';
+                    } else {
+                        dot.className = 'h-2.5 w-2.5 rounded-full bg-casca/25 hover:bg-casca/50 transition-all duration-300 cursor-pointer';
+                    }
+                });
+            }
+        }
+
+        horizontalTrack.addEventListener('scroll', updateHorizontalProgress, { passive: true });
+        document.getElementById('galleryPrevBtn').addEventListener('click', () => scrollToSlide(activeSlideIndex - 1));
+        document.getElementById('galleryNextBtn').addEventListener('click', () => scrollToSlide(activeSlideIndex + 1));
+
+        // Arrastar com o mouse no Desktop (Drag-to-scroll suave)
+        (function enableMouseDragScroll() {
+            let isDown = false;
+            let startX = 0;
+            let scrollStart = 0;
+
+            horizontalTrack.addEventListener('mousedown', (e) => {
+                if (e.target.closest('button')) return;
+                isDown = true;
+                horizontalTrack.classList.add('is-dragging');
+                startX = e.pageX - horizontalTrack.offsetLeft;
+                scrollStart = horizontalTrack.scrollLeft;
+            });
+
+            window.addEventListener('mouseup', () => {
+                isDown = false;
+                horizontalTrack.classList.remove('is-dragging');
+            });
+
+            horizontalTrack.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - horizontalTrack.offsetLeft;
+                const walk = (x - startX) * 1.4;
+                horizontalTrack.scrollLeft = scrollStart - walk;
+            });
+        })();
+
         // ---------------------------------------------------------------------
-        // 1. PRELOADER ARQUITETÔNICO (0 -> 100%)
+        // 23. PRELOADER ARQUITETÔNICO (0 -> 100%)
         // ---------------------------------------------------------------------
         function runPreloader() {
             const preloader = document.getElementById('preloader');
@@ -1219,7 +1422,7 @@
 
             gsap.to(obj, {
                 val: 100,
-                duration: 1.25,
+                duration: 1.15,
                 ease: 'power2.out',
                 onUpdate: () => {
                     const v = Math.round(obj.val);
@@ -1229,7 +1432,7 @@
                 onComplete: () => {
                     gsap.to(preloader, {
                         yPercent: -100,
-                        duration: 0.75,
+                        duration: 0.7,
                         ease: 'power4.inOut',
                         onComplete: () => {
                             preloader.style.display = 'none';
@@ -1241,7 +1444,7 @@
         }
 
         // ---------------------------------------------------------------------
-        // 6. STAGGERED TEXT & 8. TEXT MASK REVEAL
+        // 13. STAGGERED TEXT & 16. TEXT MASK REVEAL
         // ---------------------------------------------------------------------
         function prepareStaggerText() {
             document.querySelectorAll('[data-stagger]').forEach(el => {
@@ -1278,7 +1481,7 @@
         }
 
         // ---------------------------------------------------------------------
-        // 7. TYPEWRITER SUAVE
+        // 14. TYPEWRITER SUAVE
         // ---------------------------------------------------------------------
         (function initTypewriter() {
             const target = document.getElementById('typewriterText');
@@ -1314,11 +1517,11 @@
                     setTimeout(tick, 20);
                 }
             }
-            setTimeout(tick, 1400);
+            setTimeout(tick, 1300);
         })();
 
         // ---------------------------------------------------------------------
-        // 4. PARTÍCULAS DOURADAS DE SERRAGEM FINA (CANVAS)
+        // 18. PARTÍCULAS DOURADAS DE SERRAGEM FINA (CANVAS)
         // ---------------------------------------------------------------------
         (function initSawdustParticles() {
             const canvas = document.getElementById('sawdustCanvas');
@@ -1361,40 +1564,42 @@
         })();
 
         // ---------------------------------------------------------------------
-        // 17. TILT 3D + 16. LIFT + 18. MAGNETIC BUTTON + 21. RIPPLE
+        // 11. TILT 3D + 7. LIFT + 8. MAGNETIC BUTTON + 12. RIPPLE
         // ---------------------------------------------------------------------
         function initMicroInteractions() {
-            // Tilt 3D
-            document.querySelectorAll('.lift-card').forEach(card => {
-                card.addEventListener('mousemove', (e) => {
-                    const r = card.getBoundingClientRect();
-                    const x = e.clientX - r.left;
-                    const y = e.clientY - r.top;
-                    const rx = ((y - r.height / 2) / (r.height / 2)) * -5;
-                    const ry = ((x - r.width / 2) / (r.width / 2)) * 5;
-                    card.style.setProperty('--mx', `${x}px`);
-                    card.style.setProperty('--my', `${y}px`);
-                    card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-5px)`;
-                });
-                card.addEventListener('mouseleave', () => {
-                    card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
-                });
-            });
+            const isTouch = window.matchMedia('(pointer: coarse)').matches;
 
-            // Magnetic Button
-            document.querySelectorAll('.magnetic-wrap').forEach(wrap => {
-                wrap.addEventListener('mousemove', (e) => {
-                    const r = wrap.getBoundingClientRect();
-                    const dx = (e.clientX - (r.left + r.width / 2)) * 0.26;
-                    const dy = (e.clientY - (r.top + r.height / 2)) * 0.26;
-                    wrap.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+            if (!isTouch) {
+                document.querySelectorAll('.lift-card').forEach(card => {
+                    card.addEventListener('mousemove', (e) => {
+                        const r = card.getBoundingClientRect();
+                        const x = e.clientX - r.left;
+                        const y = e.clientY - r.top;
+                        const rx = ((y - r.height / 2) / (r.height / 2)) * -5;
+                        const ry = ((x - r.width / 2) / (r.width / 2)) * 5;
+                        card.style.setProperty('--mx', `${x}px`);
+                        card.style.setProperty('--my', `${y}px`);
+                        card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-5px)`;
+                    });
+                    card.addEventListener('mouseleave', () => {
+                        card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+                    });
                 });
-                wrap.addEventListener('mouseleave', () => {
-                    wrap.style.transform = 'translate3d(0, 0, 0)';
-                });
-            });
 
-            // Ripple on click
+                document.querySelectorAll('.magnetic-wrap').forEach(wrap => {
+                    wrap.addEventListener('mousemove', (e) => {
+                        const r = wrap.getBoundingClientRect();
+                        const dx = (e.clientX - (r.left + r.width / 2)) * 0.25;
+                        const dy = (e.clientY - (r.top + r.height / 2)) * 0.25;
+                        wrap.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+                    });
+                    wrap.addEventListener('mouseleave', () => {
+                        wrap.style.transform = 'translate3d(0, 0, 0)';
+                    });
+                });
+            }
+
+            // Ripple on click/tap
             document.addEventListener('click', (e) => {
                 const trigger = e.target.closest('.ripple-trigger');
                 if (!trigger) return;
@@ -1411,7 +1616,7 @@
         }
 
         // ---------------------------------------------------------------------
-        // 23. ACCORDION SUAVE
+        // 22. ACCORDION SUAVE
         // ---------------------------------------------------------------------
         document.querySelectorAll('.accordion-trigger').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -1437,8 +1642,13 @@
         function setLightboxSlide(idx) {
             currentLbIndex = (idx + portfolioItems.length) % portfolioItems.length;
             const item = portfolioItems[currentLbIndex];
-            lbImage.onerror = () => { lbImage.src = item.fallback; };
-            lbImage.src = item.src;
+            delete lbImage.dataset.resolvingHeic;
+            delete lbImage.dataset.triedAlt;
+            lbImage.dataset.originalSrc = item.src;
+            lbImage.dataset.altExt = item.altExt || '';
+            lbImage.dataset.fallback = item.fallback;
+            lbImage.onerror = () => handleImgError(lbImage);
+            lbImage.src = convertedHeicCache[item.src] || item.src;
             lbImage.alt = item.title;
             lbCounter.textContent = `Foto ${currentLbIndex + 1} de ${portfolioItems.length}`;
             lbCategory.textContent = item.category;
@@ -1499,14 +1709,14 @@
         });
 
         // ---------------------------------------------------------------------
-        // INICIALIZAÇÃO GSAP SCROLLTRIGGER (SCROLL HORIZONTAL, PARALLAX, MASKS)
+        // INICIALIZAÇÃO GSAP SCROLLTRIGGER (SEM TRAVAR ROLAGEM VERTICAL)
         // ---------------------------------------------------------------------
         window.addEventListener('DOMContentLoaded', () => {
             prepareStaggerText();
             initMicroInteractions();
             runPreloader();
 
-            // 2. Barra de progresso de leitura
+            // 21. Barra de progresso de leitura
             const readingProgress = document.getElementById('readingProgress');
             window.addEventListener('scroll', () => {
                 const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -1517,7 +1727,7 @@
             if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
                 gsap.registerPlugin(ScrollTrigger);
 
-                // 8. Text Mask / Reveal em todos os títulos de seção
+                // 16. Text Mask / Reveal em todos os títulos de seção
                 document.querySelectorAll('.mask-inner').forEach(el => {
                     gsap.fromTo(el,
                         { yPercent: 105, clipPath: 'inset(0 0 100% 0)' },
@@ -1531,7 +1741,7 @@
                     );
                 });
 
-                // 10. Fade-in em textos descritivos
+                // 1. Fade-in em textos descritivos
                 gsap.utils.toArray('.fade-in-copy').forEach(el => {
                     gsap.fromTo(el,
                         { opacity: 0, y: 18 },
@@ -1545,14 +1755,14 @@
                     );
                 });
 
-                // 11. Slide-up / Slide-in em cards
+                // 2. Slide-up / Slide-in em cards
                 gsap.utils.toArray('.slide-up-card').forEach((card, i) => {
                     gsap.fromTo(card,
-                        { opacity: 0, y: 34 },
+                        { opacity: 0, y: 30 },
                         {
                             opacity: 1,
                             y: 0,
-                            duration: 0.75,
+                            duration: 0.72,
                             delay: (i % 3) * 0.08,
                             ease: 'power3.out',
                             scrollTrigger: { trigger: card, start: 'top 88%', once: true }
@@ -1560,9 +1770,37 @@
                     );
                 });
 
-                // 13. Parallax suave nas fotografias destacadas
+                gsap.utils.toArray('.slide-in-card').forEach((card, i) => {
+                    gsap.fromTo(card,
+                        { opacity: 0, x: 24 },
+                        {
+                            opacity: 1,
+                            x: 0,
+                            duration: 0.65,
+                            delay: i * 0.1,
+                            ease: 'power3.out',
+                            scrollTrigger: { trigger: card, start: 'top 90%', once: true }
+                        }
+                    );
+                });
+
+                // 3. Zoom-in / Scale nas molduras de destaque
+                gsap.utils.toArray('.zoom-reveal').forEach(box => {
+                    gsap.fromTo(box,
+                        { scale: 0.94, opacity: 0.85 },
+                        {
+                            scale: 1,
+                            opacity: 1,
+                            duration: 0.85,
+                            ease: 'power2.out',
+                            scrollTrigger: { trigger: box, start: 'top 88%', once: true }
+                        }
+                    );
+                });
+
+                // 4. Parallax suave nas fotografias destacadas
                 gsap.utils.toArray('[data-parallax]').forEach(el => {
-                    const speed = parseFloat(el.dataset.parallax) || -20;
+                    const speed = parseFloat(el.dataset.parallax) || -18;
                     gsap.to(el, {
                         y: speed,
                         ease: 'none',
@@ -1575,30 +1813,12 @@
                     });
                 });
 
-                // 14. Scroll Horizontal na seção Obras Reais Entregues
-                const track = document.getElementById('horizontalTrack');
-                const sectionObras = document.getElementById('obras');
-                if (track && sectionObras) {
-                    gsap.to(track, {
-                        x: () => -(track.scrollWidth - window.innerWidth + 48),
-                        ease: 'none',
-                        scrollTrigger: {
-                            trigger: sectionObras,
-                            start: 'top top',
-                            end: () => `+=${Math.max(track.scrollWidth - window.innerWidth, 400)}`,
-                            pin: true,
-                            scrub: 0.85,
-                            invalidateOnRefresh: true
-                        }
-                    });
-                }
-
-                // 15. Sticky Reveal — destaque na etapa ativa conforme a rolagem
+                // 6. Sticky Reveal — destaque na etapa ativa conforme a rolagem
                 gsap.utils.toArray('.sticky-step').forEach(step => {
                     ScrollTrigger.create({
                         trigger: step,
-                        start: 'top 60%',
-                        end: 'bottom 40%',
+                        start: 'top 62%',
+                        end: 'bottom 38%',
                         onEnter: () => step.classList.add('border-florestaViva', 'shadow-xl'),
                         onLeave: () => step.classList.remove('border-florestaViva', 'shadow-xl'),
                         onEnterBack: () => step.classList.add('border-florestaViva', 'shadow-xl'),
