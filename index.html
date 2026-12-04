@@ -1,411 +1,1612 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rogério Móveis Planejados — Do corte da chapa à montagem na sua casa</title>
-  <meta name="description" content="Marcenaria sob medida do zero: o próprio Rogério mede, corta a madeira na bancada e monta na sua casa. Simule em 3D e peça pelo WhatsApp (21) 98281-4880." />
-  <meta name="theme-color" content="#24170E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=12" />
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" />
-  <script type="importmap">
-  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
-  </script>
-</head>
-<body>
-  <a class="skip" href="#planejador">Ir para o configurador</a>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rogério Móveis Planejados | Da Chapa Bruta ao Encaixe Perfeito</title>
 
-  <header class="topbar" id="topbar">
-    <a href="#inicio" class="brand" aria-label="Rogério Móveis Planejados, início">
-      <svg class="brand-mark" width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-        <rect x="2" y="2" width="32" height="32" rx="6" stroke="currentColor" stroke-width="2.2"/>
-        <path d="M11 26V10H19.5C22.2614 10 24.5 12.2386 24.5 15C24.5 17.7614 22.2614 20 19.5 20H11" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/>
-        <path d="M18.5 20L25 26" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/>
-        <path d="M6 14H11M6 22H11" stroke="currentColor" stroke-width="1.6"/>
-      </svg>
-      <span class="brand-name">Rogério <b>Móveis Planejados</b></span>
-    </a>
+    <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <nav class="nav" aria-label="Navegação principal">
-      <a href="#planejador">Simulador 3D</a>
-      <a href="#catalogo">Catálogo</a>
-      <a href="#como-funciona">Do Corte à Montagem</a>
-      <a href="#sobre-rogerio">O Marceneiro</a>
-      <a href="editor.html">Modo Editor</a>
-    </nav>
-
-    <div class="topbar-actions">
-      <a href="#contato" class="btn btn-accent btn-anim">Orçamento (21) 98281-4880</a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileDrawer">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
-
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="side-drawer" id="mobileDrawer" aria-label="Menu">
-    <div class="drawer-top">
-      <span class="brand-name">Rogério <b>Móveis Planejados</b></span>
-      <button type="button" class="drawer-close" id="drawerClose" aria-label="Fechar menu">Fechar</button>
-    </div>
-    <nav class="drawer-links">
-      <a href="#planejador" class="mobile-link">Simulador 3D</a>
-      <a href="#catalogo" class="mobile-link">Catálogo de Projetos</a>
-      <a href="#como-funciona" class="mobile-link">Do Corte à Montagem</a>
-      <a href="#sobre-rogerio" class="mobile-link">Quem é o Rogério</a>
-      <a href="editor.html" class="mobile-link">Modo Editor</a>
-      <a href="#contato" class="mobile-link">Pedir Orçamento</a>
-    </nav>
-  </aside>
-
-  <main>
-    <!-- HERO: apresentação à esquerda, palco 3D interativo à direita -->
-    <section id="inicio" class="hero container">
-      <div class="hero-copy card">
-        <span class="eyebrow-pill"><i aria-hidden="true"></i>Marcenaria sob medida • Atendimento direto RJ</span>
-        <h1 id="heroTitle">Da chapa bruta cortada do zero <span class="green-highlight">à montagem na sua casa</span>.</h1>
-        <p class="lead">Sem vendedor intermediário e sem módulo padrão com fresta na parede. O próprio <strong>Rogério</strong> vai até você, tira as medidas, corta cada peça na marcenaria e monta pessoalmente no seu ambiente.</p>
-        <div class="actions hero-actions">
-          <a href="#planejador" class="btn btn-accent btn-lg btn-anim">Simular meu móvel em 3D</a>
-          <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Rog%C3%A9rio!%20Vi%20seu%20site%20e%20quero%20fazer%20um%20or%C3%A7amento%20de%20m%C3%B3veis%20planejados." target="_blank" rel="noopener" class="btn btn-line btn-lg btn-anim">WhatsApp (21) 98281-4880</a>
-        </div>
-        <div class="hero-metrics">
-          <div><strong>100%</strong><span>Fabricação própria do zero</span></div>
-          <div><strong>MDF 18/22mm</strong><span>Estrutura reforçada</span></div>
-          <div><strong>Zero</strong><span>Terceiros na montagem</span></div>
-        </div>
-      </div>
-
-      <div class="stage-wrapper" id="stageAnchor">
-        <div class="mode-tabs" id="modeTabsBar" role="toolbar" aria-label="Modos de visualização">
-          <button type="button" class="mode-tab active" id="quickViewModeBtn" aria-pressed="true">Vista estúdio</button>
-          <button type="button" class="mode-tab" id="detailModeBtn" aria-pressed="false">Plano de corte e cotas</button>
-          <button type="button" class="mode-tab" id="painterModeBtn" aria-pressed="false">Pintura por peça</button>
-        </div>
-
-        <div class="drawer-panel hidden" id="painterPanel">
-          <div class="panel-row">
-            <div class="bucket-indicator">
-              <span class="bucket-icon" id="activeBucketIcon" aria-hidden="true"></span>
-              <div>
-                <small>Acabamento selecionado</small>
-                <strong id="activePaintName">Verde Floresta Acetinado</strong>
-              </div>
-            </div>
-            <div class="tools">
-              <button type="button" class="pill active" id="toolBrushBtn" title="Aplicar por peça">Pincel</button>
-              <button type="button" class="pill" id="toolRollerBtn" title="Aplicar em todo o móvel">Rolo</button>
-              <button type="button" class="pill" id="clearPaintBtn" title="Restaurar madeira base">Restaurar</button>
-            </div>
-          </div>
-          <div class="paint-buckets-row" id="paintBucketsRow" role="radiogroup" aria-label="Cores e lacas"></div>
-          <p class="note" id="paintedStatusText">Toque em cada porta, lateral, gaveta ou tampo no 3D para trocar o acabamento.</p>
-        </div>
-
-        <div class="drawer-panel hidden" id="detailPanel">
-          <div class="panel-row">
-            <strong>Plano de corte e cotas da oficina</strong>
-            <span class="badge" id="detailTotalBadge">120 x 85 x 56 cm</span>
-          </div>
-          <div class="detail-parts-grid" id="detailSummaryList"></div>
-          <p class="hw-legend"><i></i>Os pontos dourados no 3D indicam parafusos estruturais, dobradiças com amortecimento e corrediças.</p>
-          <div class="bom-box" id="bomBox"></div>
-        </div>
-
-        <div class="stage-card" id="stageCard">
-          <div class="stage-viewport">
-            <div class="stage-top">
-              <span class="finish-tag" id="currentFinishLabel">Casca de Carvalho e Miolo Natural</span>
-              <button type="button" class="pill pill-ar" id="arCameraBtn" title="Ver o móvel em escala real na sua parede">Ver na sua parede (AR)</button>
-            </div>
-            <div class="stage-toast" id="stageToast" role="status" aria-live="polite">Projeto atualizado em 3D</div>
-            <p class="stage-hint" id="stageHint">Arraste para girar 360° · Toque nas portas para abrir</p>
-            <div class="painter-hover-tag hidden" id="painterTooltip"></div>
-            <div class="dimension-overlay hidden" id="dimensionOverlay" aria-hidden="true"></div>
-            <div id="canvasContainer" class="canvas-container" aria-label="Móvel em 3D, interativo"></div>
-          </div>
-
-          <div class="stage-controls">
-            <div class="control-row control-row-main">
-              <button class="pill" id="replayBtn" type="button">Montar</button>
-              <label class="range-label" for="explodeRange">
-                <span>Vista explodida (corte)</span>
-                <input type="range" id="explodeRange" min="0" max="100" value="0" />
-              </label>
-              <div class="control-pair">
-                <button class="pill" id="doorsBtn" type="button"><span id="doorsBtnText">Abrir portas</span></button>
-                <button class="pill" id="stageSave360Btn" type="button">360°</button>
-              </div>
-            </div>
-
-            <div class="control-row control-row-steps">
-              <div class="steps-mini">
-                <span class="label">Etapa na bancada: <b id="assemblyStatus">Montado</b></span>
-                <button class="step-chip active" data-stage="0.35" type="button">1. Caixaria e base</button>
-                <button class="step-chip" data-stage="1" type="button">2. Frentes e acabamento</button>
-              </div>
-              <button class="btn btn-accent btn-sm btn-anim" id="animateBuildBtn" type="button">Simular montagem</button>
-            </div>
-
-            <div class="control-row control-row-finish">
-              <span class="label">Padrão da madeira</span>
-              <div class="swatch-row" role="radiogroup" aria-label="Tom base da madeira">
-                <button class="swatch-btn active" data-finish="espresso" style="--swatch-color: #462d1b" aria-label="Casca de Carvalho Escuro" title="Casca de Carvalho Escuro"></button>
-                <button class="swatch-btn" data-finish="oat" style="--swatch-color: #c8a276" aria-label="Interior de Carvalho Natural" title="Interior de Carvalho Natural"></button>
-                <button class="swatch-btn" data-finish="sage" style="--swatch-color: #145336" aria-label="Verde Floresta & Carvalho" title="Verde Floresta & Carvalho"></button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="strip container" aria-label="Diferenciais da marcenaria">
-      <div class="card mini"><span class="mini-dot"></span><strong>Corte do Zero</strong><span>Chapa bruta esquadrejada na oficina</span></div>
-      <div class="card mini"><span class="mini-dot"></span><strong>Sob Medida Real</strong><span>Aproveitamento total de parede a parede</span></div>
-      <div class="card mini"><span class="mini-dot"></span><strong>Montagem Própria</strong><span>O próprio Rogério instala na sua casa</span></div>
-      <div class="card mini"><span class="mini-dot"></span><strong>Fale Direto</strong><span>WhatsApp (21) 98281-4880</span></div>
-    </section>
-
-    <!-- CONFIGURADOR -->
-    <section id="planejador" class="section container">
-      <header class="section-head">
-        <div>
-          <h2>Descreva o móvel que você precisa</h2>
-          <p class="label">Escreva sua ideia ou toque em um modelo pronto para testar medidas na hora</p>
-        </div>
-        <span class="badge">Atualiza o 3D instantaneamente</span>
-      </header>
-
-      <div class="card creator">
-        <div class="creator-top">
-          <label for="customPrompt" class="creator-title">Qual ambiente vamos planejar hoje?</label>
-          <span class="note">Pressione Enter ou clique em Criar em 3D</span>
-        </div>
-
-        <textarea id="customPrompt" rows="2" placeholder="Ex.: estante de sala de 240 cm em carvalho natural com nicho para TV e portas inferiores"></textarea>
-
-        <div class="chips" aria-label="Atalhos de projetos">
-          <button type="button" class="idea-chip active" data-w="120" data-h="85" data-d="56" data-idea="Quero criar um armário de pia com cuba inox e prateleira interna">Gabinete de banheiro / pia</button>
-          <button type="button" class="idea-chip" data-w="200" data-h="220" data-d="58" data-idea="Quero criar um guarda-roupa com cabideiro, maleiro e gavetas">Guarda-roupa sob medida</button>
-          <button type="button" class="idea-chip" data-w="210" data-h="210" data-d="56" data-idea="Quero criar um armário de cozinha completo com balcão e aéreo">Cozinha planejada</button>
-          <button type="button" class="idea-chip" data-w="180" data-h="94" data-d="56" data-idea="Quero criar um balcão ripado com iluminação LED quente">Balcão ripado com LED</button>
-          <button type="button" class="idea-chip" data-w="220" data-h="210" data-d="42" data-idea="Quero criar uma estante com nichos e portas inferiores">Estante e painel de sala</button>
-        </div>
-
-        <div class="dims" id="dimensionsRow">
-          <div class="field"><label for="dimWidth">Largura (cm)</label><input type="number" id="dimWidth" min="40" max="450" placeholder="120" /></div>
-          <div class="field"><label for="dimHeight">Altura (cm)</label><input type="number" id="dimHeight" min="40" max="300" placeholder="85" /></div>
-          <div class="field"><label for="dimDepth">Profundidade (cm)</label><input type="number" id="dimDepth" min="25" max="120" placeholder="56" /></div>
-        </div>
-
-        <div class="actions creator-actions">
-          <button type="button" class="btn btn-accent btn-lg btn-anim" id="generateFurnitureBtn">Gerar projeto em 3D</button>
-          <button type="button" class="btn btn-line btn-lg btn-anim" id="openEditorBtn">Ajustar peças no Editor</button>
-          <button type="button" class="btn btn-ghost btn-lg btn-anim" id="surpriseFurnitureBtn">Sugestão do Rogério</button>
-        </div>
-
-        <p class="specs" id="generatedSpecs">Projeto ativo: <strong>Gabinete de banheiro / pia</strong>, 120 x 85 x 56 cm, 2 portas e prateleira</p>
-      </div>
-    </section>
-
-    <section id="engenharia" class="section container">
-      <header class="section-head">
-        <h2>Padrão de acabamento Rogério Móveis</h2>
-        <p class="label">O que diferencia uma marcenaria artesanal de móvel modulado de loja</p>
-      </header>
-      <div class="grid-3">
-        <article class="card feature">
-          <span class="rule" aria-hidden="true"></span>
-          <h3>Corte preciso e fitamento</h3>
-          <p>Chapas cortadas no esquadro exato com fita de borda aplicada em todas as faces expostas para bloquear umidade e evitar estufamento.</p>
-        </article>
-        <article class="card feature">
-          <span class="rule" aria-hidden="true"></span>
-          <h3>Ferragens reforçadas</h3>
-          <p>Corrediças telescópicas de extração total, dobradiças com amortecedor anti-impacto e fundos encaixados em canal que nunca soltam.</p>
-        </article>
-        <article class="card feature">
-          <span class="rule" aria-hidden="true"></span>
-          <h3>Sem fresta nem tapa-furo</h3>
-          <p>Cada peça nasce na medida da sua parede, contornando colunas, vigas e pontos de tomada com acabamento limpo e alinhado.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="catalogo" class="section container">
-      <header class="section-head">
-        <h2>Catálogo de projetos sob medida</h2>
-        <p class="label" id="catalogCount"></p>
-      </header>
-      <div class="cat-controls">
-        <input type="search" id="catalogSearch" placeholder="Buscar projeto: cozinha, guarda-roupa, estante, gabinete, balcão..." aria-label="Buscar móvel" />
-        <div class="cat-filters" role="group" aria-label="Filtrar por ambiente">
-          <button type="button" class="cat-filter active" data-fam="all">Todos</button>
-          <button type="button" class="cat-filter" data-fam="cozinha">Cozinha</button>
-          <button type="button" class="cat-filter" data-fam="quarto">Quarto</button>
-          <button type="button" class="cat-filter" data-fam="sala">Sala</button>
-          <button type="button" class="cat-filter" data-fam="banheiro">Banheiro</button>
-          <button type="button" class="cat-filter" data-fam="escritorio">Escritório</button>
-          <button type="button" class="cat-filter" data-fam="lavanderia">Lavanderia</button>
-          <button type="button" class="cat-filter" data-fam="infantil">Infantil</button>
-          <button type="button" class="cat-filter" data-fam="hall">Hall e varanda</button>
-          <button type="button" class="cat-filter" data-fam="comercial">Comercial</button>
-          <button type="button" class="cat-filter" data-fam="metalon">Metalon</button>
-        </div>
-      </div>
-      <div class="cat-grid" id="catalogGrid"></div>
-      <button type="button" class="btn btn-line cat-more btn-anim" id="catalogMore">Carregar mais modelos</button>
-    </section>
-
-    <section id="como-funciona" class="section container">
-      <header class="section-head">
-        <h2>Como o Rogério trabalha</h2>
-        <p class="label">Do primeiro contato à entrega montada na sua casa</p>
-      </header>
-      <div class="grid-3">
-        <article class="step">
-          <p class="label">Etapa 01 · Medição no local</p>
-          <h3>Visita técnica e conferência</h3>
-          <p>Você envia sua ideia ou simulação 3D. O Rogério vai ao local com trena e nível para conferir esquadro, tomadas e encanamentos antes do corte.</p>
-        </article>
-        <article class="step">
-          <p class="label">Etapa 02 · Fabricação do zero</p>
-          <h3>Corte e montagem na marcenaria</h3>
-          <p>Na oficina, cortamos as chapas de MDF do zero, fazemos o acabamento de borda, usinagem de puxadores e pré-montagem da estrutura.</p>
-        </article>
-        <article class="step">
-          <p class="label">Etapa 03 · Instalação final</p>
-          <h3>Montagem limpa na sua casa</h3>
-          <p>Levamos o móvel pronto para instalação, fixamos com segurança, regulamos cada porta e gaveta e entregamos o ambiente limpo.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- SOBRE O ROGÉRIO -->
-    <section id="sobre-rogerio" class="section container">
-      <div class="card about-rogerio-card">
-        <div class="about-rogerio-copy">
-          <span class="eyebrow-pill"><i aria-hidden="true"></i>Compromisso direto com o cliente</span>
-          <h2>Aqui quem vende o projeto é <span class="green-highlight">quem corta e monta</span>.</h2>
-          <p>Em lojas grandes de planejados, você fala com um vendedor de shopping, o projeto vai para uma fábrica distante e no final aparece um montador terceirizado com pressa. Quando falta uma peça ou a parede está fora de prumo, começa o jogo de empurra.</p>
-          <p>Na <strong>Rogério Móveis Planejados</strong> você trata diretamente com o profissional que coloca a mão na madeira. Eu tiro as medidas, calculo cada milímetro, corto do zero na bancada e entrego montado na sua residência ou comércio com garantia e palavra cumprida.</p>
-        </div>
-        <div class="about-rogerio-cta">
-          <strong>Quer tirar dúvidas sobre material, prazo ou valor?</strong>
-          <p class="label">Mande uma foto do seu espaço ou as medidas aproximadas direto no meu WhatsApp.</p>
-          <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Rog%C3%A9rio!%20Gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20m%C3%B3veis%20planejados." target="_blank" rel="noopener" class="btn btn-accent btn-lg btn-anim">Falar com Rogério: (21) 98281-4880</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="projetos" class="section container">
-      <header class="section-head">
-        <h2>Projetos mais pedidos</h2>
-        <p class="label">Toque em qualquer card para carregar no simulador 3D e personalizar</p>
-      </header>
-      <div class="grid-4" id="worksGrid">
-        <article class="card work-card" data-env="banheiro" data-preset-prompt="Quero criar um armário de pia de 120cm com cuba inox, 2 portas e prateleira interna"><span class="rule" aria-hidden="true"></span><h3>Gabinete de Banheiro</h3><p>Estrutura suspensa resistente à umidade com gavetões telescópicos.</p><button type="button" class="text-action">Abrir no 3D</button></article>
-        <article class="card work-card" data-env="dormitorio" data-preset-prompt="Quero criar um guarda-roupa de 200cm por 220cm com 4 portas, cabideiro, maleiro e gavetas"><span class="rule" aria-hidden="true"></span><h3>Guarda-Roupa Planejado</h3><p>Divisão interna inteligente do chão ao teto, sem espaço perdido.</p><button type="button" class="text-action">Abrir no 3D</button></article>
-        <article class="card work-card" data-env="cozinha" data-preset-prompt="Quero criar um armário de cozinha de 210cm completo com balcão inferior, gavetas e armário aéreo"><span class="rule" aria-hidden="true"></span><h3>Cozinha Sob Medida</h3><p>Balcão reforçado para pedra e armários aéreos com amortecimento.</p><button type="button" class="text-action">Abrir no 3D</button></article>
-        <article class="card work-card" data-env="sala" data-preset-prompt="Quero criar um balcão ripado de 180cm com iluminação LED quente"><span class="rule" aria-hidden="true"></span><h3>Balcão Ripado com LED</h3><p>Ripas aplicadas uma a uma com perfil de luz quente embutido.</p><button type="button" class="text-action">Abrir no 3D</button></article>
-      </div>
-    </section>
-
-    <section id="contato" class="section container">
-      <div class="contact-grid">
-        <div class="card contact-info">
-          <h2>Peça seu orçamento direto com o Rogério</h2>
-          <p>As medidas, a lista de ferragens e o link do seu projeto 3D já vão organizados automaticamente na mensagem do WhatsApp.</p>
-          <div class="contact-direct-box">
-            <span>WhatsApp & Atendimento Direto:</span>
-            <strong>(21) 98281-4880</strong>
-          </div>
-        </div>
-        <form class="card contact-form" id="quoteForm">
-          <div class="field"><label for="clientName">Seu nome</label><input type="text" id="clientName" placeholder="Como o Rogério pode te chamar?" required /></div>
-          <div class="field"><label for="projectType">Móvel configurado</label><input type="text" id="projectType" value="Gabinete de banheiro / pia (120 x 85 x 56 cm)" required /></div>
-          <div class="field"><label for="finishChoice">Madeira e acabamento preferido</label>
-            <select id="finishChoice">
-              <option value="Casca de Carvalho Escuro">Casca de Carvalho Escuro (Amadeirado intenso)</option>
-              <option value="Interior de Carvalho Natural">Interior de Carvalho Natural (Amadeirado mel)</option>
-              <option value="Verde Floresta com Carvalho">Verde Floresta Fosco com Carvalho</option>
-            </select>
-          </div>
-          <div class="field"><label for="projectNotes">Detalhes do seu espaço (bairro, parede, prazo)</label><textarea id="projectNotes" rows="3" placeholder="Ex.: Preciso instalar na sala, parede de 2,40m, bairro Nova Iguaçu / RJ"></textarea></div>
-          <button type="submit" class="btn btn-accent btn-lg btn-anim">Enviar projeto para o Rogério no WhatsApp</button>
-          <button type="button" class="btn btn-line btn-anim" id="saveImageBtn">Gerar vista 360° interativa</button>
-          <p class="form-feedback" id="formFeedback" role="status"></p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <a class="wa-fab" id="waFab" href="https://wa.me/5521982814880?text=Ol%C3%A1%20Rog%C3%A9rio!%20Vim%20pelo%20site%20e%20gostaria%20de%20or%C3%A7ar%20um%20m%C3%B3vel%20planejado." target="_blank" rel="noopener" aria-label="Chamar Rogério no WhatsApp">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
-    <span>(21) 98281-4880</span>
-  </a>
-
-  <footer class="foot">
-    <div class="container foot-inner">
-      <div>
-        <p class="foot-claim">Rogério Móveis Planejados</p>
-        <p class="foot-sub">Do corte da madeira na bancada à montagem final na sua casa · WhatsApp (21) 98281-4880</p>
-      </div>
-      <a href="#contato" class="btn btn-accent btn-lg btn-anim">Solicitar orçamento</a>
-    </div>
-  </footer>
-
-  <!-- Carregamento modular intacto -->
-  <script type="module">
-    const mods = [
-      './data/shared.js',
-      './data/furniture.js',
-      './data/accessories.js',
-      './data/catalog.js',
-      './data/bom.js',
-      './site-ui.js',
-      './core/core-state.js',
-      './core/core-scene.js',
-      './core/core-materials.js',
-      './core/core-paint3d.js',
-      './core/core-registry.js',
-      './build/build-parser.js',
-      './build/build-cabinets.js',
-      './build/build-metalon.js',
-      './build/build-modular.js',
-      './build/build-custom.js',
-      './mode/mode-detail.js',
-      './mode/mode-painter.js',
-      './core/core-dust.js',
-      './app/app-engine.js',
-      './app/app-events.js',
-      './app/app-loop.js',
-      './mode/mode-hardware.js',
-      './app/app-bridge.js',
-      './app/app-share.js',
-      './app/app-catalogui.js'
-    ];
-
-    (async () => {
-      for (const m of mods) {
-        try {
-          await import(m);
-        } catch (e) {
-          const hint = document.getElementById('stageHint');
-          if (hint) hint.textContent = 'Falhou em ' + m + ' -> ' + e.message;
-          break;
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        /* Regra Obrigatória 60% - 30% - 10% */
+                        casca: '#261D15',         /* 60% Dominante - Casca de Carvalho */
+                        cascaMedia: '#1C150F',    /* 60% Fundo Hero / Sticky */
+                        cascaProfunda: '#140E09', /* 60% Fundo Preloader / Rodapé */
+                        madeira: '#E6D5BE',       /* 30% Base - Madeira Interna de Carvalho */
+                        madeiraClara: '#F3E9DB',  /* 30% Superfície de Cards Claros */
+                        madeiraEscura: '#D5C0A3', /* 30% Bordas e Detalhes Areia */
+                        floresta: '#1B4332',      /* 10% Destaque - Verde Escuro Floresta */
+                        florestaHover: '#2D6A4F', /* 10% Hover / Brilho */
+                        florestaViva: '#40916C',  /* 10% Acento Luminoso */
+                        bronze: '#A67C52'         /* Detalhe metálico carvalho */
+                    }
+                }
+            }
         }
-      }
-    })();
-  </script>
+    </script>
 
-  <!-- GSAP + ScrollTrigger para animações de rolagem e micro-interações -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="./script.js"></script>
+    <!-- GSAP 3 + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        html, body {
+            background-color: #1C150F;
+            color: #F3E9DB;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* =====================================================================
+           2. BARRA DE PROGRESSO DE LEITURA (10% VERDE ESCURO FLORESTA)
+           ===================================================================== */
+        #readingProgress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #1B4332 0%, #2D6A4F 55%, #40916C 100%);
+            box-shadow: 0 0 10px rgba(64, 145, 108, 0.75);
+            z-index: 9998;
+            transition: width 0.05s linear;
+        }
+
+        /* =====================================================================
+           3. GRADIENTE AURORA / MESH ORGÂNICO
+           ===================================================================== */
+        @keyframes auroraDrift {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            33% {
+                transform: translate3d(4%, -3%, 0) scale(1.06);
+            }
+            66% {
+                transform: translate3d(-3%, 4%, 0) scale(0.97);
+            }
+        }
+
+        .aurora-mesh {
+            position: absolute;
+            inset: -15%;
+            background:
+                radial-gradient(circle at 18% 25%, rgba(27, 67, 50, 0.42) 0%, transparent 46%),
+                radial-gradient(circle at 82% 20%, rgba(56, 41, 28, 0.68) 0%, transparent 50%),
+                radial-gradient(circle at 52% 82%, rgba(38, 29, 21, 0.85) 0%, transparent 55%),
+                radial-gradient(circle at 78% 72%, rgba(45, 106, 79, 0.24) 0%, transparent 42%);
+            filter: blur(55px);
+            animation: auroraDrift 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* =====================================================================
+           5. MORPHING / BLOBS FLUIDOS
+           ===================================================================== */
+        @keyframes fluidMorph {
+            0%, 100% {
+                border-radius: 44% 56% 68% 32% / 46% 42% 58% 54%;
+                transform: rotate(0deg) scale(1);
+            }
+            33% {
+                border-radius: 68% 32% 45% 55% / 32% 30% 70% 68%;
+                transform: rotate(120deg) scale(1.08);
+            }
+            66% {
+                border-radius: 32% 68% 54% 46% / 64% 36% 64% 36%;
+                transform: rotate(240deg) scale(0.95);
+            }
+        }
+
+        .morph-blob {
+            position: absolute;
+            pointer-events: none;
+            animation: fluidMorph 18s ease-in-out infinite;
+            will-change: border-radius, transform;
+        }
+
+        /* =====================================================================
+           6 & 8. STAGGERED TEXT & TEXT MASK / REVEAL
+           ===================================================================== */
+        .text-mask-box {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: bottom;
+            padding-bottom: 0.1em;
+        }
+
+        .mask-inner {
+            display: inline-block;
+            will-change: transform, clip-path;
+        }
+
+        .stagger-word {
+            display: inline-block;
+            white-space: nowrap;
+            overflow: hidden;
+            vertical-align: bottom;
+            padding-bottom: 0.08em;
+        }
+
+        .stagger-char {
+            display: inline-block;
+            will-change: transform, opacity;
+        }
+
+        /* =====================================================================
+           7. TYPEWRITER CURSOR
+           ===================================================================== */
+        @keyframes blinkCursor {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .typewriter-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.15em;
+            background-color: #40916C;
+            vertical-align: text-bottom;
+            margin-left: 3px;
+            animation: blinkCursor 0.85s infinite;
+        }
+
+        /* =====================================================================
+           9. MARQUEE INFINITO
+           ===================================================================== */
+        @keyframes marqueeRun {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeRun 32s linear infinite;
+        }
+
+        .marquee-container:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        /* =====================================================================
+           12. ZOOM-IN / SCALE + 22. SKELETON SCREEN SHIMMER
+           ===================================================================== */
+        @keyframes skeletonShimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .photo-frame {
+            position: relative;
+            overflow: hidden;
+            background-color: #140E09;
+        }
+
+        .skeleton-loader {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, #1C150F 25%, #2E2319 50%, #1C150F 75%);
+            background-size: 200% 100%;
+            animation: skeletonShimmer 1.6s infinite linear;
+            z-index: 5;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+
+        .skeleton-loader.loaded {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+            will-change: transform;
+        }
+
+        .photo-frame:hover img,
+        .lift-card:hover .photo-frame img {
+            transform: scale(1.06);
+        }
+
+        /* =====================================================================
+           16. LIFT / ELEVAÇÃO & 17. TILT 3D
+           ===================================================================== */
+        .tilt-stage {
+            perspective: 1100px;
+        }
+
+        .lift-card {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+            will-change: transform;
+        }
+
+        .lift-card:hover {
+            box-shadow: 0 24px 48px -14px rgba(20, 14, 9, 0.42);
+        }
+
+        .tilt-sheen {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            background: radial-gradient(
+                480px circle at var(--mx, 50%) var(--my, 50%),
+                rgba(243, 233, 219, 0.16),
+                transparent 48%
+            );
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 15;
+        }
+
+        .lift-card:hover .tilt-sheen {
+            opacity: 1;
+        }
+
+        /* =====================================================================
+           18. MAGNETIC BUTTON & 19. FILL / PREENCHIMENTO & 21. RIPPLE
+           ===================================================================== */
+        .magnetic-wrap {
+            display: inline-block;
+            will-change: transform;
+        }
+
+        .btn-primary-forest {
+            position: relative;
+            overflow: hidden;
+            background-color: #1B4332;
+            color: #F3E9DB;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-primary-forest:hover {
+            background-color: #2D6A4F;
+            box-shadow: 0 14px 28px -6px rgba(27, 67, 50, 0.6);
+        }
+
+        /* Fill / Preenchimento direcional */
+        .btn-fill-wipe {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+        }
+
+        .btn-fill-wipe::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: #1B4332;
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: -1;
+        }
+
+        .btn-fill-wipe:hover::before,
+        .btn-fill-wipe.active::before {
+            transform: scaleX(1);
+        }
+
+        .btn-fill-wipe:hover,
+        .btn-fill-wipe.active {
+            color: #F3E9DB !important;
+            border-color: #1B4332 !important;
+        }
+
+        /* Ripple effect no clique */
+        .ripple-circle {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: rippleExpand 0.6s linear;
+            background-color: rgba(243, 233, 219, 0.35);
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        @keyframes rippleExpand {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* =====================================================================
+           20. UNDERLINE ANIMADO
+           ===================================================================== */
+        .anim-underline {
+            position: relative;
+            display: inline-block;
+        }
+
+        .anim-underline::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 100%;
+            height: 2px;
+            background-color: #40916C;
+            transform: scaleX(0);
+            transform-origin: right center;
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .anim-underline:hover::after {
+            transform: scaleX(1);
+            transform-origin: left center;
+        }
+
+        /* =====================================================================
+           23. ACCORDION SUAVE
+           ===================================================================== */
+        .accordion-body {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .accordion-item.open .accordion-body {
+            grid-template-rows: 1fr;
+        }
+
+        .accordion-inner {
+            overflow: hidden;
+        }
+
+        .accordion-icon {
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .accordion-item.open .accordion-icon {
+            transform: rotate(45deg);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #140E09; }
+        ::-webkit-scrollbar-thumb { background: #4A3828; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2D6A4F; }
+    </style>
+</head>
+<body class="font-sans selection:bg-floresta selection:text-madeiraClara">
+
+    <!-- ===================================================================== -->
+    <!-- 1. PRELOADER ARQUITETÔNICO COM RÉGUA SVG E CONTADOR 0-100%              -->
+    <!-- ===================================================================== -->
+    <div id="preloader" class="fixed inset-0 z-[10000] bg-cascaProfunda flex flex-col items-center justify-center px-6">
+        <div class="w-full max-w-md space-y-6 text-center">
+            <!-- Monograma + Assinatura -->
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-casca border border-bronze/45 shadow-xl mx-auto">
+                <span class="font-serif text-3xl font-extrabold text-madeiraClara">R</span>
+            </div>
+
+            <div class="space-y-1.5">
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-madeiraClara tracking-wide">
+                    Rogério Móveis Planejados
+                </p>
+                <p class="font-mono text-xs uppercase tracking-[0.22em] text-madeira/70">
+                    Marcenaria Feita do Zero • Medição no Milímetro
+                </p>
+            </div>
+
+            <!-- Régua Técnica SVG animada -->
+            <div class="relative pt-2">
+                <svg class="w-full h-8 text-madeira/35" viewBox="0 0 400 32" fill="none">
+                    <line x1="0" y1="24" x2="400" y2="24" stroke="currentColor" stroke-width="1"/>
+                    <g stroke="currentColor" stroke-width="1">
+                        <line x1="20" y1="14" x2="20" y2="24"/><line x1="60" y1="18" x2="60" y2="24"/>
+                        <line x1="100" y1="12" x2="100" y2="24"/><line x1="140" y1="18" x2="140" y2="24"/>
+                        <line x1="180" y1="14" x2="180" y2="24"/><line x1="220" y1="18" x2="220" y2="24"/>
+                        <line x1="260" y1="12" x2="260" y2="24"/><line x1="300" y1="18" x2="300" y2="24"/>
+                        <line x1="340" y1="14" x2="340" y2="24"/><line x1="380" y1="18" x2="380" y2="24"/>
+                    </g>
+                    <line id="preloaderSvgLine" x1="0" y1="24" x2="0" y2="24" stroke="#40916C" stroke-width="2.5"/>
+                </svg>
+                <div class="flex items-center justify-between font-mono text-xs text-madeira/80 mt-2">
+                    <span>Esquadro & Precisão</span>
+                    <span id="preloaderCounter" class="text-florestaViva font-semibold">0%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. BARRA DE PROGRESSO DE LEITURA                                      -->
+    <!-- ===================================================================== -->
+    <div id="readingProgress"></div>
+
+    <!-- ===================================================================== -->
+    <!-- HEADER FIXO COM UNDERLINE ANIMADO E BOTÃO MAGNÉTICO                    -->
+    <!-- ===================================================================== -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-cascaProfunda/90 backdrop-blur-md border-b border-madeira/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#inicio" class="flex items-center gap-3.5 group">
+                <div class="w-11 h-11 rounded-xl bg-casca border border-bronze/45 flex items-center justify-center group-hover:border-florestaViva transition-colors">
+                    <span class="font-serif text-2xl font-extrabold text-madeiraClara">R</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-lg sm:text-xl font-bold tracking-wide text-madeiraClara leading-none">ROGÉRIO</span>
+                    <span class="font-mono text-[10px] tracking-[0.22em] text-madeira/75 uppercase mt-1">Móveis Planejados</span>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-madeira/90">
+                <a href="#obras" class="anim-underline hover:text-madeiraClara transition-colors">Obras Entregues</a>
+                <a href="#processo" class="anim-underline hover:text-madeiraClara transition-colors">Como Trabalhamos</a>
+                <a href="#servicos" class="anim-underline hover:text-madeiraClara transition-colors">Sob Medida & Pronta Entrega</a>
+                <a href="#mestre" class="anim-underline hover:text-madeiraClara transition-colors">O Marceneiro</a>
+                <a href="#duvidas" class="anim-underline hover:text-madeiraClara transition-colors">Dúvidas</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <div class="magnetic-wrap">
+                    <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Rog%C3%A9rio!%20Vim%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20m%C3%B3vel."
+                       target="_blank" rel="noopener noreferrer"
+                       class="ripple-trigger btn-primary-forest px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm inline-flex items-center gap-2 border border-florestaViva/35">
+                        <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                        </svg>
+                        <span>Orçamento Direto</span>
+                    </a>
+                </div>
+
+                <button id="mobileMenuBtn" aria-label="Abrir Menu" class="lg:hidden p-2.5 rounded-xl border border-madeira/25 text-madeiraClara hover:bg-casca">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-cascaProfunda border-b border-madeira/15 px-4 pt-2 pb-5 space-y-2">
+            <a href="#obras" class="mobile-link block py-2.5 px-3 rounded-lg text-madeiraClara hover:bg-casca font-medium">Obras Entregues</a>
+            <a href="#processo" class="mobile-link block py-2.5 px-3 rounded-lg text-madeiraClara hover:bg-casca font-medium">Como Trabalhamos</a>
+            <a href="#servicos" class="mobile-link block py-2.5 px-3 rounded-lg text-madeiraClara hover:bg-casca font-medium">Sob Medida & Pronta Entrega</a>
+            <a href="#mestre" class="mobile-link block py-2.5 px-3 rounded-lg text-madeiraClara hover:bg-casca font-medium">O Marceneiro</a>
+            <a href="#duvidas" class="mobile-link block py-2.5 px-3 rounded-lg text-madeiraClara hover:bg-casca font-medium">Dúvidas Frequentes</a>
+            <a href="#orcamento" class="mobile-link block py-2.5 px-3 rounded-lg text-madeiraClara hover:bg-casca font-medium">Pedir Orçamento</a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- HERO SECTION (60% CASCA DE CARVALHO + AURORA MESH + PARTÍCULAS)       -->
+    <!-- ===================================================================== -->
+    <section id="inicio" class="relative bg-cascaMedia pt-28 pb-20 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-hidden border-b border-madeira/15">
+        
+        <!-- 3. Gradiente Aurora / Mesh -->
+        <div class="aurora-mesh"></div>
+
+        <!-- 4. Partículas Douradas de Serragem Fina -->
+        <canvas id="sawdustCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-[1]"></canvas>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Coluna Esquerda: Nova Copy Autoral + Staggered Text + Typewriter -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="hero-fade inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-cascaProfunda/85 border border-florestaViva/40">
+                        <span class="w-2 h-2 rounded-full bg-florestaViva animate-pulse"></span>
+                        <span class="font-mono text-xs tracking-wider uppercase text-madeiraClara">Marcenaria Própria • Rio de Janeiro</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-madeiraClara leading-[1.12] tracking-tight">
+                        <span data-stagger class="block">Da chapa bruta ao encaixe perfeito:</span>
+                        <span data-stagger class="block italic text-madeira mt-1">marcenaria feita do zero por quem entende de estrutura.</span>
+                    </h1>
+
+                    <!-- 7. Typewriter Dinâmico -->
+                    <div class="hero-fade bg-cascaProfunda/75 border-l-4 border-florestaViva px-4 py-3 rounded-r-xl">
+                        <span class="font-mono text-[11px] uppercase tracking-wider text-madeira/65 block mb-0.5">Na prática, todo dia:</span>
+                        <p class="font-mono text-sm sm:text-base text-madeiraClara font-medium min-h-[1.6rem]">
+                            <span id="typewriterText"></span><span class="typewriter-cursor"></span>
+                        </p>
+                    </div>
+
+                    <p class="hero-fade text-base sm:text-lg text-madeira/90 leading-relaxed max-w-xl">
+                        Aqui você não fala com vendedor de loja modulada. O Rogério vai até a sua casa, tira cada medida no milímetro, escolhe e compra a madeira, corta peça por peça na oficina e monta com estrutura reforçada. Também trabalhamos com peças à pronta entrega, desmontagem e ajustes.
+                    </p>
+
+                    <div class="hero-fade flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                        <div class="magnetic-wrap">
+                            <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Rog%C3%A9rio!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20or%C3%A7amento."
+                               target="_blank" rel="noopener noreferrer"
+                               class="ripple-trigger btn-primary-forest w-full sm:w-auto px-7 py-4 rounded-xl font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-3 border border-florestaViva/35">
+                                <span>Falar no WhatsApp</span>
+                                <span class="font-mono text-xs opacity-90">(21) 98281-4880</span>
+                            </a>
+                        </div>
+
+                        <a href="#obras"
+                           class="ripple-trigger btn-fill-wipe px-6 py-4 rounded-xl bg-cascaProfunda/80 border border-madeira/30 text-madeiraClara font-medium text-sm sm:text-base text-center">
+                            Ver Obras Entregues
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Foto Real '427577.heic' com Skeleton Screen, Parallax e Tilt 3D -->
+                <div class="lg:col-span-6 hero-fade tilt-stage">
+                    <div class="lift-card rounded-2xl bg-cascaProfunda/90 p-3.5 sm:p-4 border border-madeira/20 shadow-2xl" data-parallax="-22">
+                        <div class="tilt-sheen"></div>
+                        <div class="photo-frame rounded-xl aspect-[16/11] cursor-pointer" onclick="openLightbox(0)">
+                            <div class="skeleton-loader"></div>
+                            <img src="427577.heic"
+                                 data-fallback="https://placehold.co/1200x825/140E09/E6D5BE?text=427577.heic+-+Estante+Estrutural+Piso-Teto"
+                                 onload="handleImgLoad(this)"
+                                 onerror="handleImgError(this)"
+                                 alt="Estante Estrutural Piso-Teto feita do zero pelo Rogério">
+                            <span class="absolute top-3.5 left-3.5 z-10 px-3 py-1.5 rounded-lg bg-floresta text-madeiraClara font-mono text-[11px] font-semibold shadow-lg">
+                                CORTE DO ZERO • PAREDE A PAREDE
+                            </span>
+                        </div>
+                        <div class="pt-4 px-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <span class="font-mono text-[11px] uppercase tracking-wider text-madeira/70 block">Obra Real • Sala de Estar</span>
+                                <p class="font-serif text-lg sm:text-xl font-bold text-madeiraClara">Estante Estrutural Piso-Teto em Madeira Natural</p>
+                            </div>
+                            <button onclick="openLightbox(0)" class="ripple-trigger btn-primary-forest self-start sm:self-center px-4 py-2 rounded-lg font-mono text-xs cursor-pointer shrink-0">
+                                Ampliar Foto +
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 9. MARQUEE INFINITO (10% VERDE ESCURO FLORESTA)                       -->
+    <!-- ===================================================================== -->
+    <div class="marquee-container bg-floresta text-madeiraClara py-3.5 border-y border-florestaViva/35 overflow-hidden select-none">
+        <div class="marquee-track font-mono text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase">
+            <span class="mx-6">MEDIÇÃO NO MILÍMETRO</span> •
+            <span class="mx-6">CORTE DO ZERO NA OFICINA</span> •
+            <span class="mx-6">ESTRUTURA REFORÇADA</span> •
+            <span class="mx-6">PEÇAS À PRONTA ENTREGA</span> •
+            <span class="mx-6">MONTAGEM & DESMONTAGEM</span> •
+            <span class="mx-6">MEDIÇÃO NO MILÍMETRO</span> •
+            <span class="mx-6">CORTE DO ZERO NA OFICINA</span> •
+            <span class="mx-6">ESTRUTURA REFORÇADA</span> •
+            <span class="mx-6">PEÇAS À PRONTA ENTREGA</span> •
+            <span class="mx-6">MONTAGEM & DESMONTAGEM</span> •
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 14. SCROLL HORIZONTAL — OBRAS REAIS ENTREGUES (30% CARVALHO CLARO)    -->
+    <!-- ===================================================================== -->
+    <section id="obras" class="bg-madeira text-casca py-20 sm:py-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div class="max-w-2xl">
+                    <span class="inline-block font-mono text-xs uppercase tracking-widest px-3 py-1 rounded bg-floresta text-madeiraClara font-semibold">
+                        Portfólio Autêntico • Fotos Reais
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-casca mt-3 leading-tight">
+                        <span class="text-mask-box"><span class="mask-inner">O que sai da oficina do Rogério</span></span>
+                        <span class="text-mask-box block italic text-floresta"><span class="mask-inner">vai direto para a sua casa.</span></span>
+                    </h2>
+                </div>
+                <p class="fade-in-copy text-sm sm:text-base text-casca/85 max-w-md leading-relaxed">
+                    Role para explorar horizontalmente cada trabalho entregue — de estantes estruturais parede a parede até balcões ripados à pronta entrega. Clique para ampliar.
+                </p>
+            </div>
+        </div>
+
+        <!-- Trilho de Scroll Horizontal Pinned (GSAP) -->
+        <div id="horizontalPinWrapper" class="relative">
+            <div id="horizontalTrack" class="flex gap-6 sm:gap-8 px-4 sm:px-8 lg:px-16 pb-6 will-change-transform">
+                <!-- Cards das 5 obras reais renderizados via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 15. STICKY REVEAL — COMO O ROGÉRIO TRABALHA (60% CASCA DE CARVALHO)   -->
+    <!-- ===================================================================== -->
+    <section id="processo" class="relative bg-casca text-madeiraClara py-20 sm:py-28 border-t border-madeira/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+                
+                <!-- Coluna Esquerda Fixa (Sticky) -->
+                <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-5">
+                    <span class="inline-block font-mono text-xs uppercase tracking-widest px-3 py-1 rounded bg-floresta text-madeiraClara font-semibold">
+                        Processo Artesanal em 4 Etapas
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-madeiraClara leading-tight">
+                        <span class="text-mask-box"><span class="mask-inner">Como o Rogério</span></span>
+                        <span class="text-mask-box block italic text-madeira"><span class="mask-inner">constrói o seu móvel.</span></span>
+                    </h2>
+                    <p class="fade-in-copy text-base text-madeira/85 leading-relaxed">
+                        Móvel bom não depende só da aparência da porta: ele precisa ter caixa firme, fundo encaixado, corte no esquadro e ferragem regulada para durar décadas sem abrir frestas.
+                    </p>
+                    <div class="pt-2">
+                        <div class="magnetic-wrap">
+                            <a href="#orcamento" class="ripple-trigger btn-primary-forest px-6 py-3.5 rounded-xl font-semibold text-sm inline-flex items-center gap-2">
+                                <span>Agendar Medição no Local</span>
+                                <span>→</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita Rolável com 4 Passos Detalhados -->
+                <div class="lg:col-span-7 space-y-6">
+                    
+                    <div class="sticky-step slide-up-card p-6 sm:p-8 rounded-2xl bg-cascaProfunda border border-madeira/20 transition-all duration-300">
+                        <div class="flex items-center justify-between gap-4 mb-4">
+                            <span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-floresta text-madeiraClara">ETAPA 01</span>
+                            <span class="font-mono text-xs text-bronze">No Seu Ambiente</span>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-madeiraClara">
+                            Medição Real e Leitura das Paredes
+                        </h3>
+                        <p class="text-sm sm:text-base text-madeira/85 mt-3 leading-relaxed">
+                            Nenhuma parede é 100% reta. O Rogério vai pessoalmente conferir prumo, nível do piso, posição de vigas, tomadas e encanamentos antes de riscar qualquer chapa. É isso que elimina aquelas frestas feias no acabamento.
+                        </p>
+                    </div>
+
+                    <div class="sticky-step slide-up-card p-6 sm:p-8 rounded-2xl bg-cascaProfunda border border-madeira/20 transition-all duration-300">
+                        <div class="flex items-center justify-between gap-4 mb-4">
+                            <span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-floresta text-madeiraClara">ETAPA 02</span>
+                            <span class="font-mono text-xs text-bronze">Seleção de Material</span>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-madeiraClara">
+                            Compra Direta de Chapas e Ferragens Fortes
+                        </h3>
+                        <p class="text-sm sm:text-base text-madeira/85 mt-3 leading-relaxed">
+                            Escolhemos a espessura certa para cada função: chapas de 18mm e engrossamentos de 36mm para vãos largos não envergarem, MDF resistente à umidade para áreas molhadas e corrediças/dobradiças que aguentam o uso diário.
+                        </p>
+                    </div>
+
+                    <div class="sticky-step slide-up-card p-6 sm:p-8 rounded-2xl bg-cascaProfunda border border-madeira/20 transition-all duration-300">
+                        <div class="flex items-center justify-between gap-4 mb-4">
+                            <span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-floresta text-madeiraClara">ETAPA 03</span>
+                            <span class="font-mono text-xs text-bronze">Na Marcenaria</span>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-madeiraClara">
+                            Corte do Zero, Borda Colada e Pré-Montagem
+                        </h3>
+                        <p class="text-sm sm:text-base text-madeira/85 mt-3 leading-relaxed">
+                            Cada peça é cortada do zero na oficina, recebe acabamento de borda bem selado para não soltar nem infiltrar umidade e passa por conferência de esquadro antes de seguir para a sua residência ou comércio.
+                        </p>
+                    </div>
+
+                    <div class="sticky-step slide-up-card p-6 sm:p-8 rounded-2xl bg-cascaProfunda border border-madeira/20 transition-all duration-300">
+                        <div class="flex items-center justify-between gap-4 mb-4">
+                            <span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-floresta text-madeiraClara">ETAPA 04</span>
+                            <span class="font-mono text-xs text-bronze">Entrega Limpa</span>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-madeiraClara">
+                            Instalação Nivelada, Recortes Limpos e Regulagem
+                        </h3>
+                        <p class="text-sm sm:text-base text-madeira/85 mt-3 leading-relaxed">
+                            Fixação segura na parede, recortes internos limpos para sifões e pontos elétricos, instalação de LED embutido quando solicitado e alinhamento fino de cada porta e gaveta antes da entrega.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SERVIÇOS COMPLETOS: SOB MEDIDA, PRONTA ENTREGA & MONTAGEM (30% BASE)   -->
+    <!-- ===================================================================== -->
+    <section id="servicos" class="bg-madeira text-casca py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-14">
+                <span class="inline-block font-mono text-xs uppercase tracking-widest px-3 py-1 rounded bg-floresta text-madeiraClara font-semibold">
+                    Soluções Completas em Marcenaria
+                </span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-casca mt-3 leading-tight">
+                    <span class="text-mask-box"><span class="mask-inner">Planejados do zero, peças prontas</span></span>
+                    <span class="text-mask-box block italic text-floresta"><span class="mask-inner">e assistência completa no seu imóvel.</span></span>
+                </h2>
+                <p class="fade-in-copy text-base sm:text-lg text-casca/85 mt-3 leading-relaxed">
+                    Nosso maior prazer é projetar e fabricar o móvel exclusivo para o seu espaço, mas também atendemos quem precisa de peças avulsas à pronta entrega ou serviço técnico de montagem e desmontagem.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7 tilt-stage">
+                
+                <!-- Card 1 -->
+                <div class="lift-card slide-up-card bg-madeiraClara rounded-2xl p-7 border border-casca/15 shadow-lg flex flex-col justify-between">
+                    <div class="tilt-sheen"></div>
+                    <div>
+                        <span class="inline-block font-mono text-xs font-bold px-3 py-1 rounded-lg bg-floresta text-madeiraClara mb-5">
+                            ESPECIALIDADE PRINCIPAL
+                        </span>
+                        <h3 class="font-serif text-2xl font-bold text-casca">Móveis Planejados Sob Medida</h3>
+                        <p class="text-sm text-casca/85 mt-3 leading-relaxed">
+                            Cozinhas, guarda-roupas piso-teto, estantes estruturais, painéis de TV, closets, armários de banheiro e móveis corporativos criados do zero para aproveitar cada centímetro.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-6 border-t border-casca/10">
+                        <a href="#orcamento" class="anim-underline font-mono text-xs font-bold text-floresta uppercase tracking-wider">
+                            Solicitar projeto sob medida →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="lift-card slide-up-card bg-madeiraClara rounded-2xl p-7 border border-casca/15 shadow-lg flex flex-col justify-between">
+                    <div class="tilt-sheen"></div>
+                    <div>
+                        <span class="inline-block font-mono text-xs font-bold px-3 py-1 rounded-lg bg-casca text-madeiraClara mb-5">
+                            PRONTA ENTREGA & AVULSOS
+                        </span>
+                        <h3 class="font-serif text-2xl font-bold text-casca">Peças Prontas e Balcões</h3>
+                        <p class="text-sm text-casca/85 mt-3 leading-relaxed">
+                            Balcões ripados para atendimento ou área gourmet, gabinetes suspensos, nichos, aparadores e bancadas produzidos com a mesma madeira robusta e acabamento artesanal da oficina.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-6 border-t border-casca/10">
+                        <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Rog%C3%A9rio!%20Gostaria%20de%20saber%20quais%20pe%C3%A7as%20prontas%20voc%C3%AA%20tem%20dispon%C3%ADveis." target="_blank" rel="noopener noreferrer" class="anim-underline font-mono text-xs font-bold text-floresta uppercase tracking-wider">
+                            Consultar peças disponíveis →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="lift-card slide-up-card bg-madeiraClara rounded-2xl p-7 border border-casca/15 shadow-lg flex flex-col justify-between">
+                    <div class="tilt-sheen"></div>
+                    <div>
+                        <span class="inline-block font-mono text-xs font-bold px-3 py-1 rounded-lg bg-casca text-madeiraClara mb-5">
+                            ESTRUTURA & MUDANÇAS
+                        </span>
+                        <h3 class="font-serif text-2xl font-bold text-casca">Montagem, Desmontagem e Ajustes</h3>
+                        <p class="text-sm text-casca/85 mt-3 leading-relaxed">
+                            Vai mudar de casa ou reformar? Desmontamos seus planejados identificando cada peça, reforçamos fundos e prateleiras, recortamos para o novo espaço e remontamos no nível.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-6 border-t border-casca/10">
+                        <a href="#orcamento" class="anim-underline font-mono text-xs font-bold text-floresta uppercase tracking-wider">
+                            Agendar montagem / desmontagem →
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- O MESTRE MARCENEIRO: ROGÉRIO (60% CASCA + MORPHING BLOB + PARALLAX)   -->
+    <!-- ===================================================================== -->
+    <section id="mestre" class="relative bg-cascaMedia text-madeiraClara py-20 sm:py-28 overflow-hidden border-t border-madeira/15">
+        <div class="aurora-mesh opacity-65"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Retrato Real '373721.heic' com Morphing Blob atrás -->
+                <div class="lg:col-span-5 relative flex justify-center tilt-stage">
+                    <!-- 5. Morphing Blob Orgânico -->
+                    <div class="morph-blob w-[320px] h-[360px] sm:w-[390px] sm:h-[430px] bg-gradient-to-tr from-floresta/60 via-bronze/30 to-casca blur-2xl -z-10"></div>
+
+                    <div class="lift-card w-full max-w-md rounded-2xl bg-cascaProfunda p-4 border border-madeira/20 shadow-2xl" data-parallax="-18">
+                        <div class="tilt-sheen"></div>
+                        <div class="photo-frame rounded-xl aspect-[4/5] cursor-pointer" onclick="openLightbox(5)">
+                            <div class="skeleton-loader"></div>
+                            <img src="373721.heic"
+                                 data-fallback="https://placehold.co/800x1000/140E09/E6D5BE?text=373721.heic+-+Rogerio+Marceneiro"
+                                 onload="handleImgLoad(this)"
+                                 onerror="handleImgError(this)"
+                                 alt="Rogério — Marceneiro responsável">
+                            <span class="absolute bottom-3.5 left-3.5 z-10 px-3 py-1.5 rounded-lg bg-floresta text-madeiraClara font-mono text-xs font-semibold shadow-lg">
+                                RESPONSÁVEL DIRETO PELA OBRA
+                            </span>
+                        </div>
+                        <div class="pt-4 px-1 flex items-center justify-between">
+                            <div>
+                                <span class="font-mono text-[11px] uppercase tracking-wider text-madeira/70 block">Marceneiro & Fundador</span>
+                                <p class="font-serif text-2xl font-bold text-madeiraClara">Rogério</p>
+                            </div>
+                            <button onclick="openLightbox(5)" class="ripple-trigger btn-fill-wipe px-3.5 py-2 rounded-lg bg-casca border border-madeira/25 text-madeiraClara font-mono text-xs cursor-pointer">
+                                Ampliar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Texto Humanizado na Voz do Artesão -->
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="inline-block font-mono text-xs uppercase tracking-widest px-3 py-1 rounded bg-floresta text-madeiraClara font-semibold">
+                        Compromisso de Quem Assina o Trabalho
+                    </span>
+
+                    <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-madeiraClara leading-tight">
+                        <span class="text-mask-box"><span class="mask-inner">Você conversa com quem</span></span>
+                        <span class="text-mask-box block italic text-madeira"><span class="mask-inner">mede, corta e entrega.</span></span>
+                    </h2>
+
+                    <p class="fade-in-copy text-base sm:text-lg text-madeira/90 leading-relaxed">
+                        "Quem me conhece sabe: eu gosto de ver o móvel nascer desde a escolha da chapa até a última regulagem da dobradiça. Quando entro na casa de um cliente para tirar medida, já estou visualizando como a estrutura vai travar na parede, onde passa a fiação e como cada porta vai abrir sem bater em nada."
+                    </p>
+
+                    <p class="fade-in-copy text-base text-madeira/85 leading-relaxed">
+                        Na <strong class="text-madeiraClara">Rogério Móveis Planejados</strong> não existe jogo de empurra entre projetista, fábrica e montador terceirizado. O mesmo cuidado que temos ao criar um ambiente inteiro do zero aplicamos nas peças à pronta entrega e nos serviços de desmontagem e remontagem.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                        <div class="p-4 rounded-xl bg-cascaProfunda/85 border border-madeira/15">
+                            <span class="font-serif text-2xl font-extrabold text-madeiraClara block">100%</span>
+                            <span class="font-mono text-[11px] text-madeira/75 uppercase">Corte e ajuste sob medida</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-cascaProfunda/85 border border-madeira/15">
+                            <span class="font-serif text-2xl font-extrabold text-madeiraClara block">18/36mm</span>
+                            <span class="font-mono text-[11px] text-madeira/75 uppercase">Chapas estruturais firmes</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-cascaProfunda/85 border border-madeira/15">
+                            <span class="font-serif text-2xl font-extrabold text-madeiraClara block">Direto</span>
+                            <span class="font-mono text-[11px] text-madeira/75 uppercase">Atendimento sem intermediários</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 23. ACCORDION SUAVE (DÚVIDAS FREQUENTES) & ORÇAMENTO WHATSAPP (30%)   -->
+    <!-- ===================================================================== -->
+    <section id="duvidas" class="bg-madeira text-casca py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Coluna Esquerda: Accordion Suave -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div>
+                        <span class="inline-block font-mono text-xs uppercase tracking-widest px-3 py-1 rounded bg-floresta text-madeiraClara font-semibold">
+                            Tira-Dúvidas Rápido
+                        </span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-casca mt-3 leading-tight">
+                            Perguntas comuns antes de fechar o seu móvel
+                        </h2>
+                    </div>
+
+                    <div id="faqAccordion" class="space-y-3.5">
+                        
+                        <div class="accordion-item open bg-madeiraClara rounded-2xl border border-casca/15 overflow-hidden">
+                            <button type="button" class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-serif text-lg font-bold text-casca cursor-pointer">
+                                <span>Vocês trabalham só sob medida ou também têm peças prontas?</span>
+                                <span class="accordion-icon w-7 h-7 rounded-full bg-floresta text-madeiraClara flex items-center justify-center font-mono text-base shrink-0">+</span>
+                            </button>
+                            <div class="accordion-body">
+                                <div class="accordion-inner">
+                                    <p class="px-5 pb-5 text-sm text-casca/85 leading-relaxed">
+                                        Fazemos os dois! Nosso carro-chefe e maior paixão é criar o móvel planejado do zero, tirando medidas no local e cortando cada peça para encaixar perfeitamente. Mas também vendemos peças à pronta entrega e módulos avulsos (como balcões ripados, gabinetes e nichos) feitos com o mesmo padrão reforçado.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item bg-madeiraClara rounded-2xl border border-casca/15 overflow-hidden">
+                            <button type="button" class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-serif text-lg font-bold text-casca cursor-pointer">
+                                <span>Vocês desmontam e remontam móveis em caso de mudança?</span>
+                                <span class="accordion-icon w-7 h-7 rounded-full bg-floresta text-madeiraClara flex items-center justify-center font-mono text-base shrink-0">+</span>
+                            </button>
+                            <div class="accordion-body">
+                                <div class="accordion-inner">
+                                    <p class="px-5 pb-5 text-sm text-casca/85 leading-relaxed">
+                                        Sim. Realizamos desmontagem técnica cuidadosa, remontagem nivelada e até adaptações/recortes caso o móvel precise ser ajustado para entrar em outro cômodo ou endereço.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item bg-madeiraClara rounded-2xl border border-casca/15 overflow-hidden">
+                            <button type="button" class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-serif text-lg font-bold text-casca cursor-pointer">
+                                <span>Como funciona a compra do material e o orçamento?</span>
+                                <span class="accordion-icon w-7 h-7 rounded-full bg-floresta text-madeiraClara flex items-center justify-center font-mono text-base shrink-0">+</span>
+                            </button>
+                            <div class="accordion-body">
+                                <div class="accordion-inner">
+                                    <p class="px-5 pb-5 text-sm text-casca/85 leading-relaxed">
+                                        Você nos envia uma ideia ou medida aproximada pelo WhatsApp para uma estimativa inicial. Depois, o Rogério vai até o local tirar as medidas exatas, define junto com você as cores e ferragens e apresenta o valor fechado com material, corte e montagem inclusos.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item bg-madeiraClara rounded-2xl border border-casca/15 overflow-hidden">
+                            <button type="button" class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-serif text-lg font-bold text-casca cursor-pointer">
+                                <span>Que tipo de acabamento e estrutura vocês utilizam?</span>
+                                <span class="accordion-icon w-7 h-7 rounded-full bg-floresta text-madeiraClara flex items-center justify-center font-mono text-base shrink-0">+</span>
+                            </button>
+                            <div class="accordion-body">
+                                <div class="accordion-inner">
+                                    <p class="px-5 pb-5 text-sm text-casca/85 leading-relaxed">
+                                        Utilizamos chapas de MDF de primeira linha (incluindo MDF Ultra resistente à umidade para cozinhas e banheiros), engrossamentos estruturais para evitar empenamento, fita de borda bem colada e dobradiças/corrediças reforçadas.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Formulário de Orçamento Direto WhatsApp -->
+                <div id="orcamento" class="lg:col-span-6">
+                    <form id="quoteForm" class="bg-madeiraClara rounded-2xl p-6 sm:p-8 border border-casca/15 shadow-xl space-y-5">
+                        <div>
+                            <span class="font-mono text-xs uppercase tracking-wider text-floresta font-bold">Atendimento Direto • (21) 98281-4880</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-casca mt-1">
+                                Envie seu pedido direto para o WhatsApp do Rogério
+                            </h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="qName" class="block font-mono text-[11px] uppercase tracking-wider text-casca/80 font-bold mb-1.5">Seu Nome *</label>
+                                <input type="text" id="qName" required placeholder="Ex: Carlos Eduardo"
+                                    class="w-full px-4 py-3 rounded-xl bg-white/90 border border-casca/20 text-casca placeholder-casca/45 focus:outline-none focus:border-floresta">
+                            </div>
+                            <div>
+                                <label for="qType" class="block font-mono text-[11px] uppercase tracking-wider text-casca/80 font-bold mb-1.5">O que você precisa? *</label>
+                                <select id="qType" class="w-full px-4 py-3 rounded-xl bg-white/90 border border-casca/20 text-casca focus:outline-none focus:border-floresta">
+                                    <option value="Móvel Planejado do Zero">Móvel Planejado do Zero</option>
+                                    <option value="Peça Pronta / Balcão">Peça Pronta / Balcão / Gabinete</option>
+                                    <option value="Montagem ou Desmontagem">Montagem ou Desmontagem</option>
+                                    <option value="Reforço ou Ajuste de Móvel">Reforço Estrutural / Ajuste</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="qRoom" class="block font-mono text-[11px] uppercase tracking-wider text-casca/80 font-bold mb-1.5">Ambiente / Bairro *</label>
+                                <input type="text" id="qRoom" required placeholder="Ex: Sala - Tijuca / Barra"
+                                    class="w-full px-4 py-3 rounded-xl bg-white/90 border border-casca/20 text-casca placeholder-casca/45 focus:outline-none focus:border-floresta">
+                            </div>
+                            <div>
+                                <label for="qSize" class="block font-mono text-[11px] uppercase tracking-wider text-casca/80 font-bold mb-1.5">Medidas (Opcional)</label>
+                                <input type="text" id="qSize" placeholder="Ex: 3,00m x 2,60m"
+                                    class="w-full px-4 py-3 rounded-xl bg-white/90 border border-casca/20 text-casca placeholder-casca/45 focus:outline-none focus:border-floresta">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="qDetails" class="block font-mono text-[11px] uppercase tracking-wider text-casca/80 font-bold mb-1.5">Detalhes do Móvel *</label>
+                            <textarea id="qDetails" rows="3" required placeholder="Conte o que deseja fazer, cor preferida ou se precisa de visita para medição..."
+                                class="w-full px-4 py-3 rounded-xl bg-white/90 border border-casca/20 text-casca placeholder-casca/45 focus:outline-none focus:border-floresta"></textarea>
+                        </div>
+
+                        <button type="submit" class="ripple-trigger btn-primary-forest w-full py-4 px-6 rounded-xl font-semibold text-base flex items-center justify-center gap-3 cursor-pointer">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                            </svg>
+                            <span>Enviar Orçamento para o WhatsApp</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- RODAPÉ (60% CASCA PROFUNDA #140E09)                                   -->
+    <!-- ===================================================================== -->
+    <footer class="bg-cascaProfunda text-madeiraClara pt-16 pb-12 border-t border-madeira/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-madeira/15">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-casca border border-bronze/45 flex items-center justify-center">
+                            <span class="font-serif text-xl font-extrabold text-madeiraClara">R</span>
+                        </div>
+                        <div>
+                            <span class="font-serif text-lg font-bold tracking-wide block leading-none">ROGÉRIO</span>
+                            <span class="font-mono text-[10px] tracking-[0.2em] text-madeira/75 uppercase">Móveis Planejados</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-madeira/80 leading-relaxed max-w-sm">
+                        Da chapa bruta ao encaixe perfeito: medição no milímetro, corte do zero, móveis planejados, peças à pronta entrega, montagem e desmontagem.
+                    </p>
+                </div>
+
+                <div class="space-y-2.5">
+                    <h4 class="font-mono text-xs uppercase tracking-widest text-madeira/70 font-semibold">Navegação</h4>
+                    <ul class="space-y-2 text-sm text-madeira/85">
+                        <li><a href="#obras" class="anim-underline hover:text-madeiraClara">Obras Reais Entregues</a></li>
+                        <li><a href="#processo" class="anim-underline hover:text-madeiraClara">Como o Rogério Trabalha</a></li>
+                        <li><a href="#servicos" class="anim-underline hover:text-madeiraClara">Sob Medida & Pronta Entrega</a></li>
+                        <li><a href="#mestre" class="anim-underline hover:text-madeiraClara">O Marceneiro</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="font-mono text-xs uppercase tracking-widest text-madeira/70 font-semibold">Contato Direto</h4>
+                    <p class="font-serif text-2xl font-bold text-madeiraClara">(21) 98281-4880</p>
+                    <p class="text-xs text-madeira/75">Rio de Janeiro e região • Orçamentos e visitas técnicas.</p>
+                    <div class="pt-1">
+                        <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Rog%C3%A9rio!%20Vim%20pelo%20site%20e%20gostaria%20de%20conversar."
+                           target="_blank" rel="noopener noreferrer"
+                           class="ripple-trigger btn-primary-forest inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold">
+                            <span>Chamar no WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-madeira/60">
+                <p>© 2026 Rogério Móveis Planejados. Todos os direitos reservados.</p>
+                <p>Da Chapa Bruta ao Encaixe Perfeito</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LIGHTBOX MODAL EM TELA CHEIA                                          -->
+    <!-- ===================================================================== -->
+    <div id="lightboxModal" class="fixed inset-0 z-[9999] hidden bg-cascaProfunda/95 backdrop-blur-md p-4 sm:p-8 flex-col justify-between">
+        <div class="max-w-6xl w-full mx-auto flex items-center justify-between gap-4 pb-3">
+            <span id="lbCounter" class="font-mono text-xs text-madeira/85 uppercase tracking-wider">Foto 1 de 6</span>
+            <button id="lbCloseBtn" class="ripple-trigger px-4 py-2 rounded-xl bg-casca border border-madeira/25 text-madeiraClara hover:border-florestaViva font-mono text-xs cursor-pointer">
+                Fechar [ESC] ✕
+            </button>
+        </div>
+
+        <div class="max-w-6xl w-full mx-auto flex-1 flex items-center justify-center relative min-h-0 my-2">
+            <button id="lbPrevBtn" aria-label="Anterior" class="ripple-trigger absolute left-0 sm:left-2 z-10 w-11 h-11 rounded-full bg-casca/90 border border-madeira/30 text-madeiraClara hover:bg-floresta flex items-center justify-center cursor-pointer">←</button>
+            <img id="lbImage" src="" alt="Obra ampliada" class="max-h-[62vh] sm:max-h-[68vh] max-w-full w-auto h-auto object-contain rounded-xl shadow-2xl border border-madeira/20">
+            <button id="lbNextBtn" aria-label="Próxima" class="ripple-trigger absolute right-0 sm:right-2 z-10 w-11 h-11 rounded-full bg-casca/90 border border-madeira/30 text-madeiraClara hover:bg-floresta flex items-center justify-center cursor-pointer">→</button>
+        </div>
+
+        <div class="max-w-4xl w-full mx-auto bg-casca border border-madeira/20 rounded-2xl p-4 sm:p-5 mt-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span id="lbCategory" class="font-mono text-[11px] uppercase tracking-wider text-florestaViva font-semibold">Obra Real</span>
+                    <h3 id="lbTitle" class="font-serif text-xl sm:text-2xl font-bold text-madeiraClara mt-0.5">Título</h3>
+                    <p id="lbDetails" class="text-xs sm:text-sm text-madeira/85 mt-1 leading-relaxed">Detalhes</p>
+                </div>
+                <a id="lbWhatsappLink" href="https://wa.me/5521982814880" target="_blank" rel="noopener noreferrer"
+                   class="ripple-trigger btn-primary-forest px-4 py-2.5 rounded-xl font-semibold text-xs whitespace-nowrap text-center shrink-0">
+                    Orçar um parecido no WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: TODAS AS 23 INTERAÇÕES E ANIMAÇÕES                        -->
+    <!-- ===================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // DADOS DAS 6 FOTOGRAFIAS REAIS DO ROGÉRIO
+        // ---------------------------------------------------------------------
+        const portfolioItems = [
+            {
+                src: '427577.heic',
+                fallback: 'https://placehold.co/1200x825/140E09/E6D5BE?text=427577.heic+-+Estante+Estrutural+Piso-Teto',
+                badge: 'SOB MEDIDA • DO ZERO',
+                category: 'Sala / Home Theater',
+                title: 'Estante Estrutural Piso-Teto em Madeira Natural',
+                desc: 'Medida tirada de parede a parede, cortada do zero com torres simétricas, prateleiras grossas que não envergão e gabinetes inferiores.'
+            },
+            {
+                src: '403810.jpg',
+                fallback: 'https://placehold.co/1100x800/140E09/E6D5BE?text=403810.jpg+-+Balcao+Ripado+Pronta+Entrega',
+                badge: 'PRONTA ENTREGA / ENCOMENDA',
+                category: 'Comercial & Gourmet',
+                title: 'Balcão Ripado Artesanal com Iluminação Embutida',
+                desc: 'Foto direto da oficina: ripas aplicadas uma a uma na frente do balcão, tampo reforçado e fita de LED quente embutida.'
+            },
+            {
+                src: '384416.heic',
+                fallback: 'https://placehold.co/900x1000/140E09/E6D5BE?text=384416.heic+-+Armario+Shaker+Azul+Petroleo',
+                badge: 'ACABAMENTO ARTESANAL',
+                category: 'Cozinha / Área de Serviço',
+                title: 'Armário Aéreo Clássico Azul Petróleo com Puxadores Concha',
+                desc: 'Portas almofadadas estilo Shaker usinadas sob medida, puxadores metálicos tipo concha e alinhamento perfeito.'
+            },
+            {
+                src: '402422.heic',
+                fallback: 'https://placehold.co/900x1000/140E09/E6D5BE?text=402422.heic+-+Guarda-Roupa+Piso-Teto',
+                badge: 'ENCAIXE MILIMÉTRICO',
+                category: 'Dormitório',
+                title: 'Guarda-Roupa Modular Piso-Teto Branco com Caixa Escura',
+                desc: 'Estrutura escura recortada no formato exato da viga lateral esquerda, eliminando frestas até o teto e aproveitando todo o pé-direito.'
+            },
+            {
+                src: '409712.heic',
+                fallback: 'https://placehold.co/1100x800/140E09/E6D5BE?text=409712.heic+-+Gabinete+Suspenso+Nogueira',
+                badge: 'RECORTE HIDRÁULICO LIMPO',
+                category: 'Banheiro / Lavabo',
+                title: 'Gabinete Suspenso em Madeira Nobre com Recorte Interno',
+                desc: 'Portas abertas mostrando o acabamento interno: prateleira recortada com limpeza ao redor do sifão, dobradiças reguladas e três gavetas.'
+            },
+            {
+                src: '373721.heic',
+                fallback: 'https://placehold.co/800x1000/140E09/E6D5BE?text=373721.heic+-+Rogerio+Marceneiro',
+                badge: 'O MARCENEIRO',
+                category: 'Quem Faz Acontecer',
+                title: 'Rogério — Marceneiro & Fundador',
+                desc: 'Atendimento direto do início ao fim: medição no local, compra de material, corte do zero, montagem e desmontagem.'
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // 22. SKELETON SCREEN HANDLERS PARA FOTOS (.heic & .jpg)
+        // ---------------------------------------------------------------------
+        function handleImgLoad(img) {
+            const loader = img.parentElement.querySelector('.skeleton-loader');
+            if (loader) loader.classList.add('loaded');
+        }
+
+        function handleImgError(img) {
+            if (img.dataset.fallback && img.src !== img.dataset.fallback) {
+                img.src = img.dataset.fallback;
+            }
+            handleImgLoad(img);
+        }
+
+        // ---------------------------------------------------------------------
+        // RENDERIZAR CARDS DO SCROLL HORIZONTAL (5 OBRAS REAIS)
+        // ---------------------------------------------------------------------
+        const horizontalTrack = document.getElementById('horizontalTrack');
+        const worksOnly = portfolioItems.slice(0, 5);
+
+        worksOnly.forEach((item, idx) => {
+            const cardWrap = document.createElement('div');
+            cardWrap.className = 'tilt-stage shrink-0 w-[85vw] sm:w-[440px] lg:w-[500px]';
+            cardWrap.innerHTML = `
+                <article class="lift-card h-full bg-madeiraClara rounded-2xl p-4 sm:p-5 border border-casca/15 shadow-xl flex flex-col justify-between">
+                    <div class="tilt-sheen"></div>
+                    <div>
+                        <div class="photo-frame rounded-xl aspect-[16/11] cursor-pointer" onclick="openLightbox(${idx})">
+                            <div class="skeleton-loader"></div>
+                            <img src="${item.src}"
+                                 data-fallback="${item.fallback}"
+                                 onload="handleImgLoad(this)"
+                                 onerror="handleImgError(this)"
+                                 alt="${item.title}">
+                            <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-cascaProfunda/90 text-madeiraClara font-mono text-[10px] font-semibold tracking-wider">
+                                ${item.badge}
+                            </span>
+                        </div>
+                        <div class="pt-4">
+                            <span class="font-mono text-[11px] uppercase tracking-wider text-floresta font-bold">${item.category}</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-casca mt-1 leading-snug">${item.title}</h3>
+                            <p class="text-sm text-casca/85 mt-2 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+                    <div class="pt-4 mt-4 border-t border-casca/10 flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-casca/60">Obra 0${idx + 1} / 05</span>
+                        <button onclick="openLightbox(${idx})" class="ripple-trigger btn-primary-forest px-4 py-2 rounded-lg font-mono text-xs cursor-pointer">
+                            Ampliar +
+                        </button>
+                    </div>
+                </article>
+            `;
+            horizontalTrack.appendChild(cardWrap);
+        });
+
+        // ---------------------------------------------------------------------
+        // 1. PRELOADER ARQUITETÔNICO (0 -> 100%)
+        // ---------------------------------------------------------------------
+        function runPreloader() {
+            const preloader = document.getElementById('preloader');
+            const counter = document.getElementById('preloaderCounter');
+            const svgLine = document.getElementById('preloaderSvgLine');
+            const obj = { val: 0 };
+
+            gsap.to(obj, {
+                val: 100,
+                duration: 1.25,
+                ease: 'power2.out',
+                onUpdate: () => {
+                    const v = Math.round(obj.val);
+                    counter.textContent = `${v}%`;
+                    svgLine.setAttribute('x2', (v * 4).toString());
+                },
+                onComplete: () => {
+                    gsap.to(preloader, {
+                        yPercent: -100,
+                        duration: 0.75,
+                        ease: 'power4.inOut',
+                        onComplete: () => {
+                            preloader.style.display = 'none';
+                            triggerHeroAnimations();
+                        }
+                    });
+                }
+            });
+        }
+
+        // ---------------------------------------------------------------------
+        // 6. STAGGERED TEXT & 8. TEXT MASK REVEAL
+        // ---------------------------------------------------------------------
+        function prepareStaggerText() {
+            document.querySelectorAll('[data-stagger]').forEach(el => {
+                const text = el.textContent;
+                el.textContent = '';
+                text.split(/(\s+)/).forEach(part => {
+                    if (/^\s+$/.test(part)) {
+                        el.appendChild(document.createTextNode(part));
+                    } else if (part.length > 0) {
+                        const word = document.createElement('span');
+                        word.className = 'stagger-word';
+                        Array.from(part).forEach(ch => {
+                            const span = document.createElement('span');
+                            span.className = 'stagger-char';
+                            span.textContent = ch;
+                            word.appendChild(span);
+                        });
+                        el.appendChild(word);
+                    }
+                });
+            });
+        }
+
+        function triggerHeroAnimations() {
+            const chars = document.querySelectorAll('#inicio [data-stagger] .stagger-char');
+            gsap.fromTo(chars,
+                { yPercent: 110, opacity: 0 },
+                { yPercent: 0, opacity: 1, duration: 0.7, stagger: 0.014, ease: 'power3.out' }
+            );
+            gsap.fromTo('.hero-fade',
+                { opacity: 0, y: 24 },
+                { opacity: 1, y: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out', delay: 0.2 }
+            );
+        }
+
+        // ---------------------------------------------------------------------
+        // 7. TYPEWRITER SUAVE
+        // ---------------------------------------------------------------------
+        (function initTypewriter() {
+            const target = document.getElementById('typewriterText');
+            if (!target) return;
+            const phrases = [
+                'Medimos cada milímetro diretamente na sua casa.',
+                'Compramos o material e cortamos cada peça do zero.',
+                'Estruturas reforçadas com encaixe perfeito.',
+                'Móveis sob medida, peças prontas e montagem completa.'
+            ];
+            let pIdx = 0, cIdx = 0, deleting = false;
+
+            function tick() {
+                const current = phrases[pIdx];
+                if (!deleting) {
+                    cIdx++;
+                    target.textContent = current.slice(0, cIdx);
+                    if (cIdx === current.length) {
+                        deleting = true;
+                        setTimeout(tick, 2200);
+                        return;
+                    }
+                    setTimeout(tick, 38);
+                } else {
+                    cIdx--;
+                    target.textContent = current.slice(0, cIdx);
+                    if (cIdx === 0) {
+                        deleting = false;
+                        pIdx = (pIdx + 1) % phrases.length;
+                        setTimeout(tick, 350);
+                        return;
+                    }
+                    setTimeout(tick, 20);
+                }
+            }
+            setTimeout(tick, 1400);
+        })();
+
+        // ---------------------------------------------------------------------
+        // 4. PARTÍCULAS DOURADAS DE SERRAGEM FINA (CANVAS)
+        // ---------------------------------------------------------------------
+        (function initSawdustParticles() {
+            const canvas = document.getElementById('sawdustCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let w = canvas.width = canvas.offsetWidth;
+            let h = canvas.height = canvas.offsetHeight;
+
+            window.addEventListener('resize', () => {
+                w = canvas.width = canvas.offsetWidth;
+                h = canvas.height = canvas.offsetHeight;
+            }, { passive: true });
+
+            const count = window.innerWidth < 768 ? 22 : 42;
+            const dots = Array.from({ length: count }, () => ({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: Math.random() * 2 + 0.8,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: -(Math.random() * 0.45 + 0.15),
+                alpha: Math.random() * 0.45 + 0.2
+            }));
+
+            function loop() {
+                ctx.clearRect(0, 0, w, h);
+                dots.forEach(d => {
+                    d.x += d.vx;
+                    d.y += d.vy;
+                    if (d.y < -8) { d.y = h + 8; d.x = Math.random() * w; }
+                    if (d.x < -8) d.x = w + 8;
+                    if (d.x > w + 8) d.x = -8;
+                    ctx.beginPath();
+                    ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(230, 213, 190, ${d.alpha})`;
+                    ctx.fill();
+                });
+                requestAnimationFrame(loop);
+            }
+            loop();
+        })();
+
+        // ---------------------------------------------------------------------
+        // 17. TILT 3D + 16. LIFT + 18. MAGNETIC BUTTON + 21. RIPPLE
+        // ---------------------------------------------------------------------
+        function initMicroInteractions() {
+            // Tilt 3D
+            document.querySelectorAll('.lift-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const r = card.getBoundingClientRect();
+                    const x = e.clientX - r.left;
+                    const y = e.clientY - r.top;
+                    const rx = ((y - r.height / 2) / (r.height / 2)) * -5;
+                    const ry = ((x - r.width / 2) / (r.width / 2)) * 5;
+                    card.style.setProperty('--mx', `${x}px`);
+                    card.style.setProperty('--my', `${y}px`);
+                    card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-5px)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+                });
+            });
+
+            // Magnetic Button
+            document.querySelectorAll('.magnetic-wrap').forEach(wrap => {
+                wrap.addEventListener('mousemove', (e) => {
+                    const r = wrap.getBoundingClientRect();
+                    const dx = (e.clientX - (r.left + r.width / 2)) * 0.26;
+                    const dy = (e.clientY - (r.top + r.height / 2)) * 0.26;
+                    wrap.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+                });
+                wrap.addEventListener('mouseleave', () => {
+                    wrap.style.transform = 'translate3d(0, 0, 0)';
+                });
+            });
+
+            // Ripple on click
+            document.addEventListener('click', (e) => {
+                const trigger = e.target.closest('.ripple-trigger');
+                if (!trigger) return;
+                const r = trigger.getBoundingClientRect();
+                const circle = document.createElement('span');
+                const size = Math.max(r.width, r.height);
+                circle.className = 'ripple-circle';
+                circle.style.width = circle.style.height = `${size}px`;
+                circle.style.left = `${e.clientX - r.left - size / 2}px`;
+                circle.style.top = `${e.clientY - r.top - size / 2}px`;
+                trigger.appendChild(circle);
+                setTimeout(() => circle.remove(), 620);
+            });
+        }
+
+        // ---------------------------------------------------------------------
+        // 23. ACCORDION SUAVE
+        // ---------------------------------------------------------------------
+        document.querySelectorAll('.accordion-trigger').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.closest('.accordion-item');
+                const wasOpen = item.classList.contains('open');
+                document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+                if (!wasOpen) item.classList.add('open');
+            });
+        });
+
+        // ---------------------------------------------------------------------
+        // LIGHTBOX MODAL
+        // ---------------------------------------------------------------------
+        const lightboxModal = document.getElementById('lightboxModal');
+        const lbImage = document.getElementById('lbImage');
+        const lbCounter = document.getElementById('lbCounter');
+        const lbCategory = document.getElementById('lbCategory');
+        const lbTitle = document.getElementById('lbTitle');
+        const lbDetails = document.getElementById('lbDetails');
+        const lbWhatsappLink = document.getElementById('lbWhatsappLink');
+        let currentLbIndex = 0;
+
+        function setLightboxSlide(idx) {
+            currentLbIndex = (idx + portfolioItems.length) % portfolioItems.length;
+            const item = portfolioItems[currentLbIndex];
+            lbImage.onerror = () => { lbImage.src = item.fallback; };
+            lbImage.src = item.src;
+            lbImage.alt = item.title;
+            lbCounter.textContent = `Foto ${currentLbIndex + 1} de ${portfolioItems.length}`;
+            lbCategory.textContent = item.category;
+            lbTitle.textContent = item.title;
+            lbDetails.textContent = item.desc;
+            const msg = `Olá Rogério! Vi no seu site a foto "${item.title}" e gostaria de conversar sobre um orçamento.`;
+            lbWhatsappLink.href = `https://wa.me/5521982814880?text=${encodeURIComponent(msg)}`;
+        }
+
+        window.openLightbox = function(idx) {
+            setLightboxSlide(idx);
+            lightboxModal.classList.remove('hidden');
+            lightboxModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        };
+
+        function closeLightbox() {
+            lightboxModal.classList.add('hidden');
+            lightboxModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('lbCloseBtn').addEventListener('click', closeLightbox);
+        document.getElementById('lbPrevBtn').addEventListener('click', () => setLightboxSlide(currentLbIndex - 1));
+        document.getElementById('lbNextBtn').addEventListener('click', () => setLightboxSlide(currentLbIndex + 1));
+        lightboxModal.addEventListener('click', (e) => { if (e.target === lightboxModal) closeLightbox(); });
+        window.addEventListener('keydown', (e) => {
+            if (lightboxModal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') setLightboxSlide(currentLbIndex - 1);
+            if (e.key === 'ArrowRight') setLightboxSlide(currentLbIndex + 1);
+        });
+
+        // ---------------------------------------------------------------------
+        // MENU MOBILE & FORMULÁRIO WHATSAPP
+        // ---------------------------------------------------------------------
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        document.getElementById('quoteForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('qName').value.trim();
+            const type = document.getElementById('qType').value;
+            const room = document.getElementById('qRoom').value.trim();
+            const size = document.getElementById('qSize').value.trim() || 'A medir no local';
+            const details = document.getElementById('qDetails').value.trim();
+
+            const msg = `Olá, Rogério! Vim pelo site da *Rogério Móveis Planejados*:\n\n` +
+                `*Nome:* ${name}\n` +
+                `*Serviço:* ${type}\n` +
+                `*Ambiente/Bairro:* ${room}\n` +
+                `*Medidas:* ${size}\n` +
+                `*Detalhes:* ${details}`;
+
+            window.open(`https://wa.me/5521982814880?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        });
+
+        // ---------------------------------------------------------------------
+        // INICIALIZAÇÃO GSAP SCROLLTRIGGER (SCROLL HORIZONTAL, PARALLAX, MASKS)
+        // ---------------------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            prepareStaggerText();
+            initMicroInteractions();
+            runPreloader();
+
+            // 2. Barra de progresso de leitura
+            const readingProgress = document.getElementById('readingProgress');
+            window.addEventListener('scroll', () => {
+                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+                readingProgress.style.width = `${pct}%`;
+            }, { passive: true });
+
+            if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                gsap.registerPlugin(ScrollTrigger);
+
+                // 8. Text Mask / Reveal em todos os títulos de seção
+                document.querySelectorAll('.mask-inner').forEach(el => {
+                    gsap.fromTo(el,
+                        { yPercent: 105, clipPath: 'inset(0 0 100% 0)' },
+                        {
+                            yPercent: 0,
+                            clipPath: 'inset(0 0 0% 0)',
+                            duration: 0.85,
+                            ease: 'power3.out',
+                            scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+                        }
+                    );
+                });
+
+                // 10. Fade-in em textos descritivos
+                gsap.utils.toArray('.fade-in-copy').forEach(el => {
+                    gsap.fromTo(el,
+                        { opacity: 0, y: 18 },
+                        {
+                            opacity: 1,
+                            y: 0,
+                            duration: 0.75,
+                            ease: 'power2.out',
+                            scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+                        }
+                    );
+                });
+
+                // 11. Slide-up / Slide-in em cards
+                gsap.utils.toArray('.slide-up-card').forEach((card, i) => {
+                    gsap.fromTo(card,
+                        { opacity: 0, y: 34 },
+                        {
+                            opacity: 1,
+                            y: 0,
+                            duration: 0.75,
+                            delay: (i % 3) * 0.08,
+                            ease: 'power3.out',
+                            scrollTrigger: { trigger: card, start: 'top 88%', once: true }
+                        }
+                    );
+                });
+
+                // 13. Parallax suave nas fotografias destacadas
+                gsap.utils.toArray('[data-parallax]').forEach(el => {
+                    const speed = parseFloat(el.dataset.parallax) || -20;
+                    gsap.to(el, {
+                        y: speed,
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: el,
+                            start: 'top bottom',
+                            end: 'bottom top',
+                            scrub: true
+                        }
+                    });
+                });
+
+                // 14. Scroll Horizontal na seção Obras Reais Entregues
+                const track = document.getElementById('horizontalTrack');
+                const sectionObras = document.getElementById('obras');
+                if (track && sectionObras) {
+                    gsap.to(track, {
+                        x: () => -(track.scrollWidth - window.innerWidth + 48),
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: sectionObras,
+                            start: 'top top',
+                            end: () => `+=${Math.max(track.scrollWidth - window.innerWidth, 400)}`,
+                            pin: true,
+                            scrub: 0.85,
+                            invalidateOnRefresh: true
+                        }
+                    });
+                }
+
+                // 15. Sticky Reveal — destaque na etapa ativa conforme a rolagem
+                gsap.utils.toArray('.sticky-step').forEach(step => {
+                    ScrollTrigger.create({
+                        trigger: step,
+                        start: 'top 60%',
+                        end: 'bottom 40%',
+                        onEnter: () => step.classList.add('border-florestaViva', 'shadow-xl'),
+                        onLeave: () => step.classList.remove('border-florestaViva', 'shadow-xl'),
+                        onEnterBack: () => step.classList.add('border-florestaViva', 'shadow-xl'),
+                        onLeaveBack: () => step.classList.remove('border-florestaViva', 'shadow-xl')
+                    });
+                });
+            }
+        });
+    </script>
 </body>
 </html>
