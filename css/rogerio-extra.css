@@ -1,75 +1,263 @@
-/* ===== Rogério Móveis Planejados — extras: loader de serra, madeira e vídeo ===== */
+/* ===== Rogério Móveis Planejados — extras: modo claro/noturno, madeira legível, loader de serra e vídeo ===== */
 
 :root {
-  /* veio de madeira desenhado por SVG (sem imagem extra) */
-  --veio-escuro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='420'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.085' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.27 0 0 0 0 0.14 0 0 0 .9 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  --veio-claro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='420'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.085' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.2 0 0 0 0 0.08 0 0 0 .55 -.14'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  /* Veio de madeira bem suave e natural para não distorcer as letras */
+  --veio-carvalho-claro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='500'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0025 0.032' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.52 0 0 0 0 0.34 0 0 0 0 0.16 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --veio-carvalho-escuro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='500'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0025 0.032' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.22 0 0 0 0 0.11 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
   --tabua: #5b3d22;
   --tabua-clara: #a67c52;
+
+  /* Paleta Padrão — MODO CLARO (fundo: interior de carvalho | letras: parte externa da madeira) */
+  --bg-main: #EAD5B3;
+  --bg-alt: #F4E6CE;
+  --bg-card: #FAF0DF;
+  --bg-chrome: #DFC49A;
+  --bg-chrome-alpha: rgba(223, 196, 154, 0.95);
+  --text-strong: #23150C;
+  --text-body: #362012;
+  --text-soft: #4F311D;
+  --accent-link: #1B4332;
+  --accent-gold: #7A4E1D;
+  --border-wood: rgba(35, 21, 12, 0.2);
+  --grain: var(--veio-carvalho-claro);
 }
 
-/* ---------- madeira nas seções ---------- */
-section.bg-casca, section.bg-cascaMedia, footer.bg-cascaProfunda { background-image: var(--veio-escuro); }
-section.bg-madeira { background-image: var(--veio-claro); }
+html[data-theme="dark"] {
+  /* MODO NOTURNO (inverso — fundo: parte externa da madeira | letras: parte interna da madeira) */
+  --bg-main: #1D120B;
+  --bg-alt: #26180F;
+  --bg-card: #140C07;
+  --bg-chrome: #130B06;
+  --bg-chrome-alpha: rgba(19, 11, 6, 0.95);
+  --text-strong: #F4E6CE;
+  --text-body: #E5CFA9;
+  --text-soft: #CBB086;
+  --accent-link: #52B788;
+  --accent-gold: #D49B4B;
+  --border-wood: rgba(244, 230, 206, 0.2);
+  --grain: var(--veio-carvalho-escuro);
+}
 
-/* ripado vertical no topo de cada seção (menos o hero) */
+/* ---------- Aplicação global de fundo e letras (Modo Claro & Modo Noturno) ---------- */
+html, body {
+  background-color: var(--bg-main);
+  color: var(--text-strong);
+}
+
+section.bg-casca,
+section.bg-cascaMedia {
+  background-color: var(--bg-main) !important;
+  background-image: var(--grain);
+  color: var(--text-strong) !important;
+  border-color: var(--border-wood) !important;
+}
+
+section.bg-madeira {
+  background-color: var(--bg-alt) !important;
+  background-image: var(--grain);
+  color: var(--text-strong) !important;
+  border-color: var(--border-wood) !important;
+}
+
+footer.bg-cascaProfunda {
+  background-color: var(--bg-chrome) !important;
+  background-image: var(--grain);
+  color: var(--text-strong) !important;
+  border-color: var(--border-wood) !important;
+}
+
+/* Cabeçalho e menu mobile */
+header.fixed {
+  background-color: var(--bg-chrome-alpha) !important;
+  background-image: var(--grain);
+  color: var(--text-strong) !important;
+  border-bottom: 2px solid var(--tabua);
+  box-shadow: 0 8px 20px -12px rgba(0, 0, 0, .4);
+}
+
+#mobileMenu {
+  background-color: var(--bg-chrome) !important;
+  border-color: var(--border-wood) !important;
+}
+
+#mobileMenu a:hover {
+  background-color: var(--bg-main);
+}
+
+/* Botão alternador de tema */
+.theme-toggle-btn {
+  background-color: var(--bg-card);
+  color: var(--text-strong);
+  border-color: var(--border-wood);
+}
+.theme-toggle-btn:hover {
+  border-color: #1B4332;
+  background-color: var(--bg-main);
+}
+
+/* Selo R no header e rodapé mantém estilo de carimbo de casca escura */
+.logo-stamp {
+  background-color: #23150C !important;
+  color: #F4E6CE !important;
+}
+.logo-stamp span {
+  color: #F4E6CE !important;
+}
+
+/* Cards, caixas e painéis */
+div.bg-cascaProfunda,
+div.bg-cascaProfunda\/90,
+div.bg-cascaProfunda\/85,
+div.bg-cascaProfunda\/80,
+div.bg-cascaProfunda\/75,
+.sticky-step.bg-cascaProfunda,
+.lift-card.bg-madeiraClara,
+article.bg-madeiraClara,
+.accordion-item.bg-madeiraClara,
+form#quoteForm.bg-madeiraClara {
+  background-color: var(--bg-card) !important;
+  background-image: var(--grain);
+  color: var(--text-strong) !important;
+  border-color: var(--border-wood) !important;
+}
+
+/* Botões secundários com outline */
+a.btn-fill-wipe,
+button.btn-fill-wipe {
+  background-color: var(--bg-card) !important;
+  color: var(--text-strong) !important;
+  border-color: var(--border-wood) !important;
+}
+
+/* Hierarquia de cores de texto legível nos dois modos */
+body h1, body h2, body h3, body h4,
+body .text-madeiraClara,
+body .text-casca {
+  color: var(--text-strong) !important;
+}
+
+body p,
+body .text-madeira,
+body .text-madeira\/95,
+body .text-madeira\/90,
+body .text-madeira\/85,
+body .text-casca\/90,
+body .text-casca\/85 {
+  color: var(--text-body) !important;
+}
+
+body .text-madeira\/80,
+body .text-madeira\/75,
+body .text-madeira\/70,
+body .text-casca\/75,
+body .text-casca\/60 {
+  color: var(--text-soft) !important;
+}
+
+body .text-floresta {
+  color: var(--accent-link) !important;
+}
+
+body .text-bronze {
+  color: var(--accent-gold) !important;
+}
+
+/* Preserva texto claro dentro de botões verdes, badges escuros/verdes e lightbox */
+.btn-primary-forest,
+.btn-primary-forest span,
+.bg-floresta,
+.bg-floresta span,
+.marquee-container,
+.marquee-container span,
+.img-badge,
+.dark-badge,
+#lightboxModal,
+#lightboxModal h3,
+#lightboxModal p,
+#lightboxModal span,
+#lightboxModal button {
+  color: #F4E6CE !important;
+}
+
+.btn-fill-wipe:hover,
+.btn-fill-wipe:hover span,
+.btn-fill-wipe.active,
+.btn-fill-wipe.active span {
+  color: #F4E6CE !important;
+}
+
+/* Inputs do formulário com leitura nítida */
+#quoteForm input,
+#quoteForm select,
+#quoteForm textarea {
+  background-color: #FFFDF9 !important;
+  color: #23150C !important;
+  border-color: rgba(35, 21, 12, 0.28) !important;
+}
+
+#quoteForm input::placeholder,
+#quoteForm textarea::placeholder {
+  color: rgba(35, 21, 12, 0.55) !important;
+}
+
+html[data-theme="dark"] #quoteForm input,
+html[data-theme="dark"] #quoteForm select,
+html[data-theme="dark"] #quoteForm textarea {
+  background-color: #1F140C !important;
+  color: #F4E6CE !important;
+  border-color: rgba(244, 230, 206, 0.28) !important;
+}
+
+html[data-theme="dark"] #quoteForm input::placeholder,
+html[data-theme="dark"] #quoteForm textarea::placeholder {
+  color: rgba(244, 230, 206, 0.55) !important;
+}
+
+/* Friso ripado discreto no topo das seções */
 section.bg-madeira, section.bg-casca, section.bg-cascaMedia { position: relative; }
 section:not(#inicio)::before {
-  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 14px; z-index: 2; pointer-events: none;
-  background: repeating-linear-gradient(90deg, #3d2916 0 22px, #22150a 22px 24px, #523620 24px 46px, #22150a 46px 48px);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, .35);
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 8px; z-index: 2; pointer-events: none;
+  background: repeating-linear-gradient(90deg, #5b3d22 0 24px, #3b2513 24px 26px, #7a5430 26px 50px, #3b2513 50px 52px);
+  opacity: .55;
 }
 
-/* cabeçalho com friso de madeira */
-header.fixed {
-  background-image: var(--veio-escuro);
-  border-bottom: 3px solid var(--tabua);
-  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .65), inset 0 -1px 0 var(--tabua-clara);
+/* Faixa marquee */
+.marquee-container {
+  background-color: #1B4332 !important;
+  background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, .12) 0 2px, transparent 2px 46px);
 }
 
-/* faixa de destaque também ripada */
-.marquee-container { background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, .16) 0 2px, transparent 2px 46px); }
-
-/* ---------- peças: cards como tábuas aparafusadas ---------- */
+/* Cards de obras e serviços com cantoneiras discretas */
 .lift-card.bg-madeiraClara {
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, .4), transparent 32%), var(--veio-claro);
-  border: 2px solid rgba(91, 61, 34, .35);
+  border: 2px solid var(--border-wood) !important;
 }
 .lift-card::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 14;
   background:
-    radial-gradient(circle at 13px 13px, var(--tabua-clara) 0 3px, #3a2616 3.5px 4.5px, transparent 5px),
-    radial-gradient(circle at calc(100% - 13px) 13px, var(--tabua-clara) 0 3px, #3a2616 3.5px 4.5px, transparent 5px),
-    radial-gradient(circle at 13px calc(100% - 13px), var(--tabua-clara) 0 3px, #3a2616 3.5px 4.5px, transparent 5px),
-    radial-gradient(circle at calc(100% - 13px) calc(100% - 13px), var(--tabua-clara) 0 3px, #3a2616 3.5px 4.5px, transparent 5px);
-  opacity: .8;
+    radial-gradient(circle at 13px 13px, var(--tabua-clara) 0 2.5px, #3a2616 3px 4px, transparent 4.5px),
+    radial-gradient(circle at calc(100% - 13px) 13px, var(--tabua-clara) 0 2.5px, #3a2616 3px 4px, transparent 4.5px),
+    radial-gradient(circle at 13px calc(100% - 13px), var(--tabua-clara) 0 2.5px, #3a2616 3px 4px, transparent 4.5px),
+    radial-gradient(circle at calc(100% - 13px) calc(100% - 13px), var(--tabua-clara) 0 2.5px, #3a2616 3px 4px, transparent 4.5px);
+  opacity: .65;
 }
 
-/* etapas do processo: tábua grossa na lateral */
+/* Etapas do processo */
 .sticky-step {
-  background-image: var(--veio-escuro);
-  border-left: 12px solid var(--tabua) !important;
-  box-shadow: inset 5px 0 0 rgba(255, 255, 255, .06), 0 14px 30px -18px rgba(0, 0, 0, .8);
+  border-left: 10px solid var(--tabua) !important;
+  box-shadow: 0 12px 26px -18px rgba(0, 0, 0, .45);
 }
 
-/* fotos com moldura de madeira */
-.photo-frame { box-shadow: 0 0 0 5px var(--tabua), 0 0 0 7px var(--tabua-clara), 0 10px 22px -8px rgba(0, 0, 0, .6); }
-
-/* perguntas frequentes e formulário */
-.accordion-item.bg-madeiraClara, #quoteForm { background-image: linear-gradient(180deg, rgba(255, 255, 255, .35), transparent 40%), var(--veio-claro); }
-
-/* régua de marceneiro embaixo dos títulos */
+/* Régua de marceneiro embaixo dos títulos */
 section h2::after {
-  content: ""; display: block; width: 150px; height: 12px; margin-top: 16px; opacity: .55;
+  content: ""; display: block; width: 150px; height: 10px; margin-top: 14px; opacity: .45;
   background:
-    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 10px) left bottom / 100% 7px no-repeat,
-    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 50px) left bottom / 100% 12px no-repeat,
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 10px) left bottom / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 50px) left bottom / 100% 10px no-repeat,
     linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
 }
 
-::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #7a5430, #5b3d22); }
-
-/* ---------- vídeo de fundo do hero ---------- */
+/* ---------- Vídeo de fundo do hero ---------- */
 .hero-video {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
   opacity: 0; transition: opacity 1.2s ease;
@@ -78,50 +266,145 @@ section h2::after {
 .hero-video-shade {
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(20, 14, 9, .88) 0%, rgba(20, 14, 9, .6) 52%, rgba(20, 14, 9, .35) 100%),
-    linear-gradient(180deg, rgba(20, 14, 9, .5) 0%, transparent 30%, rgba(20, 14, 9, .75) 100%);
+    linear-gradient(90deg, rgba(234, 213, 179, .92) 0%, rgba(234, 213, 179, .78) 54%, rgba(234, 213, 179, .55) 100%),
+    linear-gradient(180deg, rgba(234, 213, 179, .65) 0%, transparent 30%, rgba(234, 213, 179, .85) 100%);
 }
-#inicio.has-video .aurora-mesh { opacity: .3; }
-#inicio.has-video h1, #inicio.has-video p { text-shadow: 0 2px 18px rgba(0, 0, 0, .6); }
+html[data-theme="dark"] .hero-video-shade {
+  background:
+    linear-gradient(90deg, rgba(20, 14, 9, .9) 0%, rgba(20, 14, 9, .68) 52%, rgba(20, 14, 9, .45) 100%),
+    linear-gradient(180deg, rgba(20, 14, 9, .55) 0%, transparent 30%, rgba(20, 14, 9, .8) 100%);
+}
+#inicio.has-video .aurora-mesh { opacity: .25; }
 
-/* ---------- tela de carregamento: troncos + serra ---------- */
-#preloader { background: var(--veio-escuro), #140e09; background-color: #140e09; overflow: hidden; }
-.lp-wrap { width: min(92vw, 560px); text-align: center; }
-.lp-title { font-family: "Playfair Display", Georgia, serif; font-weight: 700; color: #f3e9db; font-size: clamp(1.4rem, 5vw, 2rem); }
-.lp-sub { font-family: "JetBrains Mono", monospace; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(230, 213, 190, .65); margin-top: .35rem; }
+/* ---------- Tela de carregamento: tronco como barra + serra passando nele ---------- */
+#preloader {
+  background-color: var(--bg-main) !important;
+  background-image: var(--grain);
+  color: var(--text-strong) !important;
+  overflow: hidden;
+}
 
-.lp-stage { position: relative; aspect-ratio: 2.05 / 1; margin-top: 1.4rem; }
+.lp-wrap {
+  width: min(92vw, 560px);
+  text-align: center;
+}
+
+.lp-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 800;
+  color: var(--text-strong) !important;
+  font-size: clamp(1.65rem, 5.5vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.lp-sub {
+  font-family: "JetBrains Mono", monospace;
+  font-size: .88rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text-soft) !important;
+  margin-top: .45rem;
+}
+
+/* O tronco é a própria barra de carregamento */
+.lp-stage {
+  position: relative;
+  aspect-ratio: 2.05 / 1;
+  margin-top: 1.25rem;
+  user-select: none;
+}
+
+/* Tronco base inteiro (parte ainda não cortada da barra) */
+.lp-log-base {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  opacity: .36;
+  filter: drop-shadow(0 14px 14px rgba(0, 0, 0, .28));
+  z-index: 1;
+}
+
+/* Parte do tronco já cortada (preenche da esquerda para a direita de 0% a 100%) */
+.lp-log-progress {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 100% 0 0);
+  z-index: 2;
+  will-change: clip-path;
+}
+
 .lp-log {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom;
-  opacity: 0; transition: opacity .18s linear; filter: drop-shadow(0 18px 16px rgba(0, 0, 0, .55));
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  opacity: 0;
+  transition: opacity .16s linear;
+  filter: drop-shadow(0 14px 14px rgba(0, 0, 0, .35));
 }
 .lp-log.on { opacity: 1; }
+
 .lp-stage.cutting { animation: lpJitter .09s linear infinite; }
-@keyframes lpJitter { 0% { transform: translate(0, 0); } 50% { transform: translate(1px, -1px); } 100% { transform: translate(-1px, 1px); } }
+@keyframes lpJitter {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(1px, -1px); }
+  100% { transform: translate(-1px, 1px); }
+}
 
-.lp-saw-track { position: relative; height: clamp(90px, 24vw, 150px); margin-top: -.5rem; }
-.lp-saw { position: absolute; bottom: 0; width: 52%; left: -6%; container-type: inline-size; transform: rotate(-14deg); transform-origin: 20% 60%; }
+/* Serra posicionada passando diretamente dentro do tronco */
+.lp-saw {
+  position: absolute;
+  top: 23%;
+  left: -35%;
+  width: 44%;
+  z-index: 4;
+  transform: rotate(-10deg);
+  transform-origin: 85% 55%;
+  pointer-events: none;
+}
 .lp-saw.run { animation: lpShake .07s linear infinite; }
-@keyframes lpShake { 0% { translate: 0 0; } 50% { translate: 0 -1.5px; } 100% { translate: .8px .8px; } }
-.lp-saw img { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 10px rgba(0, 0, 0, .55)); }
-
-/* logo da marca na serra: selo na plaquinha + nome na lâmina */
-.lp-badge {
-  position: absolute; left: 22.4%; top: 51%; width: 10.6%; height: 12.5%; display: grid; place-items: center;
-  background: #261d15; border: 1px solid #a67c52; border-radius: 3px; color: #f3e9db;
-  font: 800 6.4cqw/1 "Playfair Display", Georgia, serif;
+@keyframes lpShake {
+  0% { translate: 0 0; }
+  50% { translate: 0 -1.5px; }
+  100% { translate: .8px .8px; }
 }
-.lp-blade {
-  position: absolute; left: 45%; top: 69.5%; white-space: nowrap; transform: rotate(15.6deg); transform-origin: 0 0;
-  font: 700 2.55cqw/1 "Playfair Display", Georgia, serif; letter-spacing: .09em; color: #3a2b1d; opacity: .85; mix-blend-mode: multiply;
+.lp-saw img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .45));
 }
 
-.lp-meter { height: 4px; background: rgba(230, 213, 190, .14); border-radius: 99px; overflow: hidden; margin-top: .6rem; }
-.lp-bar { height: 100%; width: 0; background: linear-gradient(90deg, #1b4332, #40916c); box-shadow: 0 0 10px rgba(64, 145, 108, .7); }
-.lp-count { display: flex; justify-content: space-between; margin-top: .6rem; font-family: "JetBrains Mono", monospace; font-size: .75rem; color: rgba(230, 213, 190, .8); }
-.lp-count b { color: #40916c; font-weight: 600; }
+.lp-count {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: .75rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--text-body) !important;
+}
+.lp-count b {
+  color: var(--accent-link) !important;
+  font-weight: 700;
+  font-size: 1rem;
+}
 
-.lp-dust { position: fixed; width: 4px; height: 4px; border-radius: 50%; background: #e6d5be; pointer-events: none; z-index: 5; }
+.lp-dust {
+  position: fixed;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10002;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .lp-stage.cutting, .lp-saw.run { animation: none; }
