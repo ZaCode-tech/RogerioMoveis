@@ -22,17 +22,17 @@
                         mono: ['"JetBrains Mono"', 'monospace'],
                     },
                     colors: {
-                        /* Regra Obrigatória 60% - 30% - 10% */
-                        casca: '#261D15',         /* 60% Dominante - Casca de Carvalho */
-                        cascaMedia: '#1C150F',    /* 60% Fundo Hero / Sticky */
+                        /* Regra 60% - 30% - 10% — tons de carvalho mais quentes */
+                        casca: '#2B1C12',         /* 60% Dominante - Casca de Carvalho */
+                        cascaMedia: '#1F140C',    /* 60% Fundo Hero / Sticky */
                         cascaProfunda: '#140E09', /* 60% Fundo Preloader / Rodapé */
-                        madeira: '#E6D5BE',       /* 30% Base - Madeira Interna de Carvalho */
-                        madeiraClara: '#F3E9DB',  /* 30% Superfície de Cards Claros */
-                        madeiraEscura: '#D5C0A3', /* 30% Bordas e Detalhes Areia */
+                        madeira: '#E3CBA5',       /* 30% Base - Carvalho claro */
+                        madeiraClara: '#F1E1C6',  /* 30% Superfície de Cards Claros */
+                        madeiraEscura: '#CFAF80', /* 30% Bordas e Detalhes */
                         floresta: '#1B4332',      /* 10% Destaque - Verde Escuro Floresta */
                         florestaHover: '#2D6A4F', /* 10% Hover / Brilho */
                         florestaViva: '#40916C',  /* 10% Acento Luminoso */
-                        bronze: '#A67C52'         /* Detalhe metálico carvalho */
+                        bronze: '#B5833F'         /* Detalhe metálico carvalho */
                     }
                 }
             }
@@ -48,15 +48,13 @@
 
     <style>
         html, body {
-            background-color: #1C150F;
-            color: #F3E9DB;
+            background-color: #1F140C;
+            color: #F1E1C6;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* =====================================================================
-           21. BARRA DE PROGRESSO DE LEITURA (10% VERDE ESCURO FLORESTA)
-           ===================================================================== */
+        /* 21. BARRA DE PROGRESSO DE LEITURA */
         #readingProgress {
             position: fixed;
             top: 0;
@@ -69,19 +67,11 @@
             transition: width 0.06s linear;
         }
 
-        /* =====================================================================
-           17. GRADIENTE AURORA / MESH ORGÂNICO
-           ===================================================================== */
+        /* 17. GRADIENTE AURORA / MESH ORGÂNICO */
         @keyframes auroraDrift {
-            0%, 100% {
-                transform: translate3d(0, 0, 0) scale(1);
-            }
-            33% {
-                transform: translate3d(4%, -3%, 0) scale(1.06);
-            }
-            66% {
-                transform: translate3d(-3%, 4%, 0) scale(0.97);
-            }
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            33% { transform: translate3d(4%, -3%, 0) scale(1.06); }
+            66% { transform: translate3d(-3%, 4%, 0) scale(0.97); }
         }
 
         .aurora-mesh {
@@ -98,22 +88,11 @@
             z-index: 0;
         }
 
-        /* =====================================================================
-           19. MORPHING / BLOBS FLUIDOS
-           ===================================================================== */
+        /* 19. MORPHING / BLOBS FLUIDOS */
         @keyframes fluidMorph {
-            0%, 100% {
-                border-radius: 44% 56% 68% 32% / 46% 42% 58% 54%;
-                transform: rotate(0deg) scale(1);
-            }
-            33% {
-                border-radius: 68% 32% 45% 55% / 32% 30% 70% 68%;
-                transform: rotate(120deg) scale(1.08);
-            }
-            66% {
-                border-radius: 32% 68% 54% 46% / 64% 36% 64% 36%;
-                transform: rotate(240deg) scale(0.95);
-            }
+            0%, 100% { border-radius: 44% 56% 68% 32% / 46% 42% 58% 54%; transform: rotate(0deg) scale(1); }
+            33% { border-radius: 68% 32% 45% 55% / 32% 30% 70% 68%; transform: rotate(120deg) scale(1.08); }
+            66% { border-radius: 32% 68% 54% 46% / 64% 36% 64% 36%; transform: rotate(240deg) scale(0.95); }
         }
 
         .morph-blob {
@@ -123,42 +102,14 @@
             will-change: border-radius, transform;
         }
 
-        /* =====================================================================
-           13 & 16. STAGGERED TEXT & TEXT MASK / REVEAL
-           ===================================================================== */
-        .text-mask-box {
-            display: inline-block;
-            overflow: hidden;
-            vertical-align: bottom;
-            padding-bottom: 0.1em;
-        }
+        /* 13 & 16. STAGGERED TEXT & TEXT MASK / REVEAL */
+        .text-mask-box { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.1em; }
+        .mask-inner { display: inline-block; will-change: transform, clip-path; }
+        .stagger-word { display: inline-block; white-space: nowrap; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; }
+        .stagger-char { display: inline-block; will-change: transform, opacity; }
 
-        .mask-inner {
-            display: inline-block;
-            will-change: transform, clip-path;
-        }
-
-        .stagger-word {
-            display: inline-block;
-            white-space: nowrap;
-            overflow: hidden;
-            vertical-align: bottom;
-            padding-bottom: 0.08em;
-        }
-
-        .stagger-char {
-            display: inline-block;
-            will-change: transform, opacity;
-        }
-
-        /* =====================================================================
-           14. TYPEWRITER CURSOR
-           ===================================================================== */
-        @keyframes blinkCursor {
-            0%, 49% { opacity: 1; }
-            50%, 100% { opacity: 0; }
-        }
-
+        /* 14. TYPEWRITER CURSOR */
+        @keyframes blinkCursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
         .typewriter-cursor {
             display: inline-block;
             width: 2px;
@@ -169,27 +120,12 @@
             animation: blinkCursor 0.85s infinite;
         }
 
-        /* =====================================================================
-           15. MARQUEE INFINITO
-           ===================================================================== */
-        @keyframes marqueeRun {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(-50%); }
-        }
+        /* 15. MARQUEE INFINITO */
+        @keyframes marqueeRun { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+        .marquee-track { display: flex; width: max-content; animation: marqueeRun 32s linear infinite; }
+        .marquee-container:hover .marquee-track { animation-play-state: paused; }
 
-        .marquee-track {
-            display: flex;
-            width: max-content;
-            animation: marqueeRun 32s linear infinite;
-        }
-
-        .marquee-container:hover .marquee-track {
-            animation-play-state: paused;
-        }
-
-        /* =====================================================================
-           5. SCROLL HORIZONTAL NATIVO SUAVE (TOUCH + DRAG + SNAP SEM TRAVAR)
-           ===================================================================== */
+        /* 5. SCROLL HORIZONTAL NATIVO SUAVE */
         .horizontal-gallery-scroll {
             display: flex;
             gap: 1.25rem;
@@ -197,63 +133,30 @@
             scroll-snap-type: x mandatory;
             scroll-behavior: smooth;
             -webkit-overflow-scrolling: touch;
-            scrollbar-width: none; /* Firefox */
+            scrollbar-width: none;
             cursor: grab;
         }
-
-        .horizontal-gallery-scroll::-webkit-scrollbar {
-            display: none; /* Chrome / Safari */
-        }
-
-        .horizontal-gallery-scroll.is-dragging {
-            scroll-snap-type: none;
-            scroll-behavior: auto;
-            cursor: grabbing;
-            user-select: none;
-        }
-
-        .horizontal-slide-item {
-            scroll-snap-align: center;
-        }
-
+        .horizontal-gallery-scroll::-webkit-scrollbar { display: none; }
+        .horizontal-gallery-scroll.is-dragging { scroll-snap-type: none; scroll-behavior: auto; cursor: grabbing; user-select: none; }
+        .horizontal-slide-item { scroll-snap-align: center; }
         @media (min-width: 1024px) {
-            .horizontal-gallery-scroll {
-                gap: 2rem;
-            }
-            .horizontal-slide-item {
-                scroll-snap-align: start;
-            }
+            .horizontal-gallery-scroll { gap: 2rem; }
+            .horizontal-slide-item { scroll-snap-align: start; }
         }
 
-        /* =====================================================================
-           3. ZOOM-IN / SCALE + 20. SKELETON SCREEN SHIMMER
-           ===================================================================== */
-        @keyframes skeletonShimmer {
-            0% { background-position: -200% 0; }
-            100% { background-position: 200% 0; }
-        }
-
-        .photo-frame {
-            position: relative;
-            overflow: hidden;
-            background-color: #140E09;
-        }
-
+        /* 3. ZOOM-IN / SCALE + 20. SKELETON SCREEN SHIMMER */
+        @keyframes skeletonShimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        .photo-frame { position: relative; overflow: hidden; background-color: #140E09; }
         .skeleton-loader {
             position: absolute;
             inset: 0;
-            background: linear-gradient(90deg, #1C150F 25%, #2E2319 50%, #1C150F 75%);
+            background: linear-gradient(90deg, #1F140C 25%, #34261A 50%, #1F140C 75%);
             background-size: 200% 100%;
             animation: skeletonShimmer 1.6s infinite linear;
             z-index: 5;
             transition: opacity 0.45s ease, visibility 0.45s ease;
         }
-
-        .skeleton-loader.loaded {
-            opacity: 0;
-            visibility: hidden;
-        }
-
+        .skeleton-loader.loaded { opacity: 0; visibility: hidden; }
         .photo-frame img {
             width: 100%;
             height: 100%;
@@ -261,78 +164,41 @@
             transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
             will-change: transform;
         }
+        .photo-frame:hover img, .lift-card:hover .photo-frame img { transform: scale(1.06); }
 
-        .photo-frame:hover img,
-        .lift-card:hover .photo-frame img {
-            transform: scale(1.06);
-        }
-
-        /* =====================================================================
-           7. LIFT / ELEVAÇÃO & 11. TILT 3D
-           ===================================================================== */
-        .tilt-stage {
-            perspective: 1100px;
-        }
-
+        /* 7. LIFT / ELEVAÇÃO & 11. TILT 3D */
+        .tilt-stage { perspective: 1100px; }
         .lift-card {
             position: relative;
             transform-style: preserve-3d;
             transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
             will-change: transform;
         }
-
-        .lift-card:hover {
-            box-shadow: 0 24px 48px -14px rgba(20, 14, 9, 0.42);
-        }
-
+        .lift-card:hover { box-shadow: 0 24px 48px -14px rgba(20, 14, 9, 0.42); }
         .tilt-sheen {
             position: absolute;
             inset: 0;
             border-radius: inherit;
             pointer-events: none;
-            background: radial-gradient(
-                480px circle at var(--mx, 50%) var(--my, 50%),
-                rgba(243, 233, 219, 0.16),
-                transparent 48%
-            );
+            background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), rgba(243, 233, 219, 0.16), transparent 48%);
             opacity: 0;
             transition: opacity 0.3s ease;
             z-index: 15;
         }
+        .lift-card:hover .tilt-sheen { opacity: 1; }
 
-        .lift-card:hover .tilt-sheen {
-            opacity: 1;
-        }
-
-        /* =====================================================================
-           8. MAGNETIC BUTTON & 9. FILL / PREENCHIMENTO & 12. RIPPLE
-           ===================================================================== */
-        .magnetic-wrap {
-            display: inline-block;
-            will-change: transform;
-        }
-
+        /* 8. MAGNETIC BUTTON & 9. FILL & 12. RIPPLE */
+        .magnetic-wrap { display: inline-block; will-change: transform; }
         .btn-primary-forest {
             position: relative;
             overflow: hidden;
             background-color: #1B4332;
-            color: #F3E9DB;
+            color: #F1E1C6;
             transition: background-color 0.3s ease, box-shadow 0.3s ease;
         }
+        .btn-primary-forest:hover { background-color: #2D6A4F; box-shadow: 0 14px 28px -6px rgba(27, 67, 50, 0.6); }
 
-        .btn-primary-forest:hover {
-            background-color: #2D6A4F;
-            box-shadow: 0 14px 28px -6px rgba(27, 67, 50, 0.6);
-        }
-
-        /* Fill / Preenchimento direcional */
-        .btn-fill-wipe {
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
-            transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
-        }
-
+        .btn-fill-wipe { position: relative; overflow: hidden; z-index: 1; transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease; }
         .btn-fill-wipe::before {
             content: '';
             position: absolute;
@@ -343,19 +209,9 @@
             transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
             z-index: -1;
         }
+        .btn-fill-wipe:hover::before, .btn-fill-wipe.active::before { transform: scaleX(1); }
+        .btn-fill-wipe:hover, .btn-fill-wipe.active { color: #F1E1C6 !important; border-color: #1B4332 !important; }
 
-        .btn-fill-wipe:hover::before,
-        .btn-fill-wipe.active::before {
-            transform: scaleX(1);
-        }
-
-        .btn-fill-wipe:hover,
-        .btn-fill-wipe.active {
-            color: #F3E9DB !important;
-            border-color: #1B4332 !important;
-        }
-
-        /* Ripple effect no clique */
         .ripple-circle {
             position: absolute;
             border-radius: 50%;
@@ -365,22 +221,10 @@
             pointer-events: none;
             z-index: 20;
         }
+        @keyframes rippleExpand { to { transform: scale(4); opacity: 0; } }
 
-        @keyframes rippleExpand {
-            to {
-                transform: scale(4);
-                opacity: 0;
-            }
-        }
-
-        /* =====================================================================
-           10. UNDERLINE ANIMADO
-           ===================================================================== */
-        .anim-underline {
-            position: relative;
-            display: inline-block;
-        }
-
+        /* 10. UNDERLINE ANIMADO */
+        .anim-underline { position: relative; display: inline-block; }
         .anim-underline::after {
             content: '';
             position: absolute;
@@ -393,92 +237,33 @@
             transform-origin: right center;
             transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
         }
+        .anim-underline:hover::after { transform: scaleX(1); transform-origin: left center; }
 
-        .anim-underline:hover::after {
-            transform: scaleX(1);
-            transform-origin: left center;
-        }
+        /* 22. ACCORDION SUAVE */
+        .accordion-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+        .accordion-item.open .accordion-body { grid-template-rows: 1fr; }
+        .accordion-inner { overflow: hidden; }
+        .accordion-icon { transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+        .accordion-item.open .accordion-icon { transform: rotate(45deg); }
 
-        /* =====================================================================
-           22. ACCORDION SUAVE
-           ===================================================================== */
-        .accordion-body {
-            display: grid;
-            grid-template-rows: 0fr;
-            transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .accordion-item.open .accordion-body {
-            grid-template-rows: 1fr;
-        }
-
-        .accordion-inner {
-            overflow: hidden;
-        }
-
-        .accordion-icon {
-            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .accordion-item.open .accordion-icon {
-            transform: rotate(45deg);
-        }
-
-        /* Scrollbar geral */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #140E09; }
         ::-webkit-scrollbar-thumb { background: #4A3828; border-radius: 999px; }
         ::-webkit-scrollbar-thumb:hover { background: #2D6A4F; }
     </style>
+
+    <!-- Extras: tela de carregamento (troncos + serra), textura de madeira e vídeo de fundo -->
+    <link rel="stylesheet" href="css/rogerio-extra.css">
 </head>
 <body class="font-sans selection:bg-floresta selection:text-madeiraClara">
 
-    <!-- ===================================================================== -->
-    <!-- 23. PRELOADER ARQUITETÔNICO COM RÉGUA SVG E CONTADOR 0-100%             -->
-    <!-- ===================================================================== -->
-    <div id="preloader" class="fixed inset-0 z-[10000] bg-cascaProfunda flex flex-col items-center justify-center px-6">
-        <div class="w-full max-w-md space-y-6 text-center">
-            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-casca border border-bronze/45 shadow-xl mx-auto">
-                <span class="font-serif text-3xl font-extrabold text-madeiraClara">R</span>
-            </div>
+    <!-- 23. PRELOADER: troncos sendo cortados + serra (conteúdo montado por js/rogerio-extra.js) -->
+    <div id="preloader" class="fixed inset-0 z-[10000] bg-cascaProfunda flex flex-col items-center justify-center px-6"></div>
 
-            <div class="space-y-1.5">
-                <p class="font-serif text-2xl sm:text-3xl font-bold text-madeiraClara tracking-wide">
-                    Rogério Móveis Planejados
-                </p>
-                <p class="font-mono text-xs uppercase tracking-[0.22em] text-madeira/70">
-                    Marcenaria Feita do Zero • Medição no Milímetro
-                </p>
-            </div>
-
-            <div class="relative pt-2">
-                <svg class="w-full h-8 text-madeira/35" viewBox="0 0 400 32" fill="none">
-                    <line x1="0" y1="24" x2="400" y2="24" stroke="currentColor" stroke-width="1"/>
-                    <g stroke="currentColor" stroke-width="1">
-                        <line x1="20" y1="14" x2="20" y2="24"/><line x1="60" y1="18" x2="60" y2="24"/>
-                        <line x1="100" y1="12" x2="100" y2="24"/><line x1="140" y1="18" x2="140" y2="24"/>
-                        <line x1="180" y1="14" x2="180" y2="24"/><line x1="220" y1="18" x2="220" y2="24"/>
-                        <line x1="260" y1="12" x2="260" y2="24"/><line x1="300" y1="18" x2="300" y2="24"/>
-                        <line x1="340" y1="14" x2="340" y2="24"/><line x1="380" y1="18" x2="380" y2="24"/>
-                    </g>
-                    <line id="preloaderSvgLine" x1="0" y1="24" x2="0" y2="24" stroke="#40916C" stroke-width="2.5"/>
-                </svg>
-                <div class="flex items-center justify-between font-mono text-xs text-madeira/80 mt-2">
-                    <span>Esquadro & Precisão</span>
-                    <span id="preloaderCounter" class="text-florestaViva font-semibold">0%</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- 21. BARRA DE PROGRESSO DE LEITURA                                     -->
-    <!-- ===================================================================== -->
+    <!-- 21. BARRA DE PROGRESSO DE LEITURA -->
     <div id="readingProgress"></div>
 
-    <!-- ===================================================================== -->
-    <!-- HEADER FIXO COM UNDERLINE ANIMADO E BOTÃO MAGNÉTICO                    -->
-    <!-- ===================================================================== -->
+    <!-- HEADER FIXO -->
     <header class="fixed top-0 inset-x-0 z-50 bg-cascaProfunda/90 backdrop-blur-md border-b border-madeira/15">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <a href="#inicio" class="flex items-center gap-3.5 group">
@@ -530,21 +315,15 @@
         </div>
     </header>
 
-    <!-- ===================================================================== -->
-    <!-- HERO SECTION (60% CASCA DE CARVALHO + AURORA MESH + PARTÍCULAS)       -->
-    <!-- ===================================================================== -->
+    <!-- HERO (o vídeo de fundo é inserido aqui por js/rogerio-extra.js) -->
     <section id="inicio" class="relative bg-cascaMedia pt-28 pb-20 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-hidden border-b border-madeira/15">
-        
-        <!-- 17. Gradiente Aurora / Mesh -->
-        <div class="aurora-mesh"></div>
 
-        <!-- 18. Partículas Douradas de Serragem Fina -->
+        <div class="aurora-mesh"></div>
         <canvas id="sawdustCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-[1]"></canvas>
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                
-                <!-- Coluna Esquerda: Staggered Text + Typewriter -->
+
                 <div class="lg:col-span-6 space-y-6">
                     <div class="hero-fade inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-cascaProfunda/85 border border-florestaViva/40">
                         <span class="w-2 h-2 rounded-full bg-florestaViva animate-pulse"></span>
@@ -556,7 +335,6 @@
                         <span data-stagger class="block italic text-madeira mt-1">marcenaria feita do zero por quem entende de estrutura.</span>
                     </h1>
 
-                    <!-- 14. Typewriter Dinâmico -->
                     <div class="hero-fade bg-cascaProfunda/75 border-l-4 border-florestaViva px-4 py-3 rounded-r-xl">
                         <span class="font-mono text-[11px] uppercase tracking-wider text-madeira/65 block mb-0.5">Na prática, todo dia:</span>
                         <p class="font-mono text-sm sm:text-base text-madeiraClara font-medium min-h-[1.6rem]">
@@ -585,7 +363,6 @@
                     </div>
                 </div>
 
-                <!-- Coluna Direita: Foto Real '427577.heic' com Skeleton Screen, Parallax e Tilt 3D -->
                 <div class="lg:col-span-6 hero-fade tilt-stage">
                     <div class="lift-card zoom-reveal rounded-2xl bg-cascaProfunda/90 p-3.5 sm:p-4 border border-madeira/20 shadow-2xl" data-parallax="-20">
                         <div class="tilt-sheen"></div>
@@ -617,9 +394,7 @@
         </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 15. MARQUEE INFINITO (10% VERDE ESCURO FLORESTA)                      -->
-    <!-- ===================================================================== -->
+    <!-- 15. MARQUEE INFINITO -->
     <div class="marquee-container bg-floresta text-madeiraClara py-3.5 border-y border-florestaViva/35 overflow-hidden select-none">
         <div class="marquee-track font-mono text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase">
             <span class="mx-6">MEDIÇÃO NO MILÍMETRO</span> •
@@ -635,9 +410,7 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- 5. SCROLL HORIZONTAL FLUIDO (SWIPE LATERAL + SETAS + PROGRESSO)       -->
-    <!-- ===================================================================== -->
+    <!-- 5. GALERIA HORIZONTAL -->
     <section id="obras" class="bg-madeira text-casca py-16 sm:py-24 overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-10">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -651,7 +424,6 @@
                     </h2>
                 </div>
 
-                <!-- Controles Laterais para Navegação Horizontal Suave -->
                 <div class="flex flex-col sm:items-end gap-3">
                     <p class="fade-in-copy text-sm text-casca/85 max-w-md leading-relaxed">
                         Deslize as fotos para o lado no celular ou use as setas para ver cada projeto entregue. Clique na foto para ampliar.
@@ -671,12 +443,10 @@
             </div>
         </div>
 
-        <!-- Trilho Horizontal Deslizante (Sem Pin/Bloqueio Vertical!) -->
         <div id="horizontalTrack" class="horizontal-gallery-scroll px-4 sm:px-8 lg:px-16 pb-4">
             <!-- Cards das 5 obras reais renderizados via JS -->
         </div>
 
-        <!-- Barra de Progresso Horizontal + Indicadores Clicáveis -->
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
             <div class="flex items-center justify-between gap-4">
                 <div class="flex-1 h-1.5 bg-casca/15 rounded-full overflow-hidden">
@@ -689,14 +459,11 @@
         </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 6. STICKY REVEAL — COMO O ROGÉRIO TRABALHA (60% CASCA DE CARVALHO)    -->
-    <!-- ===================================================================== -->
+    <!-- 6. COMO O ROGÉRIO TRABALHA -->
     <section id="processo" class="relative bg-casca text-madeiraClara py-20 sm:py-28 border-t border-madeira/15">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-                
-                <!-- Coluna Esquerda Fixa (Sticky) -->
+
                 <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-5">
                     <span class="inline-block font-mono text-xs uppercase tracking-widest px-3 py-1 rounded bg-floresta text-madeiraClara font-semibold">
                         Processo Artesanal em 4 Etapas
@@ -718,9 +485,8 @@
                     </div>
                 </div>
 
-                <!-- Coluna Direita Rolável com 4 Passos Detalhados -->
                 <div class="lg:col-span-7 space-y-6">
-                    
+
                     <div class="sticky-step slide-up-card p-6 sm:p-8 rounded-2xl bg-cascaProfunda border border-madeira/20 transition-all duration-300">
                         <div class="flex items-center justify-between gap-4 mb-4">
                             <span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-floresta text-madeiraClara">ETAPA 01</span>
@@ -778,9 +544,7 @@
         </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- SERVIÇOS COMPLETOS: SOB MEDIDA, PRONTA ENTREGA & MONTAGEM (30% BASE)   -->
-    <!-- ===================================================================== -->
+    <!-- SERVIÇOS -->
     <section id="servicos" class="bg-madeira text-casca py-20 sm:py-28">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-3xl mb-14">
@@ -797,8 +561,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-7 tilt-stage">
-                
-                <!-- Card 1 -->
+
                 <div class="lift-card slide-up-card bg-madeiraClara rounded-2xl p-7 border border-casca/15 shadow-lg flex flex-col justify-between">
                     <div class="tilt-sheen"></div>
                     <div>
@@ -817,7 +580,6 @@
                     </div>
                 </div>
 
-                <!-- Card 2 -->
                 <div class="lift-card slide-up-card bg-madeiraClara rounded-2xl p-7 border border-casca/15 shadow-lg flex flex-col justify-between">
                     <div class="tilt-sheen"></div>
                     <div>
@@ -836,7 +598,6 @@
                     </div>
                 </div>
 
-                <!-- Card 3 -->
                 <div class="lift-card slide-up-card bg-madeiraClara rounded-2xl p-7 border border-casca/15 shadow-lg flex flex-col justify-between">
                     <div class="tilt-sheen"></div>
                     <div>
@@ -859,16 +620,13 @@
         </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- O MESTRE MARCENEIRO: ROGÉRIO (60% CASCA + MORPHING BLOB + PARALLAX)   -->
-    <!-- ===================================================================== -->
+    <!-- O MARCENEIRO -->
     <section id="mestre" class="relative bg-cascaMedia text-madeiraClara py-20 sm:py-28 overflow-hidden border-t border-madeira/15">
         <div class="aurora-mesh opacity-65"></div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Retrato Real '373721.heic' com Morphing Blob atrás -->
+
                 <div class="lg:col-span-5 relative flex justify-center tilt-stage">
                     <div class="morph-blob w-[320px] h-[360px] sm:w-[390px] sm:h-[430px] bg-gradient-to-tr from-floresta/60 via-bronze/30 to-casca blur-2xl -z-10"></div>
 
@@ -898,7 +656,6 @@
                     </div>
                 </div>
 
-                <!-- Texto Humanizado na Voz do Artesão -->
                 <div class="lg:col-span-7 space-y-6">
                     <span class="inline-block font-mono text-xs uppercase tracking-widest px-3 py-1 rounded bg-floresta text-madeiraClara font-semibold">
                         Compromisso de Quem Assina o Trabalho
@@ -937,14 +694,11 @@
         </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 22. ACCORDION SUAVE (DÚVIDAS FREQUENTES) & ORÇAMENTO WHATSAPP (30%)   -->
-    <!-- ===================================================================== -->
+    <!-- DÚVIDAS & ORÇAMENTO -->
     <section id="duvidas" class="bg-madeira text-casca py-20 sm:py-28">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                
-                <!-- Coluna Esquerda: Accordion Suave -->
+
                 <div class="lg:col-span-6 space-y-6">
                     <div>
                         <span class="inline-block font-mono text-xs uppercase tracking-widest px-3 py-1 rounded bg-floresta text-madeiraClara font-semibold">
@@ -956,7 +710,7 @@
                     </div>
 
                     <div id="faqAccordion" class="space-y-3.5">
-                        
+
                         <div class="accordion-item open bg-madeiraClara rounded-2xl border border-casca/15 overflow-hidden">
                             <button type="button" class="accordion-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-serif text-lg font-bold text-casca cursor-pointer">
                                 <span>Vocês trabalham só sob medida ou também têm peças prontas?</span>
@@ -1016,7 +770,6 @@
                     </div>
                 </div>
 
-                <!-- Coluna Direita: Formulário de Orçamento Direto WhatsApp -->
                 <div id="orcamento" class="lg:col-span-6">
                     <form id="quoteForm" class="slide-up-card bg-madeiraClara rounded-2xl p-6 sm:p-8 border border-casca/15 shadow-xl space-y-5">
                         <div>
@@ -1075,9 +828,7 @@
         </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- RODAPÉ (60% CASCA PROFUNDA #140E09)                                   -->
-    <!-- ===================================================================== -->
+    <!-- RODAPÉ -->
     <footer class="bg-cascaProfunda text-madeiraClara pt-16 pb-12 border-t border-madeira/15">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-madeira/15">
@@ -1127,9 +878,7 @@
         </div>
     </footer>
 
-    <!-- ===================================================================== -->
-    <!-- LIGHTBOX MODAL EM TELA CHEIA                                          -->
-    <!-- ===================================================================== -->
+    <!-- LIGHTBOX MODAL -->
     <div id="lightboxModal" class="fixed inset-0 z-[9999] hidden bg-cascaProfunda/95 backdrop-blur-md p-4 sm:p-8 flex-col justify-between">
         <div class="max-w-6xl w-full mx-auto flex items-center justify-between gap-4 pb-3">
             <span id="lbCounter" class="font-mono text-xs text-madeira/85 uppercase tracking-wider">Foto 1 de 6</span>
@@ -1159,13 +908,9 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- JAVASCRIPT: TODAS AS 23 INTERAÇÕES E ANIMAÇÕES                        -->
-    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT PRINCIPAL -->
     <script>
-        // ---------------------------------------------------------------------
         // DADOS DAS 6 FOTOGRAFIAS REAIS DO ROGÉRIO
-        // ---------------------------------------------------------------------
         const portfolioItems = [
             {
                 src: '427577.heic',
@@ -1223,9 +968,7 @@
             }
         ];
 
-        // ---------------------------------------------------------------------
-        // 20. SKELETON SCREEN + CONVERSÃO INTELIGENTE DE .HEIC PARA NAVEGADORES
-        // ---------------------------------------------------------------------
+        // 20. SKELETON SCREEN + CONVERSÃO INTELIGENTE DE .HEIC
         const convertedHeicCache = {};
 
         function handleImgLoad(img) {
@@ -1234,13 +977,11 @@
         }
 
         async function resolveHeicOrFallback(originalSrc, altExt, fallback, targetImg) {
-            // 1. Verifica cache já convertido
             if (convertedHeicCache[originalSrc]) {
                 targetImg.src = convertedHeicCache[originalSrc];
                 return;
             }
 
-            // 2. Tenta converter o .heic real via heic2any se existir no servidor
             if (originalSrc.toLowerCase().endsWith('.heic') && typeof heic2any === 'function') {
                 try {
                     const response = await fetch(originalSrc);
@@ -1254,18 +995,16 @@
                         return;
                     }
                 } catch (err) {
-                    // Prossegue para próxima tentativa se não conseguir converter
+                    // Prossegue para próxima tentativa
                 }
             }
 
-            // 3. Tenta extensão alternativa (.jpg)
             if (altExt && !targetImg.dataset.triedAlt) {
                 targetImg.dataset.triedAlt = 'true';
                 targetImg.src = altExt;
                 return;
             }
 
-            // 4. Fallback final
             if (fallback && targetImg.src !== fallback) {
                 targetImg.src = fallback;
             }
@@ -1290,9 +1029,7 @@
             }
         }
 
-        // ---------------------------------------------------------------------
-        // 5. RENDERIZAR GALERIA HORIZONTAL FLUIDA (SWIPE LATERAL + SETAS + DOTS)
-        // ---------------------------------------------------------------------
+        // 5. GALERIA HORIZONTAL FLUIDA
         const horizontalTrack = document.getElementById('horizontalTrack');
         const galleryDots = document.getElementById('galleryDots');
         const gallerySlideLabel = document.getElementById('gallerySlideLabel');
@@ -1334,7 +1071,6 @@
             `;
             horizontalTrack.appendChild(cardWrap);
 
-            // Dot clicável
             const dot = document.createElement('button');
             dot.type = 'button';
             dot.ariaLabel = `Ir para obra ${idx + 1}`;
@@ -1383,7 +1119,7 @@
         document.getElementById('galleryPrevBtn').addEventListener('click', () => scrollToSlide(activeSlideIndex - 1));
         document.getElementById('galleryNextBtn').addEventListener('click', () => scrollToSlide(activeSlideIndex + 1));
 
-        // Arrastar com o mouse no Desktop (Drag-to-scroll suave)
+        // Arrastar com o mouse no Desktop
         (function enableMouseDragScroll() {
             let isDown = false;
             let startX = 0;
@@ -1411,41 +1147,10 @@
             });
         })();
 
-        // ---------------------------------------------------------------------
-        // 23. PRELOADER ARQUITETÔNICO (0 -> 100%)
-        // ---------------------------------------------------------------------
-        function runPreloader() {
-            const preloader = document.getElementById('preloader');
-            const counter = document.getElementById('preloaderCounter');
-            const svgLine = document.getElementById('preloaderSvgLine');
-            const obj = { val: 0 };
+        // 23. PRELOADER: a função runPreloader() agora vive em js/rogerio-extra.js
+        // (troncos sendo cortados + serra). Aqui ficam só as animações do hero.
 
-            gsap.to(obj, {
-                val: 100,
-                duration: 1.15,
-                ease: 'power2.out',
-                onUpdate: () => {
-                    const v = Math.round(obj.val);
-                    counter.textContent = `${v}%`;
-                    svgLine.setAttribute('x2', (v * 4).toString());
-                },
-                onComplete: () => {
-                    gsap.to(preloader, {
-                        yPercent: -100,
-                        duration: 0.7,
-                        ease: 'power4.inOut',
-                        onComplete: () => {
-                            preloader.style.display = 'none';
-                            triggerHeroAnimations();
-                        }
-                    });
-                }
-            });
-        }
-
-        // ---------------------------------------------------------------------
         // 13. STAGGERED TEXT & 16. TEXT MASK REVEAL
-        // ---------------------------------------------------------------------
         function prepareStaggerText() {
             document.querySelectorAll('[data-stagger]').forEach(el => {
                 const text = el.textContent;
@@ -1480,9 +1185,7 @@
             );
         }
 
-        // ---------------------------------------------------------------------
         // 14. TYPEWRITER SUAVE
-        // ---------------------------------------------------------------------
         (function initTypewriter() {
             const target = document.getElementById('typewriterText');
             if (!target) return;
@@ -1520,9 +1223,7 @@
             setTimeout(tick, 1300);
         })();
 
-        // ---------------------------------------------------------------------
-        // 18. PARTÍCULAS DOURADAS DE SERRAGEM FINA (CANVAS)
-        // ---------------------------------------------------------------------
+        // 18. PARTÍCULAS DE SERRAGEM FINA (CANVAS)
         (function initSawdustParticles() {
             const canvas = document.getElementById('sawdustCanvas');
             if (!canvas) return;
@@ -1563,9 +1264,7 @@
             loop();
         })();
 
-        // ---------------------------------------------------------------------
         // 11. TILT 3D + 7. LIFT + 8. MAGNETIC BUTTON + 12. RIPPLE
-        // ---------------------------------------------------------------------
         function initMicroInteractions() {
             const isTouch = window.matchMedia('(pointer: coarse)').matches;
 
@@ -1599,7 +1298,6 @@
                 });
             }
 
-            // Ripple on click/tap
             document.addEventListener('click', (e) => {
                 const trigger = e.target.closest('.ripple-trigger');
                 if (!trigger) return;
@@ -1615,9 +1313,7 @@
             });
         }
 
-        // ---------------------------------------------------------------------
         // 22. ACCORDION SUAVE
-        // ---------------------------------------------------------------------
         document.querySelectorAll('.accordion-trigger').forEach(btn => {
             btn.addEventListener('click', () => {
                 const item = btn.closest('.accordion-item');
@@ -1627,9 +1323,7 @@
             });
         });
 
-        // ---------------------------------------------------------------------
         // LIGHTBOX MODAL
-        // ---------------------------------------------------------------------
         const lightboxModal = document.getElementById('lightboxModal');
         const lbImage = document.getElementById('lbImage');
         const lbCounter = document.getElementById('lbCounter');
@@ -1682,9 +1376,7 @@
             if (e.key === 'ArrowRight') setLightboxSlide(currentLbIndex + 1);
         });
 
-        // ---------------------------------------------------------------------
         // MENU MOBILE & FORMULÁRIO WHATSAPP
-        // ---------------------------------------------------------------------
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const mobileMenu = document.getElementById('mobileMenu');
         mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
@@ -1708,15 +1400,12 @@
             window.open(`https://wa.me/5521982814880?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
         });
 
-        // ---------------------------------------------------------------------
-        // INICIALIZAÇÃO GSAP SCROLLTRIGGER (SEM TRAVAR ROLAGEM VERTICAL)
-        // ---------------------------------------------------------------------
+        // INICIALIZAÇÃO GSAP SCROLLTRIGGER
         window.addEventListener('DOMContentLoaded', () => {
             prepareStaggerText();
             initMicroInteractions();
-            runPreloader();
+            runPreloader(); // definida em js/rogerio-extra.js
 
-            // 21. Barra de progresso de leitura
             const readingProgress = document.getElementById('readingProgress');
             window.addEventListener('scroll', () => {
                 const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -1727,7 +1416,6 @@
             if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
                 gsap.registerPlugin(ScrollTrigger);
 
-                // 16. Text Mask / Reveal em todos os títulos de seção
                 document.querySelectorAll('.mask-inner').forEach(el => {
                     gsap.fromTo(el,
                         { yPercent: 105, clipPath: 'inset(0 0 100% 0)' },
@@ -1741,7 +1429,6 @@
                     );
                 });
 
-                // 1. Fade-in em textos descritivos
                 gsap.utils.toArray('.fade-in-copy').forEach(el => {
                     gsap.fromTo(el,
                         { opacity: 0, y: 18 },
@@ -1755,7 +1442,6 @@
                     );
                 });
 
-                // 2. Slide-up / Slide-in em cards
                 gsap.utils.toArray('.slide-up-card').forEach((card, i) => {
                     gsap.fromTo(card,
                         { opacity: 0, y: 30 },
@@ -1784,7 +1470,6 @@
                     );
                 });
 
-                // 3. Zoom-in / Scale nas molduras de destaque
                 gsap.utils.toArray('.zoom-reveal').forEach(box => {
                     gsap.fromTo(box,
                         { scale: 0.94, opacity: 0.85 },
@@ -1798,7 +1483,6 @@
                     );
                 });
 
-                // 4. Parallax suave nas fotografias destacadas
                 gsap.utils.toArray('[data-parallax]').forEach(el => {
                     const speed = parseFloat(el.dataset.parallax) || -18;
                     gsap.to(el, {
@@ -1813,7 +1497,6 @@
                     });
                 });
 
-                // 6. Sticky Reveal — destaque na etapa ativa conforme a rolagem
                 gsap.utils.toArray('.sticky-step').forEach(step => {
                     ScrollTrigger.create({
                         trigger: step,
@@ -1828,5 +1511,8 @@
             }
         });
     </script>
+
+    <!-- Extras: loader de serra + vídeo de fundo (precisa vir DEPOIS do script principal) -->
+    <script src="js/rogerio-extra.js"></script>
 </body>
 </html>
