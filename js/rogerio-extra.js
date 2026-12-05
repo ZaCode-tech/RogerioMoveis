@@ -1,10 +1,10 @@
-/* ===== Rogério Móveis Planejados — loader de serra + vídeo de fundo ===== */
+/* ===== Rogério Móveis Planejados — loader de serra no tronco + vídeo de fundo ===== */
 (function () {
   'use strict';
 
-  /* ---------- 1. TELA DE CARREGAMENTO: troncos sendo cortados + serra ---------- */
+  /* ---------- 1. TELA DE CARREGAMENTO: tronco como barra + serra passando nele ---------- */
   var FRAMES = 5;
-  var LIMITES = [0, 18, 42, 66, 86]; // % em que cada fase do tronco aparece
+  var LIMITES = [0, 18, 42, 66, 86]; // % em que cada fase do corte do tronco aparece
   var pre = document.getElementById('preloader');
 
   if (pre) {
@@ -16,27 +16,24 @@
       '<div class="lp-wrap" role="status" aria-label="Carregando o site">' +
         '<p class="lp-title">Rogério Móveis Planejados</p>' +
         '<p class="lp-sub">Cortando a madeira no ponto certo</p>' +
-        '<div class="lp-stage" id="lpStage">' + logs + '</div>' +
-        '<div class="lp-saw-track">' +
+        '<div class="lp-stage" id="lpStage" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">' +
+          '<img class="lp-log-base" src="img/tronco1.png" alt="" decoding="async">' +
+          '<div class="lp-log-progress" id="lpLogProgress">' + logs + '</div>' +
           '<div class="lp-saw run" id="lpSaw">' +
             '<img src="img/serra.png" alt="">' +
-            '<span class="lp-badge">R</span>' +
-            '<span class="lp-blade">ROGÉRIO MÓVEIS PLANEJADOS</span>' +
           '</div>' +
         '</div>' +
-        '<div class="lp-meter"><div class="lp-bar" id="lpBar"></div></div>' +
         '<div class="lp-count"><span>Medindo e cortando</span><b id="lpNum">0%</b></div>' +
       '</div>';
   }
 
-  // substitui a função original runPreloader() do index.html
   window.runPreloader = function () {
     if (!pre) { if (window.triggerHeroAnimations) triggerHeroAnimations(); return; }
 
     var stage = document.getElementById('lpStage');
+    var logProgress = document.getElementById('lpLogProgress');
     var frames = stage.querySelectorAll('.lp-log');
     var saw = document.getElementById('lpSaw');
-    var bar = document.getElementById('lpBar');
     var num = document.getElementById('lpNum');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var estado = { v: 0 };
@@ -51,9 +48,15 @@
 
     function desenhar() {
       var v = Math.round(estado.v);
-      bar.style.width = v + '%';
       num.textContent = v + '%';
-      saw.style.left = (-6 + v * 0.58) + '%'; // serra anda da esquerda para a direita
+      stage.setAttribute('aria-valuenow', String(v));
+
+      // O tronco preenche o corte da esquerda para a direita conforme a porcentagem
+      var cortePct = 6 + (estado.v / 100) * 88;
+      logProgress.style.clipPath = 'inset(0 ' + (100 - cortePct).toFixed(2) + '% 0 0)';
+
+      // A lâmina da serra acompanha exatamente a linha de corte dentro do tronco
+      saw.style.left = (cortePct - 41).toFixed(2) + '%';
 
       var fase = 0;
       for (var k = 0; k < LIMITES.length; k++) if (v >= LIMITES[k]) fase = k;
@@ -67,14 +70,17 @@
 
     function soltarSerragem() {
       var r = saw.getBoundingClientRect();
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       for (var n = 0; n < 3; n++) {
         var p = document.createElement('span');
         p.className = 'lp-dust';
-        p.style.left = (r.left + r.width * (0.62 + Math.random() * 0.2)) + 'px';
-        p.style.top = (r.top + r.height * 0.3) + 'px';
+        p.style.background = isDark ? '#e6d5be' : '#6e4726';
+        // Sai da ponta da lâmina onde está cortando o tronco
+        p.style.left = (r.left + r.width * (0.78 + Math.random() * 0.16)) + 'px';
+        p.style.top = (r.top + r.height * (0.48 + Math.random() * 0.12)) + 'px';
         pre.appendChild(p);
         gsap.to(p, {
-          x: 24 + Math.random() * 46, y: -26 - Math.random() * 40, opacity: 0, scale: .4,
+          x: 20 + Math.random() * 42, y: -24 - Math.random() * 36, opacity: 0, scale: .4,
           duration: .55 + Math.random() * .3, ease: 'power1.out',
           onComplete: function () { this.targets()[0].remove(); }
         });
